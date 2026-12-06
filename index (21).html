@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>BlockMods — Minecraft modlar, serverlar va mod yaratuvchi</title>
+<meta name="description" content="BlockMods: Minecraft Bedrock va Java uchun minglab mod va addon, serverlar ro‘yxati va oflayn mod yaratuvchi. O‘zbek tilida.">
+<meta name="theme-color" content="#070614">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BlockMods"><meta property="og:title" content="BlockMods — Minecraft modlar va serverlar"><meta property="og:description" content="Minecraft uchun modlar, addonlar, serverlar va mod yaratuvchi — o‘zbek tilida.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9B%8F%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BlockMods","applicationCategory":"GameApplication","operatingSystem":"Android, Web","inLanguage":"uz","description":"Minecraft modlar, addonlar, serverlar va mod yaratuvchi"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06040f;--sf:#110b22;--sf2:#1b1235;--tx:#f1ecff;--mt:#9a8fc2;--gr:#00f0ff;--rd:#ff2bd6;--ln:#2f2358;color-scheme:dark}
+:root[data-theme=pink]{--gr:#ff2bd6;--rd:#00f0ff}
+:root[data-theme=lime]{--gr:#39ff14;--rd:#ff9100}
+:root[data-theme=purple]{--gr:#b14dff;--rd:#00f0ff}
+:root[data-theme=orange]{--gr:#ff9100;--rd:#ff2bd6}
+:root[data-theme=red]{--gr:#ff2a4d;--rd:#ffe600}
+:root[data-theme=blue]{--gr:#2d7bff;--rd:#ff2bd6}
+:root[data-theme=yellow]{--gr:#ffe600;--rd:#ff2bd6}
+:root[data-theme=mint]{--gr:#00ffa3;--rd:#b14dff}
+:root[data-theme=ice]{--gr:#bfefff;--rd:#ff6ad5}
+nav button{font-size:10.5px!important}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 15% -10%,color-mix(in srgb,var(--gr) 16%,transparent),transparent 55%),radial-gradient(ellipse at 100% 110%,color-mix(in srgb,var(--rd) 14%,transparent),transparent 55%),var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
+h1,h2,h3,.px,.btn{font-family:'Orbitron',system-ui,sans-serif;font-weight:700;letter-spacing:.6px}
+h1,h2{text-shadow:0 0 10px color-mix(in srgb,var(--gr) 70%,transparent)}
+main{flex:1;overflow-y:auto;overscroll-behavior-y:contain;padding:14px 14px 92px}
+.top{display:flex;gap:8px;margin-bottom:14px}
+.top input,.sel{flex:1;background:var(--sf);border:1.5px solid var(--ln);color:var(--tx);padding:11px 12px;font:inherit;border-radius:10px;min-width:0}
+.top input:focus,.sel:focus{outline:0;border-color:var(--gr);box-shadow:0 0 12px color-mix(in srgb,var(--gr) 60%,transparent)}
+.btn{background:var(--gr);color:#04030a;border:0;padding:12px 16px;font-size:13px;border-radius:10px;cursor:pointer;text-align:center;text-decoration:none;display:inline-block;box-shadow:0 0 16px color-mix(in srgb,var(--gr) 70%,transparent)}
+.btn:active{transform:scale(.97)}
+.btn.red{background:var(--rd);box-shadow:0 0 16px color-mix(in srgb,var(--rd) 70%,transparent)}
+.btn.ghost{background:transparent;color:var(--gr);border:1.5px solid var(--gr);box-shadow:0 0 10px color-mix(in srgb,var(--gr) 40%,transparent) inset,0 0 10px color-mix(in srgb,var(--gr) 30%,transparent)}
+.btn[disabled]{opacity:.4;box-shadow:none}
+h2{font-size:14px;margin:18px 0 10px;color:var(--gr);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--sf);border:1.5px solid color-mix(in srgb,var(--gr) 45%,var(--ln));border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;box-shadow:0 0 12px color-mix(in srgb,var(--gr) 18%,transparent)}
+.card:active{box-shadow:0 0 20px color-mix(in srgb,var(--gr) 60%,transparent)}
+.card .im{aspect-ratio:16/9;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:38px;position:relative;overflow:hidden}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .im.g{background:linear-gradient(135deg,color-mix(in srgb,var(--gr) 40%,#000),color-mix(in srgb,var(--rd) 40%,#000))}
+.card .bd{padding:8px 10px 10px}
+.card b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card small{color:var(--mt);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:8px}
+.chip{flex:none;background:var(--sf);border:1.5px solid var(--ln);color:var(--tx);padding:7px 13px;border-radius:20px;font:inherit}
+.chip.on{color:var(--gr);border-color:var(--gr);box-shadow:0 0 12px color-mix(in srgb,var(--gr) 60%,transparent);text-shadow:0 0 8px var(--gr)}
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-top:1.5px solid var(--gr);box-shadow:0 -4px 22px color-mix(in srgb,var(--gr) 30%,transparent);display:flex;padding-bottom:env(safe-area-inset-bottom,0);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mt);padding:9px 2px 8px;font:12px system-ui;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:21px;line-height:1}
+nav button.on{color:var(--gr);font-weight:700;text-shadow:0 0 10px var(--gr)}
+.msg{color:var(--mt);text-align:center;padding:30px 10px}
+.back{background:none;border:0;color:var(--gr);font:700 13px 'Orbitron',system-ui;padding:4px 0 12px;text-shadow:0 0 8px var(--gr)}
+.gal{display:flex;gap:8px;overflow-x:auto;margin:12px 0}
+.gal img{height:170px;border-radius:10px;border:1.5px solid var(--gr);flex:none;box-shadow:0 0 12px color-mix(in srgb,var(--gr) 40%,transparent)}
+.drop{aspect-ratio:1;max-width:320px;margin:14px auto;border:2px dashed var(--gr);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;cursor:pointer;background:center/cover;position:relative;overflow:hidden;box-shadow:0 0 18px color-mix(in srgb,var(--gr) 35%,transparent)}
+.drop b{font:700 18px 'Orbitron',system-ui;text-shadow:0 0 10px var(--gr)}
+.drop small{color:var(--mt);margin-top:6px}
+.drop.has{border-style:solid}
+.drop.has b,.drop.has small{background:#000a;color:#fff;padding:2px 8px;border-radius:6px}
+label.l{display:block;margin:14px 0 6px;color:var(--mt)}
+.row{display:flex;gap:10px;margin-top:16px}.row .btn{flex:1}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.type{background:var(--sf);border:1.5px solid var(--gr);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;box-shadow:0 0 12px color-mix(in srgb,var(--gr) 30%,transparent)}
+.type:nth-child(even){border-color:var(--rd);box-shadow:0 0 12px color-mix(in srgb,var(--rd) 30%,transparent)}
+.type span{font-size:30px;display:block;filter:drop-shadow(0 0 8px var(--gr))}.type small{color:var(--mt)}
+.set{display:flex;justify-content:space-between;align-items:center;background:var(--sf);border:1.5px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:10px;gap:10px}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--sf2);color:var(--tx);border:1.5px solid var(--gr);box-shadow:0 0 16px var(--gr);padding:9px 16px;border-radius:10px;z-index:9;display:none;max-width:88%;text-align:center}
+.pg{min-height:100%}
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}
+.hd h2{margin:0}
+.rb{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sf);border:1.5px solid var(--gr);color:var(--gr);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 0 10px color-mix(in srgb,var(--gr) 40%,transparent)}
+#ptr span{display:inline-block;font-size:24px;line-height:40px}
+#ptr.spin span{animation:bmrot .6s ease-in-out 1}
+@keyframes bmrot{to{transform:rotate(360deg)}}
+#ptr{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) - 44px);height:40px;line-height:40px;text-align:center;color:var(--gr);font-size:13px;z-index:4;pointer-events:none;transition:transform .15s}
+
+/* ===== Dizayn 2.0 ===== */
+#hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 6px;position:relative;z-index:3}
+#hdr .lg{display:flex;align-items:center;gap:9px;font:900 16px 'Orbitron',system-ui;letter-spacing:1.2px}
+#hdr .lg i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:17px;background:linear-gradient(135deg,var(--gr),var(--rd));box-shadow:0 0 16px color-mix(in srgb,var(--gr) 60%,transparent)}
+#hdr .lg b{background:linear-gradient(90deg,var(--tx),var(--gr));-webkit-background-clip:text;background-clip:text;color:transparent}
+#edp{border:1.5px solid var(--gr);background:color-mix(in srgb,var(--gr) 12%,var(--sf));color:var(--gr);border-radius:20px;padding:7px 13px;font:700 11px 'Orbitron',system-ui;letter-spacing:.6px;box-shadow:0 0 12px color-mix(in srgb,var(--gr) 30%,transparent)}
+#edp:active{transform:scale(.95)}
+#ptr{top:calc(env(safe-area-inset-top,0px) + 58px);opacity:0;transform:translateY(-30px)}
+main{padding-top:6px}
+.pg{animation:pgin .24s ease both}
+@keyframes pgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h2{display:flex;align-items:center;gap:9px;letter-spacing:1px}
+h2::before{content:'';flex:none;width:4px;height:16px;border-radius:2px;background:linear-gradient(var(--gr),var(--rd));box-shadow:0 0 10px var(--gr)}
+.hd h2{margin:0}
+#q,#mq{border-radius:14px;padding:13px 14px 13px 42px;background-color:var(--sf);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239a8fc2' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M21 21l-4.3-4.3'/></svg>");background-repeat:no-repeat;background-position:14px center}
+.btn{background:linear-gradient(135deg,var(--gr),color-mix(in srgb,var(--gr) 60%,var(--rd)));border-radius:12px}
+.btn.red{background:linear-gradient(135deg,var(--rd),color-mix(in srgb,var(--rd) 60%,var(--gr)))}
+.btn.ghost{background:transparent}
+.chip{border-radius:22px;background:color-mix(in srgb,var(--sf) 85%,transparent)}
+.card{border-radius:16px;border:1px solid color-mix(in srgb,var(--gr) 32%,var(--ln));background:linear-gradient(180deg,var(--sf2),var(--sf));transition:transform .15s,box-shadow .2s;animation:up .35s both}
+.card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}.card:nth-child(4){animation-delay:.15s}.card:nth-child(n+5){animation-delay:.2s}
+.card:active{transform:scale(.97)}
+.card .im::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.55));pointer-events:none}
+.card .tg{position:absolute;left:8px;top:8px;z-index:2;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--gr) 55%,transparent);color:var(--gr);border-radius:20px;padding:2px 9px;font:700 10px 'Orbitron',system-ui;line-height:1.5}
+.card .mt{color:var(--mt);font-size:11.5px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:14px;padding:2px 2px 10px;margin:0 -14px;padding-left:14px;padding-right:14px}
+.hs .card{flex:none;width:72%;scroll-snap-align:start}
+.sk{aspect-ratio:1/1.05;border-radius:16px;border:1px solid var(--ln);background:linear-gradient(100deg,var(--sf) 30%,color-mix(in srgb,var(--gr) 14%,var(--sf2)) 50%,var(--sf) 70%);background-size:200% 100%;animation:shim 1.2s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+nav{background:color-mix(in srgb,var(--bg) 76%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid color-mix(in srgb,var(--gr) 40%,transparent);box-shadow:0 -8px 30px rgba(0,0,0,.55)}
+nav button{position:relative;transition:color .2s}
+nav button span{transition:transform .2s,filter .2s}
+nav button.on span{transform:translateY(-3px) scale(1.18);filter:drop-shadow(0 0 8px var(--gr))}
+nav button.on::before{content:'';position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 4px 4px;background:var(--gr);box-shadow:0 0 12px var(--gr)}
+.set{border-radius:16px;background:linear-gradient(180deg,var(--sf2),var(--sf))}
+.set.sv{position:relative;overflow:hidden;padding-left:16px}
+.set.sv::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ln)}
+.set.sv.on::before{background:#2dff7a;box-shadow:0 0 12px #2dff7a}
+.set.sv.off::before{background:var(--rd);box-shadow:0 0 12px var(--rd)}
+.pb{height:5px;border-radius:5px;background:var(--ln);margin-top:10px;overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gr),var(--rd));transition:width .6s}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:linear-gradient(180deg,var(--sf2),var(--sf));border:1px solid var(--ln);border-radius:14px;padding:12px 6px;text-align:center}
+.tile b{display:block;font:900 19px 'Orbitron',system-ui;color:var(--gr);text-shadow:0 0 10px var(--gr)}
+.tile small{color:var(--mt);font-size:11px}
+.at{animation:pgin .2s both}
+
+/* ===== Hisob / qulf oynalari, versiya belgisi ===== */
+html,body{touch-action:pan-x pan-y}
+#gate,#blk{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 30% 15%,color-mix(in srgb,var(--gr) 20%,var(--bg)),var(--bg) 62%);overflow:auto}
+.gbox{width:100%;max-width:380px;background:linear-gradient(180deg,var(--sf2),var(--sf));border:1px solid color-mix(in srgb,var(--gr) 40%,var(--ln));border-radius:22px;padding:22px;box-shadow:0 0 44px color-mix(in srgb,var(--gr) 24%,transparent);text-align:center}
+.gbox .lg{display:flex;align-items:center;gap:10px;justify-content:center;font:900 18px 'Orbitron',system-ui;letter-spacing:1.2px;margin-bottom:6px}
+.gbox .lg i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:19px;background:linear-gradient(135deg,var(--gr),var(--rd))}
+.gbox h2{justify-content:center;margin:14px 0 4px}
+.gbox input{width:100%;margin-top:10px}
+.gbox .btn{width:100%;margin-top:14px}
+.gbox .chip{margin-top:10px}
+#ge{color:var(--rd);min-height:20px;margin-top:10px;font-size:14px}
+.vb{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:12px;font:700 10px 'Orbitron',system-ui;border:1px solid var(--gr);color:var(--gr);vertical-align:middle;background:rgba(255,255,255,.05)}
+
+.inf{background:linear-gradient(180deg,var(--sf2),var(--sf));border:1px solid var(--ln);border-radius:14px;padding:4px 14px;margin:12px 0}
+.ir{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:13px}
+.ir:last-child{border:0}.ir span{color:var(--mt);flex:none}.ir b{text-align:right;word-break:break-word}
+.tx{white-space:pre-line;line-height:1.55;margin:6px 0}
+.tn{display:block;margin:2px 0 8px;color:var(--mt);font-size:12px}.tn a{color:var(--gr);text-decoration:underline}
+#pop{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:104px;padding-top:18px}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.bar{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(var(--gr),var(--rd));position:relative;min-height:3px}
+.bar b{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px}
+.bc small{color:var(--mt);font-size:10px}
+#apkb{display:none;align-items:center;gap:10px;margin:2px 14px 4px;padding:8px 12px;border-radius:14px;border:1px solid var(--gr);background:color-mix(in srgb,var(--gr) 12%,var(--sf));font-size:13px}
+#apkb span{flex:1}#apkb .btn{padding:7px 12px;font-size:12px;text-decoration:none}#apkb button{background:none;border:0;color:var(--mt);font-size:16px}
+@media (min-width:800px){
+ body{max-width:1180px;margin:0 auto;border-left:1px solid var(--ln);border-right:1px solid var(--ln)}
+ nav{left:50%;right:auto;width:min(620px,100%);transform:translateX(-50%);border-radius:18px 18px 0 0}
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .hs .card{width:300px}
+ main{padding:18px 24px 96px}
+ #hdr{padding:14px 24px 8px}
+ #apkb{margin:2px 24px 4px}
+}
+@media (min-width:1100px){.grid{grid-template-columns:repeat(5,1fr)}}
+#opn{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+.osh{width:100%;background:var(--sf);border-top:1.5px solid var(--ln);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.osh h3{margin:0 0 12px;font-size:15px}.og{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin-bottom:14px}
+.ob{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--sf2);border:1.5px solid var(--ln);border-radius:14px;padding:12px 4px;color:var(--tx);font-size:12px}
+.ob i{font-style:normal;font-size:26px}.ob.on{border-color:var(--gr);box-shadow:0 0 12px var(--gr)}.osh .btn:disabled{opacity:.45}
+.xb{position:absolute;top:8px;right:8px;width:30px;height:30px;min-height:0!important;padding:0!important;border-radius:50%;border:1.5px solid var(--ln);background:var(--sf2);color:var(--tx);font-size:14px;display:flex;align-items:center;justify-content:center}
+#acs{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+.am{display:grid;gap:8px}.am .btn{justify-content:flex-start;text-align:left}
+.av{width:48px;height:48px;flex:none;border-radius:50%;background:var(--sf2);border:1.5px solid var(--ln);display:flex;align-items:center;justify-content:center;font-size:24px}
+.card .im{position:relative}
+.fv{position:absolute;top:6px;right:6px;width:32px;height:32px;min-height:0!important;padding:0!important;border-radius:50%;background:rgba(6,4,15,.7);border:1px solid var(--ln);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;z-index:2}
+.fv.on{color:#ffd54a}.fv.dt{position:static;flex:none;width:40px;height:40px;font-size:22px}
+.busy{opacity:.55;pointer-events:none}.busy::after{content:' ⏳'}
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px;color:#fff">BlockMods ishlashi uchun JavaScript kerak.</p></noscript>
+<header id="hdr"><div class="lg"><i>⛏</i><b>BLOCKMODS</b></div><button id="edp" onclick="swEd()"></button></header><div id="apkb" style="display:none"><span>📲 BlockMods ilovasini yuklab oling</span><a class="btn" target="_blank" rel="noopener">APK yuklash</a><button id="apkx" aria-label="Yopish">✕</button></div><main id="m"></main>
+<nav id="nav"></nav><div id="ptr"><span>↻</span></div>
+<div id="gate"><div class="gbox"><div class="lg"><i>⛏</i><b>BLOCKMODS</b></div><h2 id="gt">Ro‘yxatdan o‘tish</h2><small style="color:var(--mt)" id="gh">Ilovadan foydalanish uchun hisob yarating</small>
+<div id="gnw"><input class="sel" id="gn" maxlength="30" placeholder="Name (ismingiz)" autocomplete="off"></div>
+<input class="sel" id="gu" maxlength="21" placeholder="Username (a-z, 0-9, _)" autocomplete="off" autocapitalize="off" spellcheck="false">
+<input class="sel" id="gp" type="password" maxlength="60" placeholder="Parol (kamida 6 belgi)" autocomplete="off">
+<div id="ge"></div><button class="btn" id="gb">Ro‘yxatdan o‘tish</button><button class="chip" id="gs">Hisobim bor — Kirish</button></div></div>
+<div id="blk"><div class="gbox"><div class="lg"><i>⛏</i><b>BLOCKMODS</b></div><h2 id="bt">Texnik ishlar</h2><p id="bm" style="color:var(--mt);margin:12px 0"></p><button class="btn" id="bb">Qayta tekshirish</button></div></div>
+<div id="pop"><div class="gbox"><div class="lg"><i>⛏</i><b>BLOCKMODS</b></div><h2>📢 Xabar</h2><p id="pt2" style="margin:12px 0;white-space:pre-line"></p><a class="btn" id="pl2" target="_blank" rel="noopener" style="display:none;text-decoration:none;text-align:center">Ochish</a><button class="btn ghost" id="pc">Yopish</button></div></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), MAIN=$('#m');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':n;
+let S={ed:'bedrock',theme:'cyan',ver:'',src:'all'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('bm')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('bm',JSON.stringify(S))}catch(e){}};
+{const ok=S.ed=='java'?['all','modrinth','github','app']:['all','mcpedl','github','app'];if(!ok.includes(S.src))S.src='all'}
+document.documentElement.dataset.theme=S.theme;
+/* ===== Sahifani qayta chizmasdan, faqat o‘zgargan joyini yangilash ===== */
+document.addEventListener('input',e=>{e.target._d=1},true);document.addEventListener('change',e=>{e.target._d=1},true);
+function mpAttrs(o,n){for(const at of [...o.attributes])if(!n.hasAttribute(at.name))o.removeAttribute(at.name);for(const at of [...n.attributes])if(o.getAttribute(at.name)!==at.value)o.setAttribute(at.name,at.value)}
+function mph(a,b){const bc=[...b.childNodes];
+  bc.forEach((n,i)=>{const o=a.childNodes[i];
+    if(!o){a.appendChild(n.cloneNode(true));return}
+    if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName){a.replaceChild(n.cloneNode(true),o);return}
+    if(n.nodeType!==1){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;return}
+    const tg=o.nodeName;mpAttrs(o,n);
+    if(tg=='TEXTAREA'){if(!o._d)o.value=n.textContent;return}
+    mph(o,n);
+    if(tg=='INPUT'&&!o._d){if(o.type=='checkbox'||o.type=='radio')o.checked=n.hasAttribute('checked');else o.value=n.getAttribute('value')||''}
+    if(tg=='SELECT'&&!o._d){const sel=[...n.options].find(x=>x.hasAttribute('selected'))||n.options[0];if(sel)o.value=sel.value}});
+  while(a.childNodes.length>bc.length)a.removeChild(a.lastChild)}
+function morphHTML(root,html){const t=document.createElement('div');t.innerHTML=html;mph(root,t)}
+function toast(t){toast.n=(toast.n||0)+1;const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+
+const TABS=[['home','🏠','Bosh sahifa'],['mods','🧱','Mods'],['create','⛏️','Mod yaratish'],['srv','🌐','Serverlar'],['set','⚙️','Sozlamalar']];
+const ONL=()=>navigator.onLine!==false;
+const OFFMSG='<div class="msg">📡 Internet yo‘q.<br>Bu bo‘lim ishlashi uchun internetga ulaning.</div>';
+const MC=new Map(),PG={},PULL=['home','mods','srv'];
+let ST=[],CV=null,tab='home',pend=null,xt=0;
+const mkEl=()=>{const e=document.createElement('div');e.className='pg';return e};
+const BLD={home:e=>home(e),mods:e=>mods(e),create:e=>create(e),srv:e=>servers(e),set:e=>set(e)};
+/* Bo‘limlar bir marta quriladi va saqlanadi; faqat torting-yangilash bilan yangilanadi. Serverlar va Sozlamalar har kirishda qayta quriladi. */
+function tabEl(t){const p=PG[t];
+  if(!p||t=='srv'||t=='set'||(p.off&&ONL())){const e=mkEl();PG[t]=e;BLD[t](e)}
+  return PG[t]}
+function inval(){PG.home=PG.mods=null;MC.clear()}
+function offl(M){M.off=1;M.innerHTML=OFFMSG+`<div style="display:grid;gap:10px;max-width:260px;margin:0 auto"><button class="btn" onclick="refresh()">Qayta urinish</button><button class="btn ghost" onclick="go('create')">Mod yaratish (oflayn)</button></div>`}
+function draw(v){
+  if(CV)CV.sc=MAIN.scrollTop;
+  const root=ST[1]&&ST[1].k=='tab'?ST[1].t:'home';
+  let el;
+  if(v.k=='tab')el=tabEl(v.t);
+  else{el=mkEl();v.el=el;if(v.k=='fav')favView(el);else if(v.k=='detail')detail(v.u,el);else if(v.k=='wiz')wiz(v.w,el);else admin(el)}
+  MAIN.innerHTML='';MAIN.appendChild(el);miScan(el);CV=v;tab=root;MAIN.scrollTop=v.sc||0;
+  $('#nav').innerHTML=TABS.filter(t=>(APPC().tabs||{})[t[0]]!==0).map(([k,i,n])=>`<button class="${k==root?'on':''}" onclick="go('${k}')"><span>${i}</span>${n}</button>`).join('');
+}
+function hpush(){if(!(history.state&&history.state.d))history.pushState({d:1},'');history.pushState({d:ST.length},'')}
+function nav(v){ST.push(v);hpush();draw(v)}
+const openD=u=>nav({k:'detail',u}),openW=w=>nav({k:'wiz',w});
+function go(t){
+  if(t=='home'){if(ST.length>1)history.go(1-ST.length);return}
+  const L=ST.length;
+  if(L==1){nav({k:'tab',t});return}
+  if(L==2){if(ST[1].k=='tab'&&ST[1].t==t)return;ST[1]={k:'tab',t};history.replaceState({d:2},'');draw(ST[1]);return}
+  pend=t;history.go(2-L);
+}
+function refresh(){const v=CV;if(!v)return;
+  if(v.k=='tab'){if(!PULL.includes(v.t))return;PG[v.t]=null;if(v.t=='srv'){for(const k in SC)delete SC[k]}else MC.clear()}
+  v.sc=0;loadCfg().then(()=>{apkUp();draw(v)})}
+const hdrUp=()=>{$('#edp').textContent=(J()?'JAVA':'BEDROCK')+' ⇄'};
+function qc(k){curCat=k;PG.mods=null;go('mods')}
+function swEd(){const v=J()?'bedrock':'java',ok=l=>l.some(x=>x[0]==S[v=='java'?'srcJ':'srcB']);S[J()?'srcJ':'srcB']=S.src;S.ed=v;S.src=ok(v=='java'?SRCS_J:SRCS_B)?S[v=='java'?'srcJ':'srcB']:'all';curCat='';save();inval();PG.create=null;hdrUp();CV.sc=0;draw(CV);toast('Nashr: Minecraft '+(v=='java'?'Java':'Bedrock'))}
+addEventListener('popstate',e=>{
+  const d=(e.state&&e.state.d)||0;
+  if(d==0){toast('Chiqish uchun yana bir marta bosing');clearTimeout(xt);
+    xt=setTimeout(()=>{if(!(history.state&&history.state.d))history.pushState({d:ST.length},'')},2200);return}
+  if(d>ST.length)return;
+  ST.length=d;
+  if(pend){const t=pend;pend=null;if(!(ST[1]&&ST[1].k=='tab'&&ST[1].t==t))ST[1]={k:'tab',t};history.replaceState({d:2},'');draw(ST[1]);return}
+  draw(ST[ST.length-1]);
+});
+addEventListener('online',()=>{if(CV&&CV.k=='tab'&&PG[CV.t]&&PG[CV.t].off)draw(CV)});
+function initNav(){
+  history.replaceState({d:0},'');history.pushState({d:1},'');
+  hdrUp();ST=[{k:'tab',t:'home'}];draw(ST[0]);
+  MAIN.addEventListener('click',e=>{const c=e.target.closest('.card[data-u]');if(c)openD(c.dataset.u)});
+  document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+  const P=$('#ptr'),PS=P.firstChild;let y0=0,pull=0,act=false;
+  const rst=()=>{P.style.transform='';P.style.opacity='';PS.style.transform='';PS.style.opacity=''};
+  MAIN.addEventListener('touchstart',e=>{act=MAIN.scrollTop<=0&&CV&&CV.k=='tab'&&PULL.includes(CV.t);y0=e.touches[0].clientY;pull=0},{passive:true});
+  MAIN.addEventListener('touchmove',e=>{if(!act)return;pull=e.touches[0].clientY-y0;
+    if(MAIN.scrollTop>0){act=false;rst();return}
+    if(pull>0){P.style.transform='translateY('+(Math.min(pull,90)/1.5-30)+'px)';P.style.opacity=Math.min(1,pull/70);PS.style.transform='rotate('+Math.min(pull,70)/70*360+'deg)'}},{passive:true});
+  MAIN.addEventListener('touchend',()=>{const ok=act&&pull>70;act=false;pull=0;
+    if(ok){PS.style.transform='';P.style.opacity=1;P.classList.add('spin');P.style.transform='translateY(8px)';refresh();setTimeout(()=>{P.classList.remove('spin');rst()},800)}else rst()});
+}
+
+const BASE='https://mcpedl.com';
+const SKIP=new Set(['maps','skins','vip','login','register','search','contact','cotm','addons','scripts','texture-packs','dashboard','user','category','moderation-guidelines','ios-install-guide','android-install-guide','windows-install-guide','cf-reward-program','page']);
+let AB=BASE;const abs=u=>{try{return new URL(u,AB).href}catch(e){return''}};
+async function html(path){
+  const url=path.startsWith('http')?path:BASE+path;AB=new URL(url).origin;
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw 0;const x=await r.text();if(!/<a /i.test(x))throw 0;return new DOMParser().parseFromString(x,'text/html')}finally{clearTimeout(t)}
+}
+const imgOf=el=>{const i=el&&el.querySelector('img');if(!i)return'';const s=i.getAttribute('data-src')||i.getAttribute('data-lazy-src')||i.getAttribute('src')||'';return s.startsWith('data:')?'':abs(s)};
+function parseList(doc){
+  const map=new Map();
+  doc.querySelectorAll('a[href]').forEach(a=>{
+    let u;try{u=new URL(a.getAttribute('href'),BASE)}catch(e){return}
+    if(!/(^|\.)mcpedl\.com$/.test(u.hostname))return;
+    const seg=u.pathname.split('/').filter(Boolean);
+    if(seg.length!==1||SKIP.has(seg[0]))return;
+    const key=BASE+'/'+seg[0]+'/',o=map.get(key)||{url:key,title:'',img:'',desc:''};
+    const t=a.textContent.trim();
+    if(t.length>o.title.length&&!/^[\d.]+$/.test(t))o.title=t;
+    if(!o.img){let n=a;for(let i=0;i<3&&n&&!o.img;i++,n=n.parentElement)o.img=imgOf(n);
+      const im=a.querySelector('img');if(im&&!o.title)o.title=im.alt||''}
+    if(!o.desc){const c=a.parentElement&&a.parentElement.parentElement,p=c&&[...c.querySelectorAll('p')].map(x=>x.textContent.trim()).find(x=>x.length>30&&x.length<300);if(p)o.desc=p}
+    map.set(key,o);
+  });
+  return [...map.values()].filter(o=>o.title);
+}
+const vkey=v=>v.split('.').map(x=>parseInt(x)||0);
+const vcmp=(a,b)=>{const x=vkey(a),y=vkey(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
+const vr=a=>{const l=(a||[]).filter(x=>/^\d+\.\d+(\.\d+)?$/.test(x)).sort(vcmp);return !l.length?'':l.length==1?l[0]:l[0]+'–'+l[l.length-1]};
+const dday=d=>{try{return new Date(d).toISOString().slice(0,10)}catch(e){return ''}};
+/* ===== O‘zbekchaga tarjima (Google gtx, zaxira: MyMemory). Natijalar qurilmada keshlanadi ===== */
+const TRC=(()=>{try{return JSON.parse(localStorage.getItem('bmt')||'{}')}catch(e){return {}}})();
+const trSave=()=>{try{const k=Object.keys(TRC);if(k.length>500)k.slice(0,200).forEach(x=>delete TRC[x]);localStorage.setItem('bmt',JSON.stringify(TRC))}catch(e){}};
+const trKey=t=>t.length>200?t.slice(0,100)+'…'+t.length+t.slice(-60):t;
+async function gtx(t){const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=uz&dt=t&q='+encodeURIComponent(t)),j=await r.json();if(!j||!j[0])throw 0;return{src:j[2]||'',txt:j[0].map(x=>x&&x[0]||'').join('')}}
+async function mym(t){const lp=/[Ѐ-ӿ]/.test(t)?'ru|uz':'en|uz',r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t.slice(0,480))+'&langpair='+lp),j=await r.json(),x=j&&j.responseData&&j.responseData.translatedText;if(!x||j.responseStatus!=200)throw 0;return{src:lp.split('|')[0],txt:x}}
+async function tr1(t){t=t.trim();if(!t)return '';const k=trKey(t);if(typeof TRC[k]=='string')return TRC[k];
+  for(const f of [gtx,mym]){try{const r=await tmo(f(t),8000),out=r.src=='uz'?t:r.\u0074xt;TRC[k]=out;trSave();return out}catch(e){}}
+  return null}
+async function trLong(t){const parts=[];let cur='';
+  for(const ln0 of t.split(/\n/))for(const ln of (ln0.length>900?ln0.split(/(?<=[.!?])\s+/):[ln0])){if(cur&&(cur+'\n'+ln).length>900){parts.push(cur);cur=ln}else cur=cur?cur+'\n'+ln:ln}
+  if(cur)parts.push(cur);const out=[];for(const q of parts){const r=await tr1(q);if(r===null)return null;out.push(r)}return out.join('\n')}
+async function trScan(root){if(!root||!ONL())return;const els=[...root.querySelectorAll('small[data-tr]:not([data-td])')].slice(0,20);if(!els.length)return;els.forEach(e=>e.dataset.td=1);
+  const txt=els.map(e=>e.textContent.replace(/\s+/g,' ').trim()),need=[];txt.forEach((t,i)=>{if(t&&typeof TRC[trKey(t)]!='string')need.push(i)});
+  if(need.length>1){try{const r=await tmo(gtx(need.map(i=>txt[i]).join('\n')),9000),parts=r.\u0074xt.split('\n');if(parts.length==need.length){need.forEach((i,j)=>{TRC[trKey(txt[i])]=r.src=='uz'?txt[i]:parts[j].trim()});trSave()}}catch(e){}}
+  for(let i=0;i<els.length;i++){const t=txt[i];if(!t)continue;const r=await tr1(t);if(r&&els[i].isConnected)els[i].textContent=r}}
+async function trDetail(M){for(const el of M.querySelectorAll('.tx[data-tr]')){const o=el.dataset.o||el.textContent,r=await trLong(o);
+  if(r&&r.trim()&&r.trim()!==o.trim()&&el.isConnected){el.textContent=r;const n=document.createElement('small');n.className='tn';n.innerHTML='🌐 O‘zbekchaga tarjima qilingan · <a href="#">Asl matn</a>';let on=true;
+    n.querySelector('a').onclick=e=>{e.preventDefault();on=!on;el.textContent=on?r:o;e.target.textContent=on?'Asl matn':'Tarjima'};el.after(n)}}}
+/* MCPEDL sahifasidan qo‘shimcha ma‘lumot (yangilangan sana, fayl, o‘zgarishlar) */
+async function mcInfo(u){const k='mi:'+u;if(TRC[k]&&typeof TRC[k]=='object')return TRC[k];
+  try{const h=await fetchProxy(u),d=new DOMParser().parseFromString(h,'text/html'),t=(d.body.textContent||'').replace(/\s+/g,' '),m=n=>(d.querySelector(`meta[property="${n}"]`)||{}).content||'';
+    const up=(t.match(/Updated\s+(\d{1,2}\s+[A-Za-z]{3,9},?\s+\d{4})/)||[])[1]||'',fl=t.match(/([\w.\-+()]+\.(?:mcaddon|mcpack|mcworld|mctemplate|zip))\s*\(([\d.]+\s*[KMG]B)\)/i)||[],vm=(fl[1]||'').match(/[vV]?(\d+(?:[._]\d+){1,3})/),ch=((t.match(/Latest Changes\s+(.*?)\s+Downloads/)||[])[1]||'').slice(0,600);
+    const imgs=[...new Set([m('og:image'),...[...d.querySelectorAll('img')].map(i=>i.getAttribute('data-src')||i.getAttribute('src')||'').filter(x=>/mcpedl\.com\/submissions|cdn\.mcpedl\.com\/(?!web)/i.test(x))])].filter(Boolean).slice(0,6);
+    const o={up,file:fl[1]||'',size:fl[2]||'',ver:vm?vm[1].replace(/_/g,'.'):'',mc:mcv(m('og:description')+' '+m('og:title'))||mcv(t.slice(0,2500)),ch,title:(m('og:title')||'').replace(/\s*[|–-]\s*(MCPEDL|Minecraft).*$/i,'').trim(),desc:m('og:description'),imgs};
+    if(!up&&!fl[1]&&!ch&&!o.title)return null;TRC[k]=o;trSave();return o}catch(e){return null}}
+/* Matndan Minecraft versiyasini topadi (masalan 1.21, 1.20.x, 1.19.80–1.21.5) */
+const mcv=t=>{const a=[...new Set(String(t||'').match(/(?<![\w.])1\.(?:[89]|[12]\d|30)(?:\.(?:\d{1,3}|x))?\+?(?![\w])/g)||[])];if(!a.length)return '';const pl=a.filter(x=>/^\d+\.\d+(\.\d+)?$/.test(x));return pl.length>1?vr(pl):a.slice(0,2).join(', ')};
+async function getMeta(u){
+  try{const r=await tmo(fetch('https://api.microlink.io/?url='+encodeURIComponent(u)+'&video=false&audio=false&iframe=false&screenshot=false'),9000),j=await r.json(),d=j&&j.data;if(d&&(d.title||d.description))return{t:d.title||'',d:d.description||'',i:(d.image&&d.image.url)||''}}catch(e){}
+  try{const h=await fetchProxy(u),d=new DOMParser().parseFromString(h,'text/html'),m=n=>(d.querySelector(`meta[property="${n}"]`)||d.querySelector(`meta[name="${n}"]`)||{}).content||'';return{t:m('og:title')||d.title||'',d:m('og:description')||m('description'),i:m('og:image')}}catch(e){}
+  return null}
+const md2t=t=>String(t||'').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/<[^>]+>/g,'').replace(/[#*_`>~|]/g,'').replace(/\n{3,}/g,'\n\n').trim();
+const IS_APP=!window.__FORCEWEB&&(location.protocol=='file:'||/androidplatform\.net$/.test(location.hostname));
+function apkUp(){const u=(APPC().links||{}).apk,b=document.querySelector('#apkb');if(!b)return;const ok=!IS_APP&&!S.apkx&&/^https?:\/\//i.test(u||'');b.style.display=ok?'flex':'none';if(ok)b.querySelector('a').href=u;b.querySelector('#apkx').onclick=()=>{S.apkx=1;save();b.style.display='none'}}
+function shareUrl(u){const base=IS_APP?((APPC().links||{}).site||''):location.href.split('#')[0];return base?base+'#d='+encodeURIComponent(u):u}
+function shareMod(){const l=shareUrl(window.SHU||''),h=document.querySelector('h1');
+  if(navigator.share)navigator.share({title:h?h.textContent:'BlockMods',url:l}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast('Havola nusxalandi')).catch(()=>toast(l))}
+function dl0(){const m=location.hash.match(/^#d=(.+)$/);if(!m)return;try{const u=decodeURIComponent(m[1]);if(/^(https:\/\/|gh:|mr:|ap:)/.test(u))setTimeout(()=>openD(u),300)}catch(e){}}
+const MI=(()=>{try{return JSON.parse(localStorage.getItem('bmi')||'{}')}catch(e){return {}}})(),miQ=[],MIW=[];let miRun=0,MIMG=null;
+const miSave=()=>{try{localStorage.setItem('bmi',JSON.stringify(MI))}catch(e){}};
+function miSet(im,src){const t=new Image();t.onload=()=>{im.src=src};t.src=src}
+/* Sahifaning og:image rasmini topadi: avval microlink, bo‘lmasa allorigins orqali */
+async function getOg(u){
+  try{const r=await tmo(fetch('https://api.microlink.io/?url='+encodeURIComponent(u)+'&video=false&audio=false&iframe=false&screenshot=false'),9000),j=await r.json(),i=j&&j.data&&j.data.image&&j.data.image.url;if(i)return i}catch(e){}
+  try{const r=await tmo(fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u)),9000),h=await r.text(),m=h.match(/<meta[^>]+(?:property|name)=["']og:image["'][^>]*content=["']([^"']+)/i)||h.match(/<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["']og:image["']/i);if(m)return m[1].replace(/&amp;/g,'&')}catch(e){}
+  return ''}
+function miPump(){while(miRun<2&&miQ.length){const[u,im]=miQ.shift();miRun++;getOg(u).then(i=>{MI[u]=[i||'',Date.now()];miSave();if(i)miSet(im,i)}).finally(()=>{miRun--;miPump()})}}
+function miLoad(u,im){if(MIMG===null){MIW.push([u,im]);return}const sl=u.split('/')[3];if(MIMG[sl]){miSet(im,MIMG[sl]);return}
+  const c=MI[u];if(c&&c[0]){miSet(im,c[0]);return}if(c&&Date.now()-c[1]<18e5)return;miQ.push([u,im]);miPump()}
+let CFG={};
+const APPC=()=>CFG.app||{};
+function loadCfg(){const db=dbUrl(),fin=()=>{if(MIMG===null)MIMG={};MIW.splice(0).forEach(([u,im])=>miLoad(u,im))};
+  if(!db||!ONL()){fin();return Promise.resolve(CFG)}
+  return tmo(fetch(db+'/config.\u006ason').then(r=>r.ok?r.json():{}),6000).then(j=>{CFG=j&&typeof j=='object'?j:{};MIMG=(CFG.mcimg&&typeof CFG.mcimg=='object')?CFG.mcimg:{};fin();return CFG}).catch(()=>{fin();return CFG})}
+function loadMimg(){const db=dbUrl(),done=j=>{MIMG=j&&typeof j=='object'?j:{};MIW.splice(0).forEach(([u,im])=>miLoad(u,im))};
+  if(!db||!ONL())return done({});fetch(db+'/config/mcimg.\u006ason').then(r=>r.ok?r.json():{}).then(done).catch(()=>done({}))}
+const MIO=typeof IntersectionObserver=='function'?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){MIO.unobserve(e.target);miLoad(e.target.dataset.mu,e.target)}}),{rootMargin:'200px'}):null;
+function miScan(root){trScan(root);if(!MIO||!root)return;root.querySelectorAll('img[data-mu]').forEach(im=>{if(!im.dataset.mo){im.dataset.mo=1;MIO.observe(im)}})}
+const cards=h=>{const r=cards0(h);setTimeout(()=>miScan(MAIN),80);return r};
+const card1=p=>`<div class="card" data-u="${esc(p.url)}"><div class="im ${p.img?'':'g'}">${p.img?`<img src="${esc(p.img)}" ${/^https:\/\/mcpedl\.com\//.test(p.url)&&!p.ov?`data-mu="${esc(p.url)}"`:''} loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('g');this.remove()">`:`<span>${p.e||'🧩'}</span>`}${p.cat?`<span class="tg">${esc(p.cat)}</span>`:''}${favBtn(p.url,p.title,p.img)}</div><div class="bd"><b>${esc(p.title)}</b><small${p.tr?' data-tr="1"':''}>${esc(p.desc)}</small>${p.meta?`<div class="mt">${esc(p.meta)}</div>`:''}</div></div>`;
+const cards0=h=>h.length?`<div class="grid">${h.map(card1).join('')}</div>`:'<div class="msg">Hech narsa topilmadi</div>';
+const cardsH=h=>{const r=`<div class="hs">${h.map(card1).join('')}</div>`;setTimeout(()=>miScan(MAIN),80);return r};
+const loading='<div class="msg">Yuklanmoqda…</div>',loadingG='<div class="grid">'+'<div class="sk"></div>'.repeat(6)+'</div>';
+const fail=e=>{const m=e&&(e.errors?e.errors[0]:e),d=m&&m.message?`<br><small>(${esc(m.message)})</small>`:'',u=S.src=='mcpedl'?'https://mcpedl.com':S.src=='modrinth'?'https://modrinth.com':S.src=='github'?'https://github.com':'';
+  return `<div class="msg">${failTxt()}${d}<br><br><div style="display:grid;gap:10px;max-width:260px;margin:0 auto"><button class="btn" onclick="refresh()">Qayta urinish</button><button class="btn ghost" onclick="go('set')">Sozlamalar</button>${u?`<a class="btn ghost" href="${u}" target="_blank" rel="noopener">Saytni ochish</a>`:''}${J()?'':'<button class="btn ghost" onclick="quickJava()">Java rejimi</button>'}</div></div>`};
+function quickJava(){S.srcB=S.src;S.ed='java';S.src='modrinth';curCat='';save();inval();go('home');if(ST.length==1)draw(CV);toast('Java rejimi yoqildi')}
+function parseGen(doc,base){
+  const host=new URL(base).hostname,map=new Map();
+  doc.querySelectorAll('a[href]').forEach(a=>{let u;try{u=new URL(a.getAttribute('href'),base)}catch(e){return}
+    if(u.hostname!==host||u.pathname.length<4)return;
+    const key=u.origin+u.pathname,o=map.get(key)||{url:key,title:'',img:'',desc:''};
+    const t=a.textContent.trim().replace(/\s+/g,' ');if(t.length>o.title.length&&t.length<120)o.title=t;
+    if(!o.img){let n=a;for(let i=0;i<3&&n&&!o.img;i++,n=n.parentElement)o.img=imgOf(n)}
+    const im=a.querySelector('img');if(im&&!o.title)o.title=im.alt||'';
+    map.set(key,o)});
+  return [...map.values()].filter(o=>o.img&&o.title);
+}
+async function cfApi(path){
+  const url='https://api.curseforge.com/v1'+path,h={'x-api-key':S.cfkey,Accept:'application/json'},via=[u=>u];
+  return Promise.any(via.map(async v=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(v(url),{headers:h,signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}));
+}
+const J=()=>S.ed=='java';
+const CATS=[['','Barchasi','/category/mods/addons/','addon'],['weapons','Qurol','/addons/armor-tools-and-weapons/','weapon'],['skin','Skin','/skins/','skin'],['mobs','Moblar','/skins/mobs/','mob'],['blocks','Bloklar','/?s=blocks+addon','block'],['xray','X-ray','/?s=xray','xray'],['nightvision','Night vision','/?s=night+vision','night vision'],['texture','Texture','/texture-packs/','texture pack'],['maps','Xaritalar','/maps/','map'],['horror','Qo‘rqinchli','/addons/horror/','horror']];
+const JCATS=[['','Barchasi','','mod'],['weapons','Qurol','','mod','equipment'],['mobs','Moblar','','mod','mobs'],['blocks','Bloklar','','mod','decoration'],['xray','X-ray','xray','mod'],['nightvision','Night vision','night vision','mod'],['shaders','Shaderlar','','shader',null,6552],['rp','Resource pack','','resourcepack',null,12],['dp','Data pack','','datapack',null,6945],['modpack','Modpack','','modpack',null,4471]];
+const cats=()=>{const b=J()?JCATS:CATS,c=Object.entries(CFG.cats||{}).filter(([k,v])=>v&&v.n).map(([k,v])=>[k,v.n,v.n,v.n]);return c.length?[...b,...c]:b};
+/* Ichki katalog: MCPEDL'dan olingan real modlar (proksi kerak emas) */
+const EM={weapons:'⚔️',mobs:'🐾',texture:'🎨',horror:'👻',addon:'🧩'};
+const CAT=[
+['my-little-pony-add-on','My Little Pony Add-On','Fantasy','addon','3.3','44.3k','THAT PONY ON FIRE','Poni qo‘shadi va o‘zingizni poniga aylantirish imkonini beradi.'],
+['creative-mode','Creative Mode [Achivement Friendly]','Survival','addon','3.6','388.1k','voxenMC2','Yutuqlarni yo‘qotmasdan cheksiz bloklar va uchish imkoniyati.'],
+['alchemycraft','AlchemyCraft','Armor, Tools & Weapons','weapons','5','1.7k','Beheaded','Yangi iksirlar va ulardan foydalanishning yangi usullari.'],
+['mysterious-challenge-part1','Mysterious Challenge Part1 V1','Data Packs','addon','5','4.2k','HuyNacl','Kutilmagan qobiliyat va hodisalarga to‘la sirli sinov.'],
+['lost-world-forgotten-structures','Lost World Forgotten Structures','Survival','addon','3.4','6k','Blackeagle','15 ta katta unutilgan inshoot: qal’a, ma’bad, laboratoriya va boshqalar.'],
+['utility-questbook','Utility Questbook','Utility','addon','3.7','503','Anshbeingreal','UtilityCraft uchun 772 ta vazifali norasmiy kitob.'],
+['particle-trails-addon-custom-walking-effects','Particle Trails Addon','Fantasy','addon','5','2.7k','RACING RAFTAAR','Yurganingizda sehr, olov yoki galaktika zarrachalari iz qoldiradi.'],
+['chess-mc','Chess.craft','Miscellaneous','texture','5','635','obbyguy3','Minecraft ichida shaxmat: botlar, reyting va o‘yin tahlili.'],
+['fairy-horse-in-minecraft','Fairy horse in Minecraft','Fantasy','mobs','5','264','Playingwizard','Qanotli, o‘rgatiladigan va minib yuriladigan sehrli ot.'],
+['the-battle-of-pillagers-revamp-edition','The Battle of Pillagers: Revamp Edition','Roleplay','addon','5','87k','Garen GamerS 3','Fraksiyalar o‘rtasidagi katta urush addoni.'],
+['scaremobs-protect-crops-from-mobs','Scaremobs','Mobs','mobs','5','67','EliteGamerz01','Dushman mobdan ekinlarni himoya qiluvchi uch xil qo‘rqitgich.'],
+['adha-craft-beta-program','Adha Craft','Realistic','texture','5','99.2k','GU Studios','Qassoblik va fermerlik tizimlari qo‘shilgan beta versiya.'],
+['orbital-strike-cannon-pe','Orbital Strike Cannon PE','Themed','weapons','3.6','69.3k','HuyNacl','Wemmbu’ning mashhur orbital zarba to‘pi.'],
+['divine-judgment-grand-celestial-relic-op','Divine Judgment: Grand Celestial Relic','Armor, Tools & Weapons','weapons','3.8','7.3k','Verocrft','Osmondan zarba beradigan kuchli OP katta qilich.'],
+['sword-block-be','Sword Block BE','Armor, Tools & Weapons','weapons','5','2k','A.L.L.','Java’dagidek qilich bilan to‘sish imkoniyati.'],
+['void-fog-be','Void Fog BE','Horror','horror','5','2k','A.L.L.','Eski Minecraft’dagi qorong‘i g‘orlar va void tumani qaytadi.'],
+['classic-reborn-christmas-edition','Classic Reborn Christmas Edition','Themed','texture','5','82','A.L.L.','Klassik uslub va Yangi yil muhiti bir joyda.'],
+['classic-reborn-2015-halloween-edition','Classic Reborn 2015 Halloween Edition','Horror','horror','5','2k','A.L.L.','2015-yil Halloween muhitini qaytaruvchi klassik tahrir.'],
+['multiblock-miner','MultiBlock Miner','Armor, Tools & Weapons','weapons','3.3','13.9k','KairoStudio','Bir vaqtda katta maydonni qazadigan besh xil o‘roq.'],
+['titanic-trees-lvrkmc','Titanic Trees - LVRKmc','Realistic','texture','5','665','LVRKmc','Ulkan daraxtlar va 2×2 tanali daraxtlar o‘rmonni o‘zgartiradi.'],
+['more-events-remastered','More Events Remastered','Themed','texture','4.1','201.1k','Alien Edds','Tornado va boshqa tabiiy ofatlar qo‘shuvchi addon.'],
+['every-mob-you-kill-duplicates','Every Mob You Kill Duplicates','Data Packs','mobs','5','7k','Flappyguy','O‘ldirgan har bir mob ikkilanadi.'],
+['every-block-you-break-explodes','Every Block You Break Explodes','Data Packs','addon','3.6','15.3k','Flappyguy','Siz sindirgan har bir blok portlaydi.'],
+['dying-drops-op-items','Dying Drops OP Items','Simplistic','addon','5','2.5k','Verocrft','O‘lganda tasodifiy kuchli buyumlar tushadi.'],
+['baku-tpa-plus','Baku Tpa plus','Utility','addon','5','307','BAKUTHEBUILDER','Chat buyruqlari bilan teleport so‘rovlari.'],
+['weapons-infinity','WEAPONS-Infinity','Armor, Tools & Weapons','weapons','4.3','11.4k','YTAUN','3D Infinity qo‘lqopi va kuchli qobiliyatlar.'],
+['space-beyond-earth','Space: Beyond Earth','Armor, Tools & Weapons','weapons','3.3','14.3k','Arshad Abdul Kadir','Raketa yasab 20 ta sayyora va yo‘ldoshni kashf eting.'],
+['easy-build-copy','Easy Build Copy','Utility','addon','5','1.5k','MakoEnergyGamer','Binolarni nusxalash, aylantirish va qo‘yish uchun tayoqcha.'],
+['mob-carrier','Mob Carrier +','Survival','addon','5','441','Trixo MC','Deyarli har qanday mobni ko‘tarib, boshqa joyga ko‘chirish.'],
+['squid-games-npc-trades-op-items','Squid Games Npc Trades OP Items!','Data Packs','addon','3.5','23.9k','StarkerYTxd','Uch NPC tuproq evaziga OP buyumlar almashtiradi.'],
+['miyabi-family','Miyabi Family','Roleplay','mobs','4.3','1.2k','LVRKmc','Ikki animatsiyali anime hamroh: boqish, davolash, jang.'],
+['funiland-armors','Funiland Tactical Gear','Roleplay','weapons','5','4k','PinoElArbolitoQueBrilla','Taktik va apokaliptik zirh to‘plamlari.'],
+['rsr-phone','RSR Phone - Achievement Friendly','Technology','addon','5','894','Randi_Saputra_R','6 rangli telefon: bozor, bank va xabarlar.'],
+['rsr-tree-capitator-achievement-friendly','RSR Tree Capitator','Survival','addon','4.3','11.5k','Randi_Saputra_R','Istalgan bolta bilan butun daraxtni kesish.'],
+['the-cursed-forest','THE CURSED FOREST','Armor, Tools & Weapons','horror','5','146','Playingwizard','Har kecha ovlaydigan qo‘rqinchli mahluqlar.'],
+['survival-backpack-travel-bag','Survival Backpack - Travel Bag','Survival','addon','3.3','7.9k','brgamers_addons','3D ryukzak, 16 rang va qo‘shimcha joy.'],
+['dragons-realms','Dragon’s Realms','Vanilla+','mobs','5','3.3k','brgamers_addons','8 xil unsur ajdahosini o‘rgating va minib yuring.'],
+['goku-ultra-instinct-deluxe','Goku Ultra Instinct Deluxe','PvP','texture','1','709','remo_brownyt','Goku transformatsiyalari va kuchli jang qobiliyatlari.'],
+['falling-trees','Falling trees','Utility','addon','4.2','11.6k','Tohidsayyed43','Daraxt kesilganda chiroyli qulash effekti.'],
+['ores-drop-op-items-ys','Ores Drop OP Items [ YS ]','Data Packs','addon','5','3.5k','YashuStudio','Rudalardan OP buyumlar tushadi.'],
+['zcmoneblock','ZC Modded One Block Modpack','Armor, Tools & Weapons','weapons','4','19.8k','ZorroCraft 2.O','Yangi One Block sarguzashti: orollar, bosslar, topshiriqlar.'],
+['infinite-trades-with-villagers-and-wandering','Infinite trades with villagers','Survival','addon','4','343','Wolf_Master2075','Qishloq ahli va sayyor savdogar bilan cheksiz savdo.'],
+['ultimate-coordinates-hud-speedometer-death-saver','Ultimate Coordinates HUD','Utility','addon','1.7','3.3k','RACING RAFTAAR','Spidometr, koordinata va o‘lgan joyni saqlash.'],
+['xlcreations-evil-nun-addon','Evil Nun Addon','Horror','horror','4','51','Official XLCreations','Sizni to‘xtovsiz quvadigan qo‘rqinchli rohiba.'],
+['better-tree-chopper-by-ash-blast','Better Tree Chopper','Survival','addon','3.8','11.9k','Ash Blast','Bitta bolta bilan butun daraxtni kesish.'],
+['js-mythology-brazil','JS Mythology Brazil','Cosmetics','mobs','4','28.7k','J.S.Art','Braziliya mifologiyasi va afsonalari mahluqlari.'],
+['zenxveda-auto-totem','ZenXveda Auto Totem','Armor, Tools & Weapons','weapons','4.1','42.2k','ZenXveda Official','Totem avtomatik qo‘lga o‘tadi va statistika yuritiladi.'],
+['legend-of-zelda-items','Legend of Zelda Items','Armor, Tools & Weapons','weapons','5','2.5k','VelVoxelRaptor2','Master Sword va boshqa Zelda buyumlari.'],
+['gaiola-de-mobs','Gaiola de Mobs','Armor, Tools & Weapons','weapons','5','107','SABI1BAS','Mobni qafasga olib, istalgan joyda qo‘yib yuborish.'],
+['old-pigman-plus','Old Pigman Plus [+7 Nether Biomes]','Vanilla+','mobs','5','292','IsraOrbit','Eski cho‘chqa odam qaytadi va 7 yangi Nether biomi.'],
+['mahoraga-wheel-of-adaptation','Mahoraga: Wheel of Adaptation','Data Packs','addon','4','5k','TheDemonTuan','Zarbaga moslashib, uni qaytib o‘tkazmaydigan g‘ildirak.'],
+['doctor-doooom','Doctor Doooom','Themed','texture','3','7.3k','VelVoxelRaptor2','Doctor Doom kostyumi va qobiliyatlari.'],
+['ultidimsmp','Ultimate Dimensions Modpack','Armor, Tools & Weapons','weapons','5','48.3k','ZorroCraft 2.O','7 ta addon bitta katta paketda.'],
+['every-kill-makes-me-stronger-achievements-friendly','Every Kill Makes Me STRONGER! V2','Survival','addon','3','3.2k','Cúp Sắt Biết Đi','Har bir mob o‘ldirish sizni doimiy kuchliroq qiladi.'],
+['quarantine-phase-modifier','Quarantine phase modifier','Data Packs','addon','5','220','STRYFEFLEX','Parazitlar addoniga faza tizimi qo‘shadi.'],
+['useful-slime','Useful Slime','Armor, Tools & Weapons','weapons','4.3','158.5k','Iced Fox Studios','Slime etik, qilich va otish qurollari.']
+].map(a=>({u:`https://mcpedl.com/${a[0]}/`,t:a[1],c:a[2],k:a[3],r:a[4],dl:a[5],by:a[6],d:a[7]}));
+function catItems(q,cat){const ql=q.toLowerCase(),k=cat&&cat[0],kw={blocks:['block','blok'],xray:['x-ray','xray'],nightvision:['night vision']}[k],OV=CFG.mcover||{};
+  const O=x=>OV[x.u.split('/')[3]]||{};
+  return CAT.filter(x=>{const o=O(x);if(o.h)return false;const t=((o.t||x.t)+' '+(o.d||x.d)).toLowerCase();return(!ql||t.includes(ql))&&(!k||(kw?kw.some(w=>t.includes(w)):x.k==k))}).map(x=>{const o=O(x);return{url:x.u,title:o.t||x.t,img:o.i||art(x.t,EM[x.k]||'🧩'),ov:!!o.i,e:EM[x.k]||'🧩',cat:x.c,meta:'⭐ '+x.r+' · ⬇ '+x.dl+(o.v?' · v'+o.v:'')+((o.mc||mcv(x.t+' '+x.d))?' · MC '+(o.mc||mcv(x.t+' '+x.d)):''),desc:o.d||x.d,f:o.f,uz:1}})}
+const more=()=>'';
+const failTxt=()=>'Manbadan ma’lumot olib bo‘lmadi. Sozlamalar → Ulanishni tekshirish orqali sababini ko‘ring.';
+const art=(t,e)=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))%360;let r='';for(let i=0;i<14;i++){const x=(h*7+i*53)%300,y=(h*3+i*37)%160;r+=`<rect x="${x}" y="${y}" width="22" height="22" opacity="${.05+(i%4)*.03}" fill="#fff"/>`}
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},90%,38%)"/><stop offset="1" stop-color="hsl(${(h+70)%360},90%,16%)"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/>${r}<text x="160" y="112" font-size="68" text-anchor="middle">${e}</text></svg>`)};
+async function dbGet(p){const db=dbUrl();if(!db)return {};const r=await fetch(`${db}/${p}.\u006ason`);if(!r.ok)throw new Error('Baza '+r.status);return (await r.json())||{}}
+/* ===== Jonli MCPEDL ro‘yxati: sahifalar ommaviy CORS-proksilar orqali o‘qiladi va qurilmada keshlanadi ===== */
+const PXS=[u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),u=>'https://corsproxy.io/?url='+encodeURIComponent(u),u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)];
+async function fetchProxy(u,ms=9000){for(const f of PXS){try{const r=await tmo(fetch(f(u)),ms);if(!r.ok)continue;const t=await r.text();if(t&&t.length>300)return t}catch(e){}}throw new Error('Sahifani olib bo‘lmadi')}
+function lsPut(k,v){const pr=()=>{const ks=Object.keys(localStorage).filter(x=>x.startsWith('bml:'));ks.slice(0,Math.max(1,ks.length-25)).forEach(x=>localStorage.removeItem(x))};
+  try{localStorage.setItem(k,JSON.stringify(v));pr()}catch(e){try{pr();localStorage.setItem(k,JSON.stringify(v))}catch(e2){}}}
+const RESV=new Set('addons maps skins texture-packs scripts vip login register search contact dashboard moderation-guidelines cotm cf-reward-program ios-install-guide android-install-guide windows-install-guide category user tag'.split(' '));
+function parseMcp(html){const d=new DOMParser().parseFromString(html,'text/html'),out=[],seen=new Set(),abs=h=>{try{return new URL(h,'https://mcpedl.com/').href}catch(e){return ''}};
+  for(const a of d.querySelectorAll('a[href]')){const h=abs(a.getAttribute('href'));const m=h.match(/^https:\/\/mcpedl\.com\/([a-z0-9][a-z0-9-]*)\/?$/i);if(!m||RESV.has(m[1].toLowerCase())||seen.has(m[1]))continue;
+    const t=a.textContent.trim().replace(/\s+/g,' ');if(t.length<3||/^[\d.,]+[kKmM]?$/.test(t))continue;
+    let c=a;while(c.parentElement&&c.parentElement!==d.body&&c.parentElement.querySelectorAll('a[href*="/user/"]').length<=1)c=c.parentElement;
+    const ua=c.querySelector('a[href*="/user/"]');if(!ua)continue;seen.add(m[1]);
+    const parts=[],tw=d.createTreeWalker(c,4);let nd;while(nd=tw.nextNode()){const x=nd.textContent.replace(/\s+/g,' ').trim();if(x)parts.push(x)}
+    const ri=parts.findIndex((x,i)=>i>0&&/^\d(\.\d)?$/.test(x)),rating=ri>0?parts[ri]:'',dl=ri>0?(parts.slice(ri+1,ri+4).find(x=>/^[\d.,]+[kKmM]?$/.test(x))||''):'';
+    const ca=[...c.querySelectorAll('a')].find(x=>/mcpedl\.com\/(addons|maps|skins|texture-packs|scripts)\//i.test(abs(x.getAttribute('href')))),dm=parts.join(' ').match(/(\d{1,2}\s+[A-Z][a-z]{2},?\s+\d{4})/),
+      desc=[...c.querySelectorAll('p,div,span')].filter(x=>!x.children.length&&x.textContent.trim().length>30).map(x=>x.textContent.trim().replace(/\s+/g,' ')).sort((x,y)=>y.length-x.length)[0]||'';
+    let img='';const im=[...c.querySelectorAll('img')].map(i=>i.getAttribute('data-src')||i.getAttribute('data-lazy-src')||(i.getAttribute('srcset')||'').split(' ')[0]||i.getAttribute('src')||'').find(x=>x&&!/\/web\/|icon|logo|\.svg|data:/i.test(x));
+    if(im)img=abs(im);else{const bg=(c.innerHTML.match(/url\((['"]?)(https?:[^)'"]+?\.(?:png|jpe?g|webp))\1\)/i)||[])[2];if(bg)img=bg}
+    out.push({url:'https://mcpedl.com/'+m[1]+'/',title:t,rating,dl,cat:ca?ca.textContent.trim():'',by:ua.textContent.trim(),date:dm?dm[1]:'',desc,img})}
+  return out}
+const LIVEP={'':'category/mods/addons',weapons:'addons/armor-tools-and-weapons',horror:'addons/horror',texture:'texture-packs',maps:'maps',skin:'skins'};
+async function liveItems(cat,page){const k=(cat&&cat[0])||'';if(!(k in LIVEP))return [];const base='https://mcpedl.com/'+LIVEP[k]+'/',u=page>0?base+'page/'+(page+1)+'/':base,ck='bml:'+u;
+  try{const c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<18e5)return c.v}catch(e){}
+  const v=parseMcp(await fetchProxy(u));if(v.length)lsPut(ck,{t:Date.now(),v});return v}
+const mapLive=x=>{const o=(CFG.mcover||{})[x.url.split('/')[3]]||{};if(o.h)return null;window.LIVE=window.LIVE||{};LIVE[x.url]=x;const im=o.i||x.img;
+  return{url:x.url,title:o.t||x.title,img:im||art(x.title,'🧩'),ov:!!im,e:'🧩',cat:x.cat,meta:'⭐ '+(x.rating||'–')+' · ⬇ '+(x.dl||'0')+(x.date?' · '+x.date:'')+(o.v?' · v'+o.v:'')+((o.mc||mcv(x.title+' '+x.desc))?' · MC '+(o.mc||mcv(x.title+' '+x.desc)):''),desc:o.d||x.desc,f:o.f,tr:o.d?0:1,live:1}};
+async function one(s,{q='',cat,page=0,fast=0}={}){
+  cat=cat||cats()[0];const t=q||(cat[0]?cat[J()?2:3]:'');
+  if(s=='mcpedl'){const emb=catItems(q,cat[0]?cat:null);if(q)return page==0?emb:[];const lv=(await tmo(liveItems(cat,page),fast?3500:12000).catch(()=>[])).map(mapLive).filter(Boolean);return page==0?[...lv,...emb]:lv}
+  if(s=='app'){if(page>0)return [];const o=await dbGet('mods/'+(J()?'java':'bedrock'));window.AP=window.AP||{};const ql=t.toLowerCase();
+    return Object.entries(o).filter(([k,v])=>v&&v.t).map(([id,v])=>{AP[id]=v;return{url:'ap:'+id,title:v.t,img:v.i||art(v.t,EM[v.k]||'🧩'),desc:v.d||'',k:v.k||'',meta:(v.v?'v'+v.v:'')+(v.mc?(v.v?' · ':'')+'MC '+v.mc:''),f:v.f,tr:1}}).filter(x=>(!ql||(x.title+' '+x.desc).toLowerCase().includes(ql))&&(!cat[0]||x.k==cat[0])).reverse()}
+  if(s=='github'){const tp=J()?['minecraft-mod','fabric-mod','forge-mod','minecraft-forge','minecraft-fabric']:['mcaddon','minecraft-bedrock-addon','bedrock-addon','minecraft-addon','mcpack'];window.GH=window.GH||{};
+    const tq='('+tp.map(x=>'topic:'+x).join(' OR ')+')',r=await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent((t?t+' ':'')+tq)}${t?'':'&sort=updated'}&order=desc&per_page=30&page=${page+1}`);if(!r.ok)throw new Error('GitHub '+r.status);
+    return ((await r.json()).items||[]).map(p=>{GH[p.full_name]=p;return{url:'gh:'+p.full_name,title:p.name,img:`https://opengraph.githubassets.com/1/${p.full_name}`,desc:p.description||'',meta:'★ '+p.stargazers_count+(p.language?' · '+p.language:'')+' · '+(p.pushed_at||'').slice(0,10)+(mcv((p.name||'')+' '+(p.description||''))?' · MC '+mcv((p.name||'')+' '+(p.description||'')):''),cat:p.owner&&p.owner.login,tr:1,e:'🐙'}})}
+  if(s=='modrinth'){const f=[[`project_type:${cat[3]||'mod'}`]];if(cat[4])f.push([`categories:${cat[4]}`]);
+    const r=await fetch(`https://api.modrinth.com/v2/search?query=${encodeURIComponent(t)}&index=${t?'relevance':'newest'}&limit=20&offset=${page*20}&facets=${encodeURIComponent(JSON.stringify(f))}`);if(!r.ok)throw new Error('Modrinth '+r.status);
+    return (await r.json()).hits.map(p=>({url:'mr:'+p.project_id,title:p.title,img:p.gallery?.[0]||p.icon_url||'',desc:p.description,meta:'⬇ '+fmt(p.downloads)+(vr(p.versions)?' · MC '+vr(p.versions):''),cat:(p.display_categories||p.categories||[])[0],tr:1}))}
+  throw 0;
+}
+const tmo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('vaqt tugadi')),ms))]);
+async function items(o={}){const k=[S.ed,S.src,dbUrl(),o.q||'',(o.cat&&o.cat[0])||'',o.page||0].join('|'),c=MC.get(k);
+  if(c&&Date.now()-c.t<6e5)return c.v;
+  const v=await items0(o);MC.set(k,{t:Date.now(),v});return v}
+async function items0(o={}){
+  if(S.src!='all')return one(S.src,o);
+  const L=(J()?['app','modrinth','github']:['app','mcpedl','github']);
+  const R=await Promise.allSettled(L.map(s=>tmo(one(s,{...o,fast:1}),6000))),ok=R.filter(r=>r.status=='fulfilled').map(r=>r.value);
+  if(!ok.length)throw R[0].reason;
+  const out=[],seen=new Set();
+  for(let i=0;;i++){let any=false;for(const a of ok)if(a[i]){any=true;if(!seen.has(a[i].url)){seen.add(a[i].url);out.push(a[i])}}if(!any)break}
+  return out;
+}
+
+/* ---------- BOSH SAHIFA ---------- */
+let hq;
+function home(M){
+  const $=s=>M.querySelector(s);M.off=0;if(!ONL())return offl(M);
+  M.innerHTML=`<div class="top"><input id="q" type="search" placeholder="${J()?'Java':'Bedrock'} modlarini qidirish…" enterkeyhint="search"><button class="btn" id="qb">Top</button></div><div class="chips">${cats().slice(1,9).map(c=>`<button class="chip" onclick="qc('${c[0]}')">${c[1]}</button>`).join('')}</div><div id="out">${loadingG}</div>`;
+  const run=async()=>{const q=$('#q').value.trim();if(!q)return feed(M);$('#out').innerHTML=loadingG;
+    try{$('#out').innerHTML=`<h2>“${esc(q)}” natijalari</h2>`+cards((await items({q})).slice(0,30))}catch(e){$('#out').innerHTML=fail(e)}};
+  $('#qb').onclick=run;$('#q').onkeydown=e=>e.key=='Enter'&&run();
+  $('#q').oninput=()=>{clearTimeout(hq);hq=setTimeout(run,700)};
+  feed(M);
+}
+async function annBanner(){const a=CFG.announcement;if(!a||!a.t||(a.exp&&a.exp<Date.now()))return '';
+  const t=`📢 ${esc(a.t)}`;return a.l&&/^https?:\/\//i.test(a.l)?`<a class="set" href="${esc(a.l)}" target="_blank" rel="noopener" style="display:block;border-color:var(--rd);color:inherit;text-decoration:none">${t} →</a>`:`<div class="set" style="display:block;border-color:var(--rd)">${t}</div>`}
+async function feed(M){const $=s=>M.querySelector(s);
+  try{const[a,ann]=await Promise.all([items(),annBanner()]);
+    $('#out').innerHTML=ann+(a.length>8?`<div class="hd"><h2>Tavsiya</h2></div>${cardsH(a.slice(0,6))}`:'')+`<div class="hd"><h2>Yangi modlar</h2><button class="rb" onclick="refresh()" aria-label="Yangilash">↻</button></div>${cards(a.length>8?a.slice(6,22):a.slice(0,12))}`}
+  catch(e){$('#out').innerHTML=fail(e)}
+}
+
+/* ---------- MOD TAFSILOTI ---------- */
+async function detail(url,M){const $=s=>M.querySelector(s);
+  const bk=`<button class="back" onclick="history.back()">&lt; Orqaga</button>`,gal=im=>im.length?`<div class="gal">${im.map(u=>`<img src="${esc(u)}" loading="lazy" alt="">`).join('')}</div>`:'';
+  M.innerHTML=bk+loading;if(!ONL()){M.innerHTML=bk+OFFMSG;return}
+  window.SHU=url;const btn=(h,t,c)=>`<a class="btn ${c||''}" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  const show=i=>{const rows=(i.meta||[]).filter(x=>x[1]).map(x=>`<div class="ir"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('');
+    M.innerHTML=bk+`<div style="display:flex;gap:10px;align-items:flex-start"><h1 style="font-size:18px;flex:1;margin:0">${esc(i.title)}</h1>${favBtn(url,i.title,(i.imgs||[])[0],1)}</div>${gal(i.imgs||[])}${rows?`<div class="inf">${rows}</div>`:''}${i.desc?`<h2>Tavsif</h2><p class="tx"${i.uz?'':' data-tr="1"'} data-o="${esc(i.desc)}">${esc(i.desc)}</p>`:''}${i.cl?`<h2>So‘nggi o‘zgarishlar</h2><p class="tx" data-tr="1" data-o="${esc(i.cl)}">${esc(i.cl)}</p>`:''}<div style="margin-top:14px;display:grid;gap:10px">${(i.dl||[]).join('')}<button class="btn ghost" onclick="shareMod()">🔗 Ulashish</button></div>${i.note?`<p style="color:var(--mt);margin-top:12px;font-size:13px">${esc(i.note)}</p>`:''}`;trDetail(M)};
+  const cx=CAT.find(x=>x.u==url);
+  if(cx){const o=(CFG.mcover||{})[cx.u.split('/')[3]]||{},base={title:o.t||cx.t,imgs:[o.i||MI[cx.u]&&MI[cx.u][0]||(MIMG&&MIMG[cx.u.split('/')[3]])||art(cx.t,EM[cx.k]||'🧩')],desc:o.d||cx.d,uz:1,
+      note:'MCPEDL fayllarni faqat o‘zining yuklash sahifasi orqali beradi, shuning uchun bu yerda to‘g‘ridan-to‘g‘ri havola yo‘q.',dl:[btn(o.u||cx.u,o.u?'Yuklab olish':'MCPEDL’da yuklash')],
+      meta:[['Toifa',cx.c],['Reyting','⭐ '+cx.r],['Yuklashlar',cx.dl],['Muallif',cx.by],['Mod versiyasi',o.v?'v'+o.v:''],['Minecraft versiyasi',o.mc||mcv(cx.t+' '+cx.d)]]};
+    show(base);
+    mcInfo(cx.u).then(inf=>{if(!inf||!M.isConnected)return;show({...base,imgs:[...new Set([...(inf.imgs||[]),...base.imgs])].slice(0,6),meta:[...base.meta.slice(0,4),['Mod versiyasi',o.v?'v'+o.v:inf.ver?'v'+inf.ver:''],['Minecraft versiyasi',o.mc||mcv(cx.t+' '+cx.d)||inf.mc],['Yangilangan',inf.up],['Fayl',inf.file?inf.file+(inf.size?' ('+inf.size+')':''):'']],cl:inf.ch})});return}
+  if(/^https:\/\/mcpedl\.com\//.test(url)){const L=(window.LIVE||{})[url]||{},o=(CFG.mcover||{})[url.split('/')[3]]||{},base={title:o.t||L.title||'Mod',imgs:[o.i||L.img||''].filter(Boolean),desc:o.d||L.desc||'',
+      note:'MCPEDL fayllarni faqat o‘zining yuklash sahifasi orqali beradi, shuning uchun bu yerda to‘g‘ridan-to‘g‘ri havola yo‘q.',dl:[btn(o.u||url,o.u?'Yuklab olish':'MCPEDL’da yuklash')],
+      meta:[['Toifa',L.cat],['Reyting',L.rating?'⭐ '+L.rating:''],['Yuklashlar',L.dl],['Muallif',L.by],['Chiqqan sana',L.date],['Mod versiyasi',o.v?'v'+o.v:''],['Minecraft versiyasi',o.mc||mcv((L.title||'')+' '+(L.desc||''))]]};
+    show(base);mcInfo(url).then(inf=>{if(!inf||!M.isConnected)return;show({...base,title:base.title==='Mod'&&inf.title?inf.title:base.title,desc:base.desc||inf.desc,imgs:[...new Set([...base.imgs,...(inf.imgs||[])])].slice(0,6),meta:[...base.meta.slice(0,5),['Mod versiyasi',o.v?'v'+o.v:inf.ver?'v'+inf.ver:''],['Minecraft versiyasi',o.mc||mcv((L.title||'')+' '+(L.desc||''))||inf.mc],['Yangilangan',inf.up],['Fayl',inf.file?inf.file+(inf.size?' ('+inf.size+')':''):'']],cl:inf.ch})});return}
+  if(url.startsWith('ap:')){let v=(window.AP||{})[url.slice(3)];if(!v){for(const ed of ['bedrock','java']){try{const x=await dbGet(`mods/${ed}/${url.slice(3)}`);if(x&&x.t){v=x;break}}catch(e){}}}if(v){
+    show({title:v.t,imgs:[v.i||art(v.t,EM[v.k]||'🧩')],desc:v.dd||v.d||'',meta:[['Mod versiyasi',v.v?'v'+v.v:''],['Minecraft versiyasi',v.mc||''],['Muallif',v.by||''],['Toifa',(cats().find(c=>c[0]==v.k)||[0,''])[1]],['Qo‘shilgan',v.ts?dday(v.ts):'']],dl:[v.u?btn(v.u,'Yuklab olish'):'']});return}}
+  if(url.startsWith('gh:')){try{const fn=url.slice(3),[rel,repo]=await Promise.all([fetch(`https://api.github.com/repos/${fn}/releases?per_page=5`).then(r=>r.json()),fetch(`https://api.github.com/repos/${fn}`).then(r=>r.json())]);
+    const rl=Array.isArray(rel)?rel:[],as=rl.flatMap(r=>r.assets||[]).filter(a=>/\.(mcaddon|mcpack|mcworld|mctemplate|jar|zip)$/i.test(a.name)).slice(0,6);
+    show({title:repo.name||fn,imgs:[`https://opengraph.githubassets.com/1/${fn}`],desc:repo.description||'',cl:md2t(rl[0]&&rl[0].body).slice(0,900),
+      meta:[['Mod versiyasi',rl[0]?rl[0].tag_name:''],['Minecraft versiyasi',mcv((repo.description||'')+' '+(rl[0]&&rl[0].body||'')+' '+(repo.topics||[]).join(' '))],['Muallif',repo.owner&&repo.owner.login],['Til',repo.language],['★ Yulduzcha',String(repo.stargazers_count||0)],['Fork',String(repo.forks_count||0)],['Yangilangan',(repo.pushed_at||'').slice(0,10)],['Litsenziya',repo.license&&repo.license.spdx_id],['Mavzular',(repo.topics||[]).slice(0,5).join(', ')]],
+      dl:[...as.map(a=>btn(a.browser_download_url,a.name.slice(0,30)+' ('+(a.size/1048576).toFixed(1)+' MB)')),btn(`https://github.com/${fn}/archive/refs/heads/${repo.default_branch||'main'}.\u007aip`,as.length?'Manba kodi (zip)':'Yuklab olish (zip)',as.length?'ghost':'')]})}catch(e){M.innerHTML=bk+fail(e)}return}
+  if(url.startsWith('mr:')){try{const id=url.slice(3),[p,v]=await Promise.all([`/project/${id}`,`/project/${id}/version`].map(x=>fetch('https://api.modrinth.com/v2'+x).then(r=>r.json())));
+    const fl=(v[0]?.files||[]).find(x=>x.primary)||v[0]?.files?.[0],im=(p.gallery||[]).map(g=>g.url);if(!im.length&&p.icon_url)im.push(p.icon_url);
+    show({title:p.title,imgs:im,desc:(md2t(p.body)||p.description).slice(0,1800),cl:md2t(v[0]&&v[0].changelog).slice(0,900),
+      meta:[['Mod versiyasi',v[0]?(v[0].version_number||v[0].name):''],['Minecraft versiyasi',vr(p.game_versions)||(p.game_versions||[]).slice(-3).join(', ')],['Yuklagich',(p.loaders||[]).join(', ')],['Toifa',(p.categories||[]).slice(0,4).join(', ')],['Yuklashlar',fmt(p.downloads)],['♥ Kuzatuvchi',fmt(p.followers)],['Yangilangan',(p.updated||'').slice(0,10)],['Litsenziya',p.license&&p.license.id]],
+      dl:[fl?btn(fl.url,'Yuklab olish ('+(fl.size/1048576).toFixed(1)+' MB)'):'',btn('https://modrinth.com/project/'+p.slug,'Modrinth sahifasi','ghost')]})}catch(e){M.innerHTML=bk+fail(e)}return}
+  try{
+    const d=await html(url),mt=n=>d.querySelector(`meta[property="${n}"]`)?.content||'';
+    const title=(mt('og:title')||d.querySelector('h1')?.textContent||'Mod').replace(/\s*\|.*$/,'').trim(),desc=mt('og:description');
+    const imgs=[...new Set([mt('og:image'),...[...d.querySelectorAll('img')].map(i=>abs(i.getAttribute('data-src')||i.getAttribute('src')||''))])].filter(u=>u&&/^https?:/.test(u)&&!/\/web\/|logo|avatar|icon|\.svg/i.test(u)).slice(0,8);
+    const dl=[],seen=new Set();
+    d.querySelectorAll('a[href]').forEach(a=>{const h=abs(a.getAttribute('href')),t=a.textContent.trim().replace(/\s+/g,' ');if(!seen.has(h)&&(/\.(mcpack|mcaddon|mcworld|mctemplate)(\?|$)/i.test(h)||(/download|скачать/i.test(t)&&!/\/(vip|login|android-install|ios-install|windows-install)/.test(h)))){seen.add(h);dl.push([h,t||'Yuklab olish'])}});
+    show({title,imgs,desc,dl:[...dl.slice(0,3).map(x=>btn(x[0],x[1].slice(0,28))),btn(url,dl.length?'Sahifani ochish':'Yuklab olish (sayt sahifasi)',dl.length?'ghost':'')]})
+  }catch(e){M.innerHTML=bk+fail(e)}
+}
+
+let curCat='',MP=0,ML=[];
+function mods(M){
+  const $=s=>M.querySelector(s);M.off=0;if(!ONL())return offl(M);
+  M.innerHTML=`<div class="top"><input id="mq" type="search" placeholder="Mods ichidan qidirish…"></div><div class="chips">${cats().map(c=>`<button class="chip ${c[0]==curCat?'on':''}" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><div id="out">${loadingG}</div>`;
+  const run=async more=>{if(!more){MP=0;ML=[];$('#out').innerHTML=loadingG}
+    try{const c=cats().find(x=>x[0]==curCat)||cats()[0],r=await items({q:$('#mq').value.trim(),cat:c,page:MP});ML=[...ML,...r.filter(x=>!ML.some(y=>y.url==x.url))];
+      $('#out').innerHTML=cards(ML)+(r.length>=10?'<div class="row"><button class="btn ghost" id="mm">Ko‘proq</button></div><div id="sen" style="height:2px"></div>':'');const more=()=>{MP++;run(true)},b=$('#mm');if(b)b.onclick=more;const sn=$('#sen');
+      if(sn&&window.IntersectionObserver){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();more()}},{root:MAIN,rootMargin:'300px'});io.observe(sn)}}catch(e){if(more&&ML.length){MP--;toast('Ko‘proq yuklab bo‘lmadi: '+emsg(e));const bb=$('#mm');if(bb){bb.textContent='Qayta urinish';bb.onclick=()=>{MP++;run(true)}}return}$('#out').innerHTML=fail(e)}};
+  M.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;mods(M)});
+  let t;$('#mq').oninput=()=>{clearTimeout(t);t=setTimeout(run,700)};
+  run();
+}
+
+/* ---------- MOD YARATISH ---------- */
+const pv=v=>{const a=String(v).split('.').map(Number);while(a.length<3)a.push(0);return a.slice(0,3)};
+const ge=(a,b)=>{for(let i=0;i<3;i++)if(a[i]!=b[i])return a[i]>b[i];return true};
+const bedVers=()=>{const o=[];for(let m=21;m>=2;m--){const mx=m>=16?({21:130,20:80,19:80,18:30,17:40}[m]||220):0;for(let p=mx;p>=0;p-=(m==16?20:10))o.push(`1.${m}.${p}`)}return o};
+const STATIC_JV=[[21,10],[20,6],[19,4],[18,2],[17,1],[16,5],[15,2],[14,4],[13,2],[12,2],[11,2],[10,2],[9,4],[8,9]].flatMap(([m,x])=>Array.from({length:x+1},(_,p)=>p?`1.${m}.${p}`:`1.${m}`).reverse());
+const MFU='https://piston-meta.mojang.com/mc/game/version_manifest_v2.\u006ason';
+async function mf(url){const via=[u=>u];
+  return Promise.any(via.map(async v=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(v(url),{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}))}
+async function manifest(){if(!window.MV)window.MV=(await mf(MFU)).versions;return window.MV}
+async function javaVers(){try{if(!ONL())throw 0;return (await manifest()).filter(v=>v.type=='release').map(v=>v.id)}catch(e){return STATIC_JV}}
+let img=null,built=null,cur={ver:[1,21,0]};
+const PF_R=[[[1,6,1],1],[[1,9,0],2],[[1,11,0],3],[[1,13,0],4],[[1,15,0],5],[[1,16,2],6],[[1,17,0],7],[[1,18,0],8],[[1,19,0],9],[[1,19,3],12],[[1,19,4],13],[[1,20,0],15],[[1,20,2],18],[[1,20,3],22],[[1,20,5],32],[[1,21,0],34],[[1,21,2],42],[[1,21,4],46],[[1,21,5],55],[[1,21,6],63],[[1,21,7],64],[[1,21,9],69]];
+const PF_D=[[[1,13,0],4],[[1,15,0],5],[[1,16,2],6],[[1,17,0],7],[[1,18,0],8],[[1,18,2],9],[[1,19,0],10],[[1,19,4],12],[[1,20,0],15],[[1,20,2],18],[[1,20,3],26],[[1,20,5],41],[[1,21,0],48],[[1,21,2],57],[[1,21,4],61],[[1,21,5],71],[[1,21,6],80],[[1,21,7],81],[[1,21,9],88]];
+const pfm=T=>{let r=T[0][1];for(const [v,n] of T)if(ge(cur.ver,v))r=n;return r};
+const fdir=()=>ge(cur.ver,[1,21,0])?'function':'functions',rdir=()=>ge(cur.ver,[1,21,0])?'recipe':'recipes';
+const slug=s=>(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'mod';
+const tx=s=>new TextEncoder().encode(s),js=o=>tx(JSON.stringify(o,null,2));
+const cv=(w,h,fn)=>new Promise(r=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingEnabled=false;fn&&fn(x,w,h);c.toBlob(async b=>r(new Uint8Array(await b.arrayBuffer())),'image/png')});
+const sq=(i,n,fl)=>cv(n,n,x=>{if(fl)x.filter=fl;x.imageSmoothingEnabled=!!fl;const s=Math.min(i.width,i.height);x.drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,n,n)});
+const st=(i,w,h)=>cv(w,h,x=>x.drawImage(i,0,0,w,h));
+const gicon=t=>cv(128,128,(x,w)=>{x.fillStyle='#0a0618';x.fillRect(0,0,w,w);x.strokeStyle='#00f0ff';x.lineWidth=6;x.strokeRect(6,6,116,116);x.fillStyle='#ff2bd6';x.font='bold 46px sans-serif';x.textAlign='center';x.fillText(t,64,84)});
+const icon=async(i,t)=>({name:'pack_icon.\u0070ng',data:i?await sq(i,256):await gicon(t)});
+const man=(name,type)=>({format_version:2,header:{name,description:'BlockMods orqali yaratilgan',uuid:crypto.randomUUID(),version:[1,0,0],min_engine_version:cur.ver},modules:[{type,uuid:crypto.randomUUID(),version:[1,0,0]}]});
+const pf=(d,fs)=>fs.map(x=>({name:d+'/'+x.name,data:x.data}));
+const F=(n,d)=>({name:n,data:d});
+const fv=()=>ge(cur.ver,[1,21,30])?'1.21.30':'1.20.50';
+const ic=n=>ge(cur.ver,[1,21,30])?{textures:{default:n}}:{texture:n};
+const YN=['Yo‘q','Ha'];
+/* resource pack: Bedrock yoki Java */
+async function RP(name,i,tag,files){
+  const c=await icon(i,tag);
+  if(!J())return [F('manifest.\u006ason',js(man(name,'resources'))),c,...files];
+  return [F('pack.mcmeta',js({pack:{pack_format:pfm(PF_R),description:name}})),F('pack.\u0070ng',c.data),...files.map(x=>F('assets/minecraft/'+x.name,x.data))];
+}
+const DP=(name,files)=>[F('pack.mcmeta',js({pack:{pack_format:pfm(PF_D),description:name}})),...files];
+const BPD=async(name,tag,files)=>[F('manifest.\u006ason',js(man(name,'data'))),await icon(null,tag),...files];
+const jn=n=>{n=String(n).replace(/["'\\]/g,'');return ge(cur.ver,[1,21,5])?`custom_name={text:"${n}",italic:false}`:`custom_name='{"text":"${n}","italic":false}'`};
+const jgive=(f,n,g)=>({files:DP(f.name,[F(`data/azb/${fdir()}/give_${n}.mcfunction`,tx(`give @s ${g}\n`))]),name:n+'-datapack.\u007aip',note:`Zipni dunyoning datapacks papkasiga qo‘ying (yoki o‘yinda tanlang), so‘ng: /function azb:give_${n}`});
+const gl=f=>f.glint=='Ha'?',enchantment_glint_override=true':'';
+async function itemPack(i,f,n,id,comp,cat,tag){
+  const rp=man(f.name+' RP','resources'),bp=man(f.name+' BP','data');bp.dependencies=[{uuid:rp.header.uuid,version:[1,0,0]}];
+  if(f.glint=='Ha')comp['minecraft:glint']=true;
+  const item={format_version:fv(),'minecraft:item':{description:{identifier:id,menu_category:cat},components:{'minecraft:icon':ic(n),...comp}}};
+  return [...pf(n+'_BP',[F('manifest.\u006ason',js(bp)),F(`items/${n}.\u006ason`,js(item))]),...pf(n+'_RP',[F('manifest.\u006ason',js(rp)),await icon(i,tag),F('textures/item_texture.\u006ason',js({resource_pack_name:'azb',texture_name:'atlas.items',texture_data:{[n]:{textures:'textures/items/'+n}}})),F(`textures/items/${n}.\u0070ng`,await sq(i,32)),F('texts/languages.\u006ason',js(['en_US'])),F('texts/en_US.\u006cang',tx(`item.${id}=${f.name}\n`))])];
+}
+const MOBS={Zombie:['zombie/zombie',64,64],Skeleton:['skeleton/skeleton',64,32],Creeper:['creeper/creeper',64,32],Spider:['spider/spider',64,32],Enderman:['enderman/enderman',64,32],Cow:['cow/cow',64,32],Pig:['pig/pig',64,32],Wolf:['wolf/wolf',64,32],Blaze:['blaze',64,32],'Iron Golem':['iron_golem/iron_golem',128,128]};
+const XL=[['stone','dirt','grass_side','cobblestone'],['sand','gravel','andesite','diorite','granite','tuff','deepslate/deepslate','deepslate/deepslate_top'],['netherrack','end_stone','basalt_side','basalt_top','blackstone','calcite','dripstone_block','mud']];
+const BB=['stone','dirt','grass_side','cobblestone','planks_oak','sand','gravel','glass','brick','diamond_ore','iron_ore','gold_block','obsidian','netherrack','wool_colored_white'];
+const IT=['diamond_sword','iron_sword','netherite_sword','stone_sword','wooden_sword','diamond_pickaxe','diamond','emerald','apple','stick','arrow','ender_pearl','blaze_rod','carrot','bread','iron_ingot','gold_ingot'];
+const NI=['diamond_sword','iron_sword','netherite_sword','golden_apple','apple','bow','elytra','diamond','emerald','totem_of_undying'];
+const JB=['stone','dirt','grass_block_top','grass_block_side','cobblestone','oak_planks','sand','gravel','glass','bricks','diamond_ore','iron_ore','gold_block','obsidian','netherrack','white_wool'];
+const EF={'Tezlik':'speed','Baland sakrash':'jump_boost','Kuch':'strength','Suvda nafas olish':'water_breathing','Tez qazish':'haste','Regeneratsiya':'regeneration','Olovga chidamlilik':'fire_resistance','To‘yinish':'saturation'};
+const EO=['Yo‘q',...Object.keys(EF)];
+const NM=d=>({id:'name',l:'Nomi',t:'text',d});
+const num=(v,d)=>{const n=parseFloat(v);return isNaN(n)?d:n};
+const TYPES=[
+{k:'bg',ed:'bj',icon:'🖼️',name:'Orqa fon',sub:'Menyu fon rasmi',img:'Tavsiya: 16×9 (masalan 1920×1080)',jimg:'Tavsiya: 16×9 (masalan 1920×1080)',fields:[{id:'br',l:'Yorqinlik (50–150%)',t:'number',d:'100'},{id:'bl',l:'Xiralik (0–10)',t:'number',d:'0'}],
+ async build(i,f){const big=await sq(i,1024,`brightness(${num(f.br,100)}%) blur(${num(f.bl,0)}px)`),fl=[];for(let n=0;n<6;n++)fl.push(F(J()?`textures/gui/title/background/panorama_${n}.\u0070ng`:`textures/ui/panorama_${n}.\u0070ng`,big));
+  return{files:await RP('Orqa fon modi',i,'BG',fl),name:J()?'orqa-fon.\u007aip':'orqa-fon.\u006dcpack',note:J()?'Zipni resourcepacks papkasiga qo‘ying va o‘yinda yoqing.':'Faylni oching, Minecraft o‘zi import qiladi. Keyin Sozlamalar → Global resurslarda yoqing.'}}},
+{k:'weapon',ed:'bj',icon:'⚔️',name:'Qurol mod',sub:'Qilich, bolta, kirka…',min:[1,20,50],jmin:[1,21,2],img:'Qurol rasmi: 16×16 yoki 32×32 (kvadrat)',fields:[NM('Olmos qilich'),{id:'tp',ed:'b',l:'Turi',o:['Qilich','Bolta','Kirka','Belkurak']},{id:'base',ed:'j',l:'Asos buyum',o:['netherite_sword','diamond_sword','iron_sword','netherite_axe','diamond_pickaxe','trident','mace']},{id:'dmg',l:'Zarar (damage)',t:'number',d:'8'},{id:'sp',ed:'j',l:'Hujum tezligi (−4…0)',t:'number',d:'-2.4'},{id:'dur',l:'Chidamlilik',t:'number',d:'1000'},{id:'glint',l:'Sehrli yaltirash',o:YN}],
+ async build(i,f){const n=slug(f.name),id='azb:'+n;
+  if(J()){const m=`{type:"minecraft:attack_damage",id:"azb:dmg",amount:${num(f.dmg,1)},operation:"add_value",slot:"mainhand"},{type:"minecraft:attack_speed",id:"azb:spd",amount:${num(f.sp,-2.4)},operation:"add_value",slot:"mainhand"}`;
+    return jgive(f,n,`minecraft:${f.base}[${jn(f.name)},attribute_modifiers=${ge(cur.ver,[1,21,5])?'['+m+']':'{modifiers:['+m+']}'},max_damage=${num(f.dur,500)}${gl(f)}]`)}
+  const g={Qilich:'sword',Bolta:'axe',Kirka:'pickaxe',Belkurak:'shovel'}[f.tp];
+  const files=await itemPack(i,f,n,id,{'minecraft:max_stack_size':1,'minecraft:hand_equipped':true,'minecraft:damage':num(f.dmg,1),'minecraft:durability':{max_durability:num(f.dur,100)}},{category:'equipment',group:'itemGroup.name.'+g},'⚔');
+  return{files,name:n+'.\u006dcaddon',note:`Dunyoga Behavior va Resource pack qo‘shing, so‘ng chatda: /give @s ${id}`}}},
+{k:'food',ed:'bj',icon:'🍖',name:'Ovqat mod',sub:'Yangi yeyiladigan narsa',min:[1,21,30],jmin:[1,21,2],img:'Ovqat rasmi: 16×16 yoki 32×32',fields:[NM('Oltin olma 2'),{id:'base',ed:'j',l:'Asos buyum',o:['apple','bread','cooked_beef','golden_apple','carrot']},{id:'nu',l:'To‘yimlilik (0–20)',t:'number',d:'6'},{id:'sa',l:'To‘yinish (Bedrock 0–1, Java 0–20)',t:'number',d:'0.6'},{id:'al',l:'Och bo‘lmasa ham yeyish',o:YN},{id:'glint',l:'Sehrli yaltirash',o:YN}],
+ async build(i,f){const n=slug(f.name),id='azb:'+n,nu=num(f.nu,1),s0=num(f.sa,0.5);
+  if(J())return jgive(f,n,`minecraft:${f.base}[${jn(f.name)},food={nutrition:${nu},saturation:${s0<=1?+(nu*2*s0).toFixed(1):s0},can_always_eat:${f.al=='Ha'}},consumable={}${gl(f)}]`);
+  const files=await itemPack(i,f,n,id,{'minecraft:max_stack_size':64,'minecraft:food':{nutrition:nu,saturation_modifier:s0,can_always_eat:f.al=='Ha'},'minecraft:use_animation':'eat','minecraft:use_modifiers':{use_duration:1.6,movement_modifier:0.35}},{category:'items'},'🍖');
+  return{files,name:n+'.\u006dcaddon',note:`Packlarni dunyoga qo‘shing, so‘ng: /give @s ${id}`}}},
+{k:'item',ed:'bj',icon:'💎',name:'Narsa (item)',sub:'Yangi buyum: rubin, kristall…',min:[1,20,50],jmin:[1,21,2],img:'Buyum rasmi: 16×16 yoki 32×32',fields:[NM('Rubin'),{id:'base',ed:'j',l:'Asos buyum',o:['emerald','diamond','amethyst_shard','stick','paper']},{id:'stk',l:'Bir uyumdagi soni (1–64)',t:'number',d:'64'},{id:'glint',l:'Sehrli yaltirash',o:YN}],
+ async build(i,f){const n=slug(f.name),id='azb:'+n,s=Math.min(64,Math.max(1,num(f.stk,64)));
+  if(J())return jgive(f,n,`minecraft:${f.base}[${jn(f.name)},max_stack_size=${s}${gl(f)}]`);
+  const files=await itemPack(i,f,n,id,{'minecraft:max_stack_size':s},{category:'items'},'💎');
+  return{files,name:n+'.\u006dcaddon',note:`Packlarni dunyoga qo‘shing, so‘ng: /give @s ${id}`}}},
+{k:'block',ed:'b',icon:'🧱',name:'Bloklar',sub:'Yangi blok',min:[1,20,50],img:'Blok teksturasi: 16×16 yoki 32×32 (kvadrat)',fields:[NM('Rubin bloki'),{id:'h',l:'Sindirish vaqti (soniya)',t:'number',d:'3'},{id:'l',l:'Yorug‘lik (0–15)',t:'number',d:'0'},{id:'snd',l:'Tovush',o:['stone','wood','grass','gravel','sand','glass','metal','cloth']},{id:'rm',l:'Ko‘rinish',o:['opaque','alpha_test','blend']},{id:'fr',l:'Sirpanish (0.1–0.9)',t:'number',d:'0.4'}],
+ async build(i,f){const n=slug(f.name),id='azb:'+n,rp=man(f.name+' RP','resources'),bp=man(f.name+' BP','data');bp.dependencies=[{uuid:rp.header.uuid,version:[1,0,0]}];
+  const blk={format_version:fv(),'minecraft:block':{description:{identifier:id,menu_category:{category:'construction'}},components:{'minecraft:material_instances':{'*':{texture:n,render_method:f.rm}},'minecraft:destructible_by_mining':{seconds_to_destroy:num(f.h,1)},'minecraft:light_emission':Math.min(15,Math.max(0,num(f.l,0))),'minecraft:friction':Math.min(0.9,Math.max(0.1,num(f.fr,0.4)))}}};
+  const files=[...pf(n+'_BP',[F('manifest.\u006ason',js(bp)),F(`blocks/${n}.\u006ason`,js(blk))]),...pf(n+'_RP',[F('manifest.\u006ason',js(rp)),await icon(i,'BL'),F('blocks.\u006ason',js({format_version:[1,1,0],[id]:{sound:f.snd}})),F('textures/terrain_texture.\u006ason',js({resource_pack_name:'azb',texture_name:'atlas.terrain',padding:8,num_mip_levels:4,texture_data:{[n]:{textures:'textures/blocks/'+n}}})),F(`textures/blocks/${n}.\u0070ng`,await sq(i,32)),F('texts/languages.\u006ason',js(['en_US'])),F('texts/en_US.\u006cang',tx(`tile.${id}.name=${f.name}\n`))])];
+  return{files,name:n+'.\u006dcaddon',note:`Ikkala packni dunyoga qo‘shing, so‘ng: /give @s ${id}`}}},
+{k:'skin',ed:'bj',icon:'🧑',name:'Skin mod',sub:'O‘z skiningiz',img:'Skin: 64×64 PNG',jimg:'Skin: 64×64 PNG',fields:[NM('Mening skinim'),{id:'g',ed:'b',l:'Model',o:['Oddiy (Steve)','Ingichka (Alex)']}],
+ async build(i,f){if(J())return{raw:new Blob([await st(i,64,64)],{type:'image/png'}),name:'skin.\u0070ng',note:'Java skin PNG tayyor. minecraft.net → Profil → Skin bo‘limiga yuklang.'};
+  const n=slug(f.name),m=man(f.name,'skin_pack');return{files:[F('manifest.\u006ason',js(m)),await icon(i,'SK'),F('skin.\u0070ng',await st(i,64,64)),F('skins.\u006ason',js({skins:[{localization_name:'s1',geometry:f.g[0]=='O'?'geometry.humanoid.custom':'geometry.humanoid.customSlim',texture:'skin.\u0070ng',type:'free'}],serialize_name:n,localization_name:n})),F('texts/languages.\u006ason',js(['en_US'])),F('texts/en_US.\u006cang',tx(`skinpack.${n}=${f.name}\nskin.${n}.s1=${f.name}\n`))],name:n+'.\u006dcpack',note:'Skin Minecraft’da Garderob → Skinlar bo‘limida paydo bo‘ladi.'}}},
+{k:'mob',ed:'bj',icon:'🧟',name:'Moblar',sub:'Mob ko‘rinishini almashtirish',img:'Mob teksturasi (Zombie 64×64, Iron Golem 128×128, boshqalar 64×32)',jimg:'Mob teksturasi (Zombie 64×64, Iron Golem 128×128, boshqalar 64×32)',fields:[{id:'mob',l:'Qaysi mob',o:Object.keys(MOBS)}],
+ async build(i,f){const [p,w,h]=MOBS[f.mob];return{files:await RP(f.mob+' tekstura modi',i,'MB',[F(`textures/entity/${p}.\u0070ng`,await st(i,w,h))]),name:slug(f.mob)+(J()?'-mod.\u007aip':'-mod.\u006dcpack'),note:'Resource pack sifatida yoqing, tanlangan mob yangi ko‘rinishda bo‘ladi.'}}},
+{k:'sky',ed:'bj',icon:'🌞',name:'Quyosh va Oy',sub:'Osmon jismlarini almashtirish',img:'Rasm: kvadrat (masalan 128×128)',jimg:'Rasm: kvadrat (masalan 128×128)',fields:[{id:'t',l:'Nimani almashtiramiz',o:['Quyosh','Oy','Ikkalasi']}],
+ async build(i,f){const fl=[];if(f.t!='Oy')fl.push(F('textures/environment/sun.\u0070ng',await sq(i,32)));
+  if(f.t!='Quyosh')fl.push(F('textures/environment/moon_phases.\u0070ng',await cv(128,64,x=>{const s=Math.min(i.width,i.height);for(let k=0;k<8;k++)x.drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,(k%4)*32,Math.floor(k/4)*32,32,32)})));
+  return{files:await RP('Osmon modi',i,'SK',fl),name:J()?'osmon.\u007aip':'osmon.\u006dcpack',note:'Resource pack sifatida yoqing.'}}},
+{k:'cross',ed:'b',icon:'🎯',name:'Nishon (crosshair)',sub:'O‘z nishoningiz',img:'Nishon: kvadrat PNG (shaffof fon yaxshi, 16×16)',
+ async build(i){const d=await st(i,16,16);return{files:await RP('Nishon modi',i,'CR',[F('textures/ui/cross_hair.\u0070ng',d),F('textures/ui/cross_hair_enlarged.\u0070ng',d)]),name:'nishon.\u006dcpack',note:'Resource pack sifatida yoqing, nishon almashadi.'}}},
+{k:'xray',ed:'b',icon:'🔍',name:'X-ray',sub:'Bloklarni shaffof qiladi',fields:[{id:'lv',l:'Daraja',o:['Asosiy (tosh, tuproq)','Kengaytirilgan','To‘liq']}],
+ async build(i,f){const t=await cv(16,16),k=f.lv[0]=='A'?1:f.lv[0]=='K'?2:3;return{files:await RP('X-ray',null,'XR',XL.slice(0,k).flat().map(x=>F(`textures/blocks/${x}.\u0070ng`,t))),name:'xray.\u006dcpack',note:'Resource pack sifatida yoqing. Ba’zi versiya va qurilmalarda shaffoflik turlicha ishlashi mumkin.'}}},
+{k:'night',ed:'bj',icon:'🌙',name:'Night vision',sub:'Doimiy effektlar',fields:[{id:'x',l:'Qo‘shimcha effekt 1',o:EO},{id:'y',l:'Qo‘shimcha effekt 2',o:EO}],
+ async build(i,f){const ex=[f.x,f.y].map(e=>EF[e]).filter(Boolean);
+  if(J())return{files:DP('Night vision',[F(`data/azb/${fdir()}/nv.mcfunction`,tx(['night_vision',...ex].map(e=>`effect give @a minecraft:${e} 99999 0 true`).join('\n')+'\n')),F(`data/minecraft/tags/${fdir()}/tick.\u006ason`,js({values:['azb:nv']}))]),name:'night-vision-datapack.\u007aip',note:'Zipni datapacks papkasiga qo‘ying va dunyoda yoqing.'};
+  return{files:await BPD('Night vision','NV',[F('functions/tick.\u006ason',js({values:['nv']})),F('functions/nv.mcfunction',tx(['night_vision',...ex].map(e=>`effect @a ${e} 99999 0 true`).join('\n')+'\n'))]),name:'night-vision.\u006dcpack',note:'Behavior pack sifatida dunyoga qo‘shing va “Cheats”ni yoqing. Yutuqlar o‘chadi.'}}},
+{k:'music',ed:'bj',icon:'🔇',name:'Musiqasiz',sub:'Fon musiqasini o‘chirish',
+ async build(){if(J()){const o={};['music.menu','music.creative','music.game','music.end','music.under_water','music.nether.nether_wastes','music.nether.soul_sand_valley','music.nether.crimson_forest','music.nether.warped_forest','music.nether.basalt_deltas'].forEach(k=>o[k]={replace:true,sounds:[]});
+    return{files:await RP('Musiqasiz',null,'MU',[F('sounds.\u006ason',js(o))]),name:'musiqasiz.\u007aip',note:'Resource pack sifatida yoqing. Yangi versiyalarda ba’zi musiqalar qolishi mumkin.'}}
+  const o={};['menu','game','creative','nether','end'].forEach(k=>o[k]={event_name:'music.'+k,min_delay:9999999,max_delay:9999999});
+  return{files:await RP('Musiqasiz',null,'MU',[F('sounds/music_definitions.\u006ason',js(o))]),name:'musiqasiz.\u006dcpack',note:'Resource pack sifatida yoqing. Fon musiqasi deyarli o‘chadi.'}}},
+{k:'recipe',ed:'bj',icon:'📜',name:'Retsept (crafting)',sub:'O‘z kraft retseptingiz',fields:[NM('Mening retseptim'),{id:'res',l:'Natija',t:'text',d:'minecraft:diamond_sword'},{id:'cnt',l:'Soni',t:'number',d:'1'},{id:'r1',l:'1-qator (3 belgi)',t:'text',d:'DD '},{id:'r2',l:'2-qator',t:'text',d:'DS '},{id:'r3',l:'3-qator',t:'text',d:' S '},{id:'ks',l:'Belgilar (D=minecraft:diamond,S=minecraft:stick)',t:'text',d:'D=minecraft:diamond,S=minecraft:stick'}],
+ async build(i,f){const n=slug(f.name),cnt=Math.max(1,num(f.cnt,1)),rows=[f.r1,f.r2,f.r3].map(r=>(r+'   ').slice(0,3));while(rows.length&&!rows[rows.length-1].trim())rows.pop();while(rows.length&&!rows[0].trim())rows.shift();
+  const K={};f.ks.split(',').forEach(p=>{const [a,b]=p.split('=');if(a&&b)K[a.trim()]=b.trim()});
+  if(J()){const s=ge(cur.ver,[1,21,2]),key={};Object.entries(K).forEach(([a,b])=>key[a]=s?b:{item:b});
+    const r={type:'minecraft:crafting_shaped',pattern:rows,key,result:ge(cur.ver,[1,20,5])?{id:f.res,count:cnt}:{item:f.res,count:cnt}};
+    return{files:DP(f.name,[F(`data/azb/${rdir()}/${n}.\u006ason`,js(r))]),name:n+'-retsept.\u007aip',note:'Zipni datapacks papkasiga qo‘ying. Retsept kraft stolida ishlaydi.'}}
+  const key={};Object.entries(K).forEach(([a,b])=>key[a]={item:b});
+  const r={format_version:'1.12.0','minecraft:recipe_shaped':{description:{identifier:'azb:'+n},tags:['crafting_table'],pattern:rows,key,result:{item:f.res,count:cnt}}};
+  return{files:await BPD(f.name,'RC',[F(`recipes/${n}.\u006ason`,js(r))]),name:n+'-retsept.\u006dcpack',note:'Behavior pack sifatida dunyoga qo‘shing. Retsept kraft stolida ishlaydi.'}}},
+{k:'splash',ed:'bj',icon:'💬',name:'Menyu yozuvlari',sub:'Sariq splash matnlari',fields:[{id:'t',l:'Yozuvlar (; bilan ajrating)',t:'text',d:'Salom!;Azizbek yaratdi'}],
+ async build(i,f){const L=f.t.split(';').map(x=>x.trim()).filter(Boolean);
+  return{files:await RP('Splash',null,'TX',[F(J()?'texts/splashes.\u0074xt':'splashes.\u006ason',J()?tx(L.join('\n')+'\n'):js({splashes:L}))]),name:J()?'splash.\u007aip':'splash.\u006dcpack',note:'Resource pack sifatida yoqing, menyuda yangi yozuvlar chiqadi.'}}},
+{k:'rules',ed:'bj',icon:'⚙️',name:'Dunyo qoidalari',sub:'Gamerule paketi',fields:[{id:'a',l:'O‘lganda narsalar qolsin',o:YN},{id:'b',l:'Kecha-kunduz almashmasin',o:YN},{id:'c',l:'Mob buzmasin (creeper va h.k.)',o:YN},{id:'d',l:'Ob-havo o‘zgarmasin',o:YN}],
+ async build(i,f){const R=[];if(f.a=='Ha')R.push(['keepInventory','true']);if(f.b=='Ha')R.push(['doDaylightCycle','false']);if(f.c=='Ha')R.push(['mobGriefing','false']);if(f.d=='Ha')R.push(['doWeatherCycle','false']);
+  if(J())return{files:DP('Qoidalar',[F(`data/azb/${fdir()}/rules.mcfunction`,tx(R.map(r=>`gamerule ${r[0]} ${r[1]}`).join('\n')+'\n')),F(`data/minecraft/tags/${fdir()}/load.\u006ason`,js({values:['azb:rules']}))]),name:'qoidalar-datapack.\u007aip',note:'Zipni datapacks papkasiga qo‘ying. Dunyo yuklanganda qoidalar o‘rnatiladi.'};
+  return{files:await BPD('Qoidalar','GR',[F('functions/tick.\u006ason',js({values:['rules']})),F('functions/rules.mcfunction',tx(R.map(r=>`gamerule ${r[0].toLowerCase()} ${r[1]}`).join('\n')+'\n'))]),name:'qoidalar.\u006dcpack',note:'Behavior pack sifatida dunyoga qo‘shing va “Cheats”ni yoqing.'}}},
+{k:'btex',ed:'bj',icon:'🧊',name:'Blok teksturasi',sub:'Mavjud blokni almashtirish',img:'Blok teksturasi: 16×16 yoki 32×32 (kvadrat)',jimg:'Blok teksturasi: 16×16 yoki 32×32 (kvadrat)',fields:[{id:'b',ed:'j',l:'Qaysi blok',o:JB},{id:'b',ed:'b',l:'Qaysi blok',o:BB}],
+ async build(i,f){return{files:await RP(f.b+' tekstura',i,'BL',[F(J()?`textures/block/${f.b}.\u0070ng`:`textures/blocks/${f.b}.\u0070ng`,await sq(i,32))]),name:f.b+(J()?'-tekstura.\u007aip':'-tekstura.\u006dcpack'),note:'Resource pack sifatida yoqing.'}}},
+{k:'itemtex',ed:'bj',icon:'🗡️',name:'Buyum teksturasi',sub:'Qilich, olmos, tayoq rasmini almashtirish',img:'Buyum rasmi: 16×16 yoki 32×32 (kvadrat)',jimg:'Buyum rasmi: 16×16 yoki 32×32 (kvadrat)',fields:[{id:'it',l:'Qaysi buyum',o:IT}],
+ async build(i,f){const n=!J()&&f.it=='wooden_sword'?'wood_sword':f.it;return{files:await RP(f.it+' tekstura',i,'IT',[F(J()?`textures/item/${f.it}.\u0070ng`:`textures/items/${n}.\u0070ng`,await sq(i,32))]),name:f.it+(J()?'-tekstura.\u007aip':'-tekstura.\u006dcpack'),note:'Resource pack sifatida yoqing.'}}},
+{k:'armor',ed:'bj',icon:'🛡️',name:'Zirh teksturasi',sub:'Zirh ko‘rinishini almashtirish',img:'Zirh rasmi: 64×32 (2:1)',jimg:'Zirh rasmi: 64×32 (2:1)',fields:[{id:'m',l:'Qaysi zirh',o:['leather','chainmail','iron','gold','diamond','netherite']}],
+ async build(i,f){const d=await st(i,64,32),m=f.m,fl=[];
+  if(!J()){const c=m=='chainmail'?'chain':m;fl.push(F(`textures/models/armor/${c}_1.\u0070ng`,d),F(`textures/models/armor/${c}_2.\u0070ng`,d))}
+  else if(ge(cur.ver,[1,21,2]))fl.push(F(`textures/entity/equipment/humanoid/${m}.\u0070ng`,d),F(`textures/entity/equipment/humanoid_leggings/${m}.\u0070ng`,d));
+  else fl.push(F(`textures/models/armor/${m}_layer_1.\u0070ng`,d),F(`textures/models/armor/${m}_layer_2.\u0070ng`,d));
+  return{files:await RP(m+' zirh',i,'AR',fl),name:m+'-zirh'+(J()?'.\u007aip':'.\u006dcpack'),note:'Resource pack sifatida yoqing, zirh kiyilganda yangi ko‘rinadi.'}}},
+{k:'names',ed:'bj',icon:'🏷️',name:'Nomlar (rename)',sub:'Buyumlar nomini o‘zgartirish',fields:[1,2,3].flatMap(n=>[{id:'i'+n,l:n+'-buyum',o:NI},{id:'t'+n,l:n+'-yangi nom',t:'text',d:n==1?'Ajoyib Qilich':''}]),
+ async build(i,f){const P=[1,2,3].filter(n=>f['t'+n].trim()).map(n=>[f['i'+n],f['t'+n].trim().replace(/[\n"]/g,'')]);
+  if(J()){const o={};P.forEach(([k,t])=>o[`item.minecraft.${k}`]=t);return{files:await RP('Nomlar',null,'NM',[F('lang/en_us.\u006ason',js(o))]),name:'nomlar.\u007aip',note:'Resource pack sifatida yoqing va o‘yin tilini English (US) qiling.'}}
+  return{files:await RP('Nomlar',null,'NM',[F('texts/languages.\u006ason',js(['en_US'])),F('texts/en_US.\u006cang',tx(P.map(([k,t])=>`item.${k==='totem_of_undying'?'totem':k}.name=${t}`).join('\n')+'\n'))]),name:'nomlar.\u006dcpack',note:'Resource pack sifatida yoqing va o‘yin tilini English (US) qiling.'}}},
+{k:'kit',ed:'bj',icon:'🎒',name:'Kit (to‘plam)',sub:'Bir buyruq bilan buyumlar to‘plami',fields:[1,2,3,4,5].map(n=>({id:'k'+n,l:n+'-buyum (id soni)',t:'text',d:n==1?'minecraft:diamond_sword 1':n==2?'minecraft:golden_apple 16':n==3?'minecraft:diamond_chestplate 1':''})),
+ async build(i,f){const L=[1,2,3,4,5].map(n=>f['k'+n].trim()).filter(x=>/^[a-z0-9_:]+( \d+)?$/.test(x)).map(x=>`give @s ${x}`).join('\n')+'\n';
+  if(J())return{files:DP('Kit',[F(`data/azb/${fdir()}/kit.mcfunction`,tx(L))]),name:'kit-datapack.\u007aip',note:'Datapack’ni yoqing, so‘ng chatda: /function azb:kit'};
+  return{files:await BPD('Kit','KT',[F('functions/kit.mcfunction',tx(L))]),name:'kit.\u006dcpack',note:'Behavior pack sifatida dunyoga qo‘shing, so‘ng chatda: /function kit'}}},
+{k:'title',ed:'bj',icon:'🔠',name:'Menyu logotipi',sub:'Bosh menyudagi Minecraft yozuvini almashtirish',img:'Logotip: 4:1 (masalan 1024×256, shaffof fon)',jimg:'Logotip: 4:1 (masalan 1024×256, shaffof fon)',
+ async build(i){return{files:await RP('Logotip',i,'LG',[F(J()?'textures/gui/title/minecraft.\u0070ng':'textures/ui/title.\u0070ng',await st(i,256,64))]),name:J()?'logotip.\u007aip':'logotip.\u006dcpack',note:'Resource pack sifatida yoqing.'}}},
+{k:'clouds',ed:'bj',icon:'☁️',name:'Bulutlar',sub:'Rangli bulutlar',fields:[{id:'c',l:'Bulut rangi',t:'color',d:'#ff6ad5'},{id:'d',l:'Zichlik (30–80%)',t:'number',d:'55'}],
+ async build(i,f){let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,th=1-Math.min(80,Math.max(30,num(f.d,55)))/100,d=await cv(256,256,x=>{x.fillStyle=f.c;for(let a=0;a<256;a+=16)for(let b=0;b<256;b+=16)if(rnd()>th)x.fillRect(a,b,16,16)});
+  return{files:await RP('Bulutlar',null,'CL',[F('textures/environment/clouds.\u0070ng',d)]),name:J()?'bulutlar.\u007aip':'bulutlar.\u006dcpack',note:'Resource pack sifatida yoqing.'}}},
+{k:'shader',ed:'j',icon:'✨',name:'Shader',sub:'Ranglar va kayfiyat (Iris/OptiFine)',fields:[{id:'br',l:'Yorqinlik (0.5–1.5)',t:'number',d:'1.05'},{id:'co',l:'Kontrast (0.5–1.5)',t:'number',d:'1.1'},{id:'sa',l:'To‘yinganlik (0–2)',t:'number',d:'1.2'},{id:'tn',l:'Rang tusi',t:'color',d:'#ffffff'},{id:'vg',l:'Chetlarini qoraytirish (0–1)',t:'number',d:'0.3'},{id:'md',l:'Uslub',o:['Oddiy','Qora-oq','Sepiya']}],
+ async build(i,f){const h=f.tn.replace('#',''),c=[0,2,4].map(k=>(parseInt(h.substr(k,2),16)/255).toFixed(3)),n=v=>num(v,1).toFixed(3);
+  const md=f.md=='Qora-oq'?'c=vec3(dot(c,vec3(0.299,0.587,0.114)));':f.md=='Sepiya'?'float g=dot(c,vec3(0.299,0.587,0.114));c=vec3(g*1.07,g*0.74,g*0.43);':'';
+  const fsh=`#version 120\nvarying vec2 texcoord;\nuniform sampler2D colortex0;\nvoid main(){\n  vec3 c=texture2D(colortex0,texcoord).rgb;\n  float l=dot(c,vec3(0.299,0.587,0.114));\n  c=mix(vec3(l),c,${n(f.sa)});\n  c=(c-0.5)*${n(f.co)}+0.5;\n  c*=${n(f.br)}*vec3(${c.join(',')});\n  ${md}\n  c*=1.0-${n(f.vg)}*smoothstep(0.35,0.95,distance(texcoord,vec2(0.5)));\n  gl_FragColor=vec4(c,1.0);\n}\n`;
+  const vsh=`#version 120\nvarying vec2 texcoord;\nvoid main(){\n  gl_Position=ftransform();\n  texcoord=(gl_TextureMatrix[0]*gl_MultiTexCoord0).xy;\n}\n`;
+  return{files:[F('shaders/final.vsh',tx(vsh)),F('shaders/final.fsh',tx(fsh))],name:'neon-shader.\u007aip',note:'Zipni shaderpacks papkasiga qo‘ying (Iris yoki OptiFine kerak) va o‘yinda tanlang.'}}}
+];
+function create(M){
+  const L=TYPES.filter(t=>t.ed.includes(J()?'j':'b')&&(APPC().types||{})[t.k]!==0);
+  M.innerHTML=`<h2 style="margin-top:4px">Qanday mod yaratamiz? <span style="color:var(--rd)">${J()?'JAVA':'BEDROCK'}</span></h2><div class="types">${L.map(t=>`<div class="type" onclick="openW('${t.k}')"><span>${t.icon}</span><b>${t.name}</b><br><small>${t.sub}</small></div>`).join('')}</div>${J()?'':'<p style="color:var(--mt);margin-top:14px;text-align:center;font-size:13px">Shader yaratish faqat Java rejimida (Sozlamalar → Nashr).</p>'}`;
+}
+async function wiz(k,M){const $=s=>M.querySelector(s);
+  const t=TYPES.find(x=>x.k==k);img=null;built=null;
+  const bk=`<button class="back" onclick="history.back()">&lt; Orqaga</button>`;M.innerHTML=bk+loading;
+  const ih=J()?t.jimg:t.img,fl=(t.fields||[]).filter(f=>!f.ed||f.ed==(J()?'j':'b'));
+  const vs=J()?(await javaVers()).filter(v=>ge(pv(v),t.jmin||[1,0,0])):bedVers().filter(v=>ge(pv(v),t.min||[1,0,0]));
+  M.innerHTML=`${bk}<h1 style="font-size:17px">${t.name} <span style="color:var(--rd)">${J()?'Java':'Bedrock'}</span></h1>
+  ${ih?`<label class="drop" id="dr" for="f"><b>Rasm yuklash</b><small>${ih}</small></label><input type="file" id="f" accept="image/*" hidden>`:`<p style="color:var(--mt);margin-top:8px">${t.sub}. Rasm kerak emas.</p>`}
+  ${fl.map(f=>`<label class="l">${f.l}</label>${f.o?`<select class="sel" id="f_${f.id}" style="width:100%">${f.o.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input class="sel" id="f_${f.id}" type="${f.t}" value="${f.d}" style="width:100%${f.t=='color'?';height:46px;padding:4px':''}">`}`).join('')}
+  <label class="l">Minecraft versiyasi (${vs.length} ta)</label><select class="sel" id="v" style="width:100%">${vs.map(v=>`<option>${v}</option>`).join('')}</select>
+  <div class="row"><button class="btn" id="nx" ${ih?'disabled':''}>Next</button></div><div id="res"></div>`;
+  if(ih)$('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();
+    i.onload=()=>{img=i;$('#dr').style.backgroundImage=`url(${u})`;$('#dr').classList.add('has');$('#dr').innerHTML=`<b>Rasm tanlandi</b><small>${i.width}×${i.height} · almashtirish uchun bosing</small>`;$('#nx').disabled=false};
+    i.onerror=()=>toast('Rasmni o‘qib bo‘lmadi');i.src=u};
+  $('#nx').onclick=async()=>{const b=$('#nx');b.disabled=true;b.textContent='Yaratilmoqda…';
+    try{cur.ver=pv($('#v').value);const f={};fl.forEach(x=>f[x.id]=$('#f_'+x.id).value);
+      const r=await t.build(img,f);built={blob:r.raw||zip(r.files),name:r.name};
+      $('#res').innerHTML=`<h2>Mod tayyor!</h2><div class="row"><button class="btn" onclick="dl(false)">Download</button>${J()?'':'<button class="btn red" onclick="dl(true)">Ochish</button>'}</div><p style="color:var(--mt);margin-top:10px">${esc(r.note)}</p>`;
+    }catch(e){toast('Xatolik yuz berdi')}
+    b.textContent='Next';b.disabled=!!(ih&&!img)};
+}
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=d=>{let c=~0;for(let i=0;i<d.length;i++)c=crcT[(c^d[i])&255]^(c>>>8);return ~c>>>0};
+function zip(files){
+  const en=new TextEncoder(),out=[],cen=[];let off=0;
+  for(const f of files){
+    const n=en.encode(f.name),c=crc(f.data),h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);
+    h.setUint32(14,c,true);h.setUint32(18,f.data.length,true);h.setUint32(22,f.data.length,true);h.setUint16(26,n.length,true);
+    out.push(new Uint8Array(h.buffer),n,f.data);
+    const g=new DataView(new ArrayBuffer(46));
+    g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint16(14,0x21,true);
+    g.setUint32(16,c,true);g.setUint32(20,f.data.length,true);g.setUint32(24,f.data.length,true);g.setUint16(28,n.length,true);g.setUint32(42,off,true);
+    cen.push(new Uint8Array(g.buffer),n);off+=30+n.length+f.data.length}
+  const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...out,...cen,new Uint8Array(e.buffer)],{type:'application/octet-stream'});
+}
+function dl(open){
+  if(!built)return;const u=URL.createObjectURL(built.blob),a=document.createElement('a');
+  a.href=u;a.download=built.name;document.body.appendChild(a);a.click();a.remove();
+  toast(open?'Minecraft’da ochish uchun yuklangan faylni bosing':'Yuklab olindi: '+built.name);
+}
+
+/* ---------- SERVERLAR ---------- */
+const DEFAULT_DB='https://blockmods-37994-default-rtdb.europe-west1.firebasedatabase.app';/* Umumiy Firebase Realtime Database manzili */
+const ADMIN_EMAIL='admin@blockmods.app';/* Firebase Authentication admin emaili: admin panelga faqat parol bilan kiriladi */
+const DEFAULT_KEY='AIzaSyC9leWPnjjQC7DK2zaeI9FxyiW9vjgkyJQ';/* Firebase Web API kaliti (admin kirishi uchun) */
+const SDEF={bedrock:['geo.hivebedrock.network','play.cubecraft.net','play.nethergames.org','play.galaxite.net'],java:['mc.hypixel.net','play.cubecraft.net','2b2t.org','play.wynncraft.com']};
+const SC={},WK=7*864e5;
+const dbUrl=()=>DEFAULT_DB.trim().replace(/\/$/,''),fbKey=()=>DEFAULT_KEY.trim();
+const norm=a=>String(a).trim().toLowerCase().replace(/^[a-z]+:\/\//,'').replace(/[\/?#].*$/,'').replace(/\s+/g,'');
+const okAddr=a=>/^[a-z0-9.-]+(:\d{1,5})?$/.test(a)&&a.length<=80&&(a.includes('.')||a.startsWith('localhost'));
+const isLink=a=>/^https?:\/\//i.test(a);
+/* Havola qanday yozilgan bo‘lsa shunday saqlanadi (faqat bo‘sh joylar olib tashlanadi). Noto‘g‘ri bo‘lsa '' qaytadi. */
+const keepAddr=v=>{v=String(v||'').trim().replace(/\s+/g,'');if(!v)return '';
+  if(isLink(v)){try{new URL(v)}catch(e){return ''}return v.length<=200?v:''}
+  if(/^[a-z][a-z0-9+.-]*:\/\//i.test(v))return '';
+  if(v.includes('/')||v.includes('?')){const u='https://'+v;try{new URL(u)}catch(e){return ''}return u.length<=200?u:''}
+  return okAddr(v.toLowerCase())?v:''};
+/* Havoladan holat tekshiriladigan manzilni aniqlaydi: add.aternos.org/NOM -> nom.aternos.me; https://domen (yo‘lsiz) -> domen */
+const statAddr=a=>{if(!isLink(a))return a;try{const u=new URL(a),p=u.pathname.replace(/^\/+|\/+$/g,'');
+  if(/(^|\.)aternos\.org$/i.test(u.hostname)&&p&&!p.includes('/'))return p.replace(/[^A-Za-z0-9_-]/g,'').toLowerCase()+'.aternos.me';
+  if(!p&&!u.search)return u.hostname.toLowerCase()}catch(e){}return ''};
+function lcard(a,x,n,own,ver){let h=a;try{h=new URL(a).host}catch(e){}
+  return `<div class="set lk" style="display:block"><b class="px" style="font-size:13px;word-break:break-all">${esc(n||h)}${ver?`<span class="vb">${esc(ver)}</span>`:''}</b><br><small style="color:var(--mt);word-break:break-all">🔗 ${esc(a)}</small>${x?`<br><small style="color:var(--mt)">${esc(x)}</small>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" data-op="1" data-lk="${esc(a)}">Ochish</button><button class="btn ghost" data-c="${esc(a)}">Nusxalash</button>${own?`<button class="btn red" data-ud="${esc(own)}">O‘chirish</button>`:''}</div></div>`}
+const verList=()=>{try{const a=J()?STATIC_JV:bedVers();return Array.isArray(a)?a.slice(0,30):[]}catch(e){return []}};
+const emsg=e=>e&&e.errors?e.errors.map(x=>x.message).join(' / '):(e&&e.message)||'noma’lum xato';
+/* ===== Aternos: mc-api "auto" (nashr va haqiqiy portni o‘zi topadi). Boshqa serverlar eski usulda tekshiriladi ===== */
+const AT=/\.aternos\.(me|org)$/i;
+function normMc(j){if(!j||typeof j!='object')return null;
+  const d=(j.data&&typeof j.data=='object'?j.data:j.result&&typeof j.result=='object'?j.result:j.server&&typeof j.server=='object'?j.server:j);
+  const g=(...ks)=>{for(const k of ks){const v=k.split('.').reduce((o,q)=>o==null?o:o[q],d);if(v!==undefined&&v!==null)return v}return undefined},sx=v=>typeof v=='string'||typeof v=='number'?v:'';
+  let on=g('online','is_online','isOnline','status.online');
+  if(typeof on!='boolean'){const st=g('status','state');on=typeof st=='string'?(/^(online|up|running|on)$/i.test(st)?true:/^(offline|down|off)$/i.test(st)?false:undefined):undefined}
+  if(on===undefined)return null;
+  const po=g('players.online','players.now','players_online','online_players','playerCount','player_count'),pm=g('players.max','players_max','max_players','maxPlayers'),vr=g('version.name_clean','version.name','version','version_name','protocol.name'),mt=g('motd.clean','motd.text','motd','description');
+  const ml=Array.isArray(mt)?mt:[mt&&typeof mt=='object'?(mt.text||mt.clean||''):String(mt||'')],ed=String(sx(g('edition','type','platform','software_type'))).toLowerCase();
+  return{online:on,players:{online:+po||0,max:pm===undefined?undefined:+pm},version:sx(vr),motd:{clean:ml.map(x=>String(x).replace(/§./g,''))},icon:sx(g('icon','favicon')),ip:sx(g('ip','ip_address','address','host')),port:sx(g('port','resolved_port','server_port','address.port')),edition:ed.includes('bedrock')?'bedrock':ed.includes('java')?'java':'',software:sx(g('software','server_software')),_src:'mc-api'}}
+async function mcApiAuto(host){const r=await fetch('https://mc-api.bisai.dev/v1/server/auto/'+encodeURIComponent(host));if(!r.ok)throw new Error('mc-api '+r.status);const n=normMc(await r.json());if(!n)throw new Error('mc-api formati noma‘lum');return n}
+async function sstat(a,ed){ed=ed||(J()?'java':'bedrock');const k=ed+':'+a;if(SC[k]&&Date.now()-SC[k].t<3e4)return SC[k].d;
+  const one1=async e=>{
+    const t1=async()=>{const r=await fetch(`https://api.mcsrvstat.us/3/${e=='java'?'':'bedrock/'}${encodeURIComponent(a)}`);if(!r.ok)throw new Error('mcsrvstat '+r.status);return await r.json()};
+    const t2=async()=>{const r=await fetch(`https://api.mcstatus.io/v2/status/${e}/${encodeURIComponent(a)}`);if(!r.ok)throw new Error('mcstatus '+r.status);const j=await r.json();return{online:j.online,players:j.players,version:j.version&&(j.version.name_clean||j.version.name),motd:{clean:[(j.motd&&j.motd.clean)||'']},icon:j.icon,ip:j.ip_address,port:j.port,software:j.software}};
+    return await tmo(t1(),7000).catch(()=>t2())};
+  const at=AT.test(a)&&!a.includes(':');let d=null;
+  if(at){try{d=await tmo(mcApiAuto(a),9000)}catch(e){/* API xatosi — OFFLINE emas, eski usullarga o‘tamiz */}}
+  if(!d){d=await one1(ed);
+    if(!d.online&&at){const o=await one1(ed=='java'?'bedrock':'java').catch(()=>null);if(o&&o.online)d=o}}
+  SC[k]={d,t:Date.now()};return d}
+/* ===== "Ochish" — ilova tanlash oynasi ("Quyidagi bilan ochish" kabi) ===== */
+let OPD=null,OPK='';
+const OPT={mc:['🟩','Minecraft'],br:['🌐','Brauzer'],sh:['📤','Ulashish…'],cp:['📋','Nusxalash']};
+function opnList(d){const l=[];if(d.mc||(d.lk&&AT.test(statAddr(d.lk))))l.push('mc');if(d.lk)l.push('br');l.push('sh','cp');return l}
+function opnGo(k,d){const t=d.lk||d.ad||'';
+  if(k=='mc'){const u=d.mc||d.lk;if(!u)return toast('Manzil topilmadi');const z=document.createElement('a');z.href=u;if(!d.mc)z.target='_blank';z.click()}
+  else if(k=='br'){if(d.lk)open(d.lk,'_blank','noopener')}
+  else if(k=='sh'){if(navigator.share)navigator.share({title:'Minecraft server',text:t}).catch(()=>{});else opnGo('cp',d)}
+  else{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Nusxalandi: '+t)).catch(()=>toast(t))}}
+function opnClose(){const e=document.getElementById('opn');if(e)e.style.display='none';OPK=''}
+function opnDraw(){let e=document.getElementById('opn');
+  if(!e){e=document.createElement('div');e.id='opn';document.body.appendChild(e);
+    e.onclick=ev=>{if(ev.target===e)return opnClose();const b=ev.target.closest('[data-o]');if(!b)return;const o=b.dataset.o;
+      if(o=='once'||o=='always'){if(!OPK)return;const k=OPK,d=OPD;if(o=='always'){S.opn=k;save()}opnClose();opnGo(k,d)}else{OPK=o;opnDraw()}}}
+  e.style.display='flex';
+  e.innerHTML=`<div class="osh"><h3>Ochish uchun tanlang</h3><div class="og">${opnList(OPD).map(k=>`<button class="ob${k==OPK?' on':''}" data-o="${k}"><i>${OPT[k][0]}</i>${OPT[k][1]}</button>`).join('')}</div><div class="row"><button class="btn ghost" data-o="once" ${OPK?'':'disabled'}>Bir marta</button><button class="btn" data-o="always" ${OPK?'':'disabled'}>Har doim</button></div></div>`}
+function opnShow(b){OPD={...b.dataset};if(S.opn&&opnList(OPD).includes(S.opn))return opnGo(S.opn,OPD);OPK='';opnDraw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(b){e.preventDefault();opnShow(b)}});
+async function pubList(ed){const db=dbUrl();if(!db)return [];const o=await dbGet('servers/'+ed),now=Date.now();
+  return Object.entries(o).filter(([k,v])=>v&&v.a).map(([id,v])=>({id,...v})).filter(x=>(x.exp||x.ts+WK)>now).sort((a,b)=>(b.p||0)-(a.p||0)||b.ts-a.ts)}
+function scard(a0,mode,x,n,own,ver,sh){const lk=isLink(a0),a=sh||(lk?statAddr(a0):a0);if(lk&&!a)return lcard(a0,x,n,own,ver);
+  const [h,p]=a.split(':'),op=lk?`<button class="btn red" data-op="1" data-lk="${esc(a0)}">Ochish</button>`:!J()?`<button class="btn red" data-op="1" data-ad="${esc(a)}" data-mc="minecraft://?addExternalServer=${encodeURIComponent(h)}|${h}:${p||19132}">Ochish</button>`:'';
+  const sub=lk?'🔗 '+a0:n?a:'';
+  return `<div class="set sv" data-a="${esc(a)}" data-x="${esc(x||'')}" style="display:block"><div style="display:flex;gap:10px;align-items:center"><img class="si" width="48" height="48" alt="" style="border-radius:10px;background:var(--sf2);flex:none"><div style="flex:1;min-width:0"><b class="px" style="font-size:13px;word-break:break-all">${esc(n||a)}${ver?`<span class="vb">${esc(ver)}</span>`:''}</b><br>${sub?`<small style="color:var(--mt);word-break:break-all">${esc(sub)}</small><br>`:''}<small class="st" style="color:var(--mt)">tekshirilmoqda…</small></div></div><div class="pb"><i></i></div><div class="mo" style="margin:8px 0;color:var(--mt);font-size:13px"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-st="${esc(a)}" data-raw="${esc(a0)}">Statistika</button><button class="btn ghost" data-c="${esc(a0)}">Nusxalash</button>${op}${own?`<button class="btn red" data-ud="${esc(own)}">O‘chirish</button>`:''}</div></div>`;
+}
+
+function fillSrv(R0){R0.querySelectorAll('.sv').forEach(async el=>{const st=el.querySelector('.st'),a=el.dataset.a,x=el.dataset.x?' · '+el.dataset.x:'';
+  try{const r=await sstat(a,el.dataset.ed||undefined);el.classList.add(r.online?'on':'off');const pb=el.querySelector('.pb i');if(pb)pb.style.width=r.online&&r.players?.max?Math.min(100,(r.players.online||0)/r.players.max*100)+'%':'0';if(r.icon)el.querySelector('.si')&&(el.querySelector('.si').src=r.icon);
+    st.innerHTML=(r.online?`🟢 Onlayn · ${r.players?.online??0}/${r.players?.max??'?'} · ${esc(r.version||'')}`:'🔴 Oflayn')+esc(x);
+    const hh=a.split(':')[0],adr=r._src=='mc-api'&&r.port?hh+':'+r.port:'';el.querySelector('.mo').textContent=[(r.motd?.clean||[]).join(' ').trim(),adr&&'Manzil: '+adr].filter(Boolean).join(' · ');
+    if(adr&&r.edition=='bedrock'){const jl='minecraft://?addExternalServer='+encodeURIComponent(hh)+'|'+adr,ex=el.querySelector('[data-op]');if(ex)ex.dataset.mc=jl;else if(!el.dataset.jn){el.dataset.jn=1;const bx=el.lastElementChild;if(bx){const z=document.createElement('button');z.className='btn red';z.textContent='Ochish';z.dataset.op='1';z.dataset.ad=a;z.dataset.mc=jl;bx.appendChild(z)}}}}catch(e){st.textContent='Holat noma’lum ('+emsg(e).slice(0,60)+')'+x}})}
+const XB='<button class="xb" data-x="1" aria-label="Yopish">✕</button>';
+async function statPanel(a,box,raw){
+  box.innerHTML=`<div class="set" style="display:block;position:relative">${XB}<b class="px" style="font-size:13px;word-break:break-all;display:block;padding-right:34px">${esc(a)}</b><p style="color:var(--mt);margin-top:8px">Tekshirilmoqda…</p></div>`;
+  try{const r=await sstat(a),on=r.online,row=(k,v)=>v===undefined||v===null||v===''?'':`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--ln)"><span style="color:var(--mt)">${k}</span><b style="text-align:right;word-break:break-all">${esc(v)}</b></div>`;
+    box.innerHTML=`<div class="set" style="display:block;position:relative">${XB}<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;padding-right:34px">${r.icon?`<img src="${esc(r.icon)}" width="48" height="48" alt="" style="border-radius:8px">`:''}<div><b class="px" style="font-size:13px;word-break:break-all">${esc(a)}</b><br>${raw?`<small style="color:var(--mt);word-break:break-all">🔗 ${esc(raw)}</small><br>`:''}<span style="color:${on?'var(--gr)':'var(--rd)'};font-weight:700">${on?'🟢 Onlayn':'🔴 Oflayn'}</span></div></div>
+    ${on?row('Hozir o‘yinda',r.players?.online):''}${on?row('Sig‘imi (maksimum)',r.players?.max):''}${on&&r.players?.max?row('Bo‘sh joy',Math.max(0,r.players.max-(r.players.online||0))):''}${row('Versiya',r.version)}${row('Dastur',r.software||r.gamemode)}${row('IP',r.ip)}${row('Port',r.port)}
+    ${(r.motd?.clean||[]).join('').trim()?`<p style="color:var(--mt);margin-top:8px;font-size:13px">${esc(r.motd.clean.join(' '))}</p>`:''}
+    <div class="row"><button class="btn" data-c="${esc(raw||a)}">Nusxalash</button></div></div>`}
+  catch(e){box.innerHTML=`<div class="set" style="display:block;position:relative">${XB}<b class="px" style="font-size:13px;display:block;padding-right:34px">${esc(a)}</b><p style="color:var(--mt);margin-top:8px">Holatni olib bo‘lmadi.<br><small>${esc(emsg(e))}</small><br><small>Sozlamalar → Ulanishni tekshirish bo‘limida sababini ko‘ring.</small></p></div>`}}
+/* Anonim foydalanuvchi (har bir o‘rnatish uchun bitta yashirin ID): faqat o‘z serverini joylash/o‘chirish uchun */
+/* ===== Hisoblar: Name + Username + Parol (Firebase Email/Parol, username -> username@u.blockmods.app) ===== */
+const UDOM='@u.blockmods.app',UNRE=/^[a-z0-9_]{3,20}$/;
+const acct=()=>S.ua&&S.ua.u?S.ua:null;
+const acErr=m=>/EMAIL_EXISTS/.test(m)?'Username band':/WEAK_PASSWORD/.test(m)?'Parol juda oddiy (kamida 6 belgi)':/INVALID_LOGIN|EMAIL_NOT_FOUND|INVALID_PASSWORD|INVALID_EMAIL/.test(m)?'Username yoki parol noto‘g‘ri':/TOO_MANY/.test(m)?'Juda ko‘p urinish, birozdan keyin qayta urinib ko‘ring':/OPERATION_NOT_ALLOWED/.test(m)?'Firebase’da Email/Parol yoqilmagan':/USER_DISABLED/.test(m)?'Hisob o‘chirilgan':(m||'Xato');
+async function acCall(ep,body){const r=await tmo(fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${ep}?key=${fbKey()}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,returnSecureToken:true})}),12000),d=await r.json();
+  if(!d.idToken)throw new Error(acErr((d.error&&d.error.message)||''));return d}
+async function ensureProfile(){const a=acct();if(!a||a.po)return;
+  try{const t=await utok(),r=await fetch(`${dbUrl()}/users/${a.uid}.\u006ason?auth=${t}`,{method:'PUT',body:JSON.stringify({n:a.n,u:a.u,ts:{'.sv':'timestamp'}})});if(r.ok){a.po=1;save()}}catch(e){}}
+async function acReg(n,u,p){const d=await acCall('signUp',{email:u+UDOM,password:p});
+  UTOK=d.idToken;UEXP=Date.now()+(+d.expiresIn-60)*1000;S.ua={rt:d.refreshToken,uid:d.localId,u,n,po:0,ts:Date.now()};S.fav=null;save();await ensureProfile()}
+async function acLog(u,p){const d=await acCall('signInWithPassword',{email:u+UDOM,password:p});
+  UTOK=d.idToken;UEXP=Date.now()+(+d.expiresIn-60)*1000;let n=u,po=0,ts=0;
+  try{const r=await fetch(`${dbUrl()}/users/${d.localId}.\u006ason?auth=${d.idToken}`),j=await r.json();if(j&&j.n){n=j.n;po=1;ts=j.ts||0}}catch(e){}
+  S.ua={rt:d.refreshToken,uid:d.localId,u,n,po,ts};S.fav=null;save();await ensureProfile()}
+function acOut(){S.ua=null;S.fav=null;UTOK=null;save();gMode='log';gateShow()}
+let gMode='reg',gWired=false,booted=false;
+function gDraw(){const reg=gMode=='reg',$=s=>document.querySelector(s);
+  $('#gt').textContent=reg?'Ro‘yxatdan o‘tish':'Kirish';$('#gh').textContent=reg?'Ilovadan foydalanish uchun hisob yarating':'Hisobingizga kiring';$('#gnw').style.display=reg?'':'none';
+  $('#gb').textContent=reg?'Ro‘yxatdan o‘tish':'Kirish';$('#gs').textContent=reg?'Hisobim bor — Kirish':'Yangi hisob yaratish';$('#ge').textContent=''}
+function gateShow(){const $=s=>document.querySelector(s);$('#gate').style.display='flex';gDraw();
+  if(gWired)return;gWired=true;
+  $('#gs').onclick=()=>{gMode=gMode=='reg'?'log':'reg';gDraw()};
+  $('#gb').onclick=async()=>{const b=$('#gb'),er=m=>{$('#ge').textContent=m},reg=gMode=='reg',n=$('#gn').value.trim().replace(/\s+/g,' '),u=$('#gu').value.trim().replace(/^@/,'').toLowerCase(),p=$('#gp').value;
+    if(reg&&n.length<2)return er('Name kamida 2 belgi');
+    if(!UNRE.test(u))return er('Username: 3–20 belgi, faqat a-z, 0-9 va _');
+    if(p.length<6)return er('Parol kamida 6 belgi bo‘lsin');
+    if(!ONL())return er('Internet kerak');
+    b.disabled=true;er('');
+    try{if(reg)await acReg(n,u,p);else await acLog(u,p);$('#gp').value='';$('#gate').style.display='none';startApp2()}
+    catch(e){er(e.message||'Xato')}finally{b.disabled=false}}}
+async function acBanned(){const a=acct();if(!a||!ONL())return false;try{const t=await utok(),r=await fetch(`${dbUrl()}/banned/${a.uid}.\u006ason?auth=${t}`);return r.ok&&(await r.json())===true}catch(e){return false}}
+async function guards(){const $=s=>document.querySelector(s),sh=(t,m)=>{$('#bt').textContent=t;$('#bm').textContent=m;$('#blk').style.display='flex'};
+  $('#bb').onclick=()=>location.reload();
+  if(await acBanned()){sh('Hisobingiz bloklangan','Bu hisob admin tomonidan bloklangan. Savol bo‘lsa admin bilan bog‘laning.');$('#bb').style.display='none';return true}
+  if(APPC().maint&&!(S.adm&&S.adm.rt)){sh('Texnik ishlar',APPC().mt||'Ilova vaqtincha yopilgan. Birozdan keyin qayta urinib ko‘ring.');return true}
+  const P=CFG.popup;if(P&&P.t&&S.seen!=P.id){$('#pt2').textContent=P.t;const l=$('#pl2'),ok=/^https?:\/\//i.test(P.l||'');l.style.display=ok?'block':'none';if(ok){l.href=P.l;l.textContent=P.b||'Ochish'}$('#pop').style.display='flex';$('#pc').onclick=()=>{S.seen=P.id;save();$('#pop').style.display='none'}}
+  $('#blk').style.display='none';return false}
+async function startApp2(){MAIN.innerHTML=loadingG;await loadCfg();apkUp();syncFav();if(!booted){booted=true;initNav();dl0()}else{inval();PG.create=null;PG.srv=null;PG.set=null;draw(CV)}await guards()}
+function startApp(){if(!acct()){gateShow();return}startApp2()}
+function linksHtml(){const L=APPC().links||{},ks=[['tg','✈️ Telegram'],['ig','📸 Instagram'],['yt','▶️ YouTube'],['site','🌐 Sayt'],['apk','📲 APK']].filter(([k])=>/^https?:\/\//i.test(L[k]||''));if(!ks.length)return '';
+  return `<h2>Aloqa</h2><div class="set" style="display:block"><div style="display:flex;gap:8px;flex-wrap:wrap">${ks.map(([k,l])=>`<a class="btn ghost" href="${esc(L[k])}" target="_blank" rel="noopener">${l}</a>`).join('')}</div></div>`}
+function fmtD(t){const d=new Date(+t);return isNaN(d)?'—':String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()}
+function accCard(){const a=acct();if(!a)return '';const n=Object.keys(S.fav||{}).length;
+  return `<h2>Hisob</h2><div class="set" style="display:block"><div style="display:flex;gap:12px;align-items:center"><div class="av">👤</div><div style="flex:1;min-width:0"><b class="px" id="acname" style="font-size:14px;word-break:break-all">${esc(a.n)}</b><br><small style="color:var(--mt)">@${esc(a.u)}</small><br><small style="color:var(--mt)">📅 Qo‘shilgan: <span id="acjd">${a.ts?fmtD(a.ts):'…'}</span></small></div></div><div class="row"><button class="btn" id="acedit">✏️ Tahrirlash</button></div></div><div class="set"><span>⭐ Saralangan modlar <small style="color:var(--mt)">(${n})</small></span><button class="btn ghost" id="favo">Ko‘rish</button></div>`}
+function wireAcc(M){const q=x=>M.querySelector(x);if(!q('#acedit'))return;
+  q('#acedit').onclick=()=>acMenu('');q('#favo').onclick=()=>nav({k:'fav'});
+  const a=acct();if(a&&!a.ts&&ONL())utok().then(async t=>{const r=await fetch(`${dbUrl()}/users/${a.uid}/ts.\u006ason?auth=${t}`);if(r.ok){const v=await r.json();if(v){a.ts=v;save();const el=q('#acjd');if(el)el.textContent=fmtD(v)}}}).catch(()=>{})}
+function acClose(){const e=document.getElementById('acs');if(e)e.style.display='none'}
+function acMenu(v){const a=acct();if(!a)return;let e=document.getElementById('acs');
+  if(!e){e=document.createElement('div');e.id='acs';document.body.appendChild(e);e.onclick=ev=>{if(ev.target===e)return acClose();const b=ev.target.closest('[data-am]');if(b)acAct(b)}}
+  e.style.display='flex';
+  const bk='<button class="btn ghost" data-am="menu">Orqaga</button>';
+  e.innerHTML=`<div class="osh">${v=='name'?`<h3>Ismni tahrirlash</h3><input class="sel" id="amn" maxlength="30" value="${esc(a.n)}" placeholder="Name" style="width:100%"><div class="row">${bk}<button class="btn" data-am="savename">Saqlash</button></div>`
+  :v=='pass'?`<h3>Parolni o‘zgartirish</h3><input class="sel" id="amp0" type="password" placeholder="Hozirgi parol" autocomplete="current-password" style="width:100%"><input class="sel" id="amp1" type="password" placeholder="Yangi parol (kamida 6 belgi)" autocomplete="new-password" style="width:100%;margin-top:8px"><div class="row">${bk}<button class="btn" data-am="savepass">O‘zgartirish</button></div>`
+  :`<h3>Hisobni tahrirlash</h3><div class="am"><button class="btn ghost" data-am="name">✏️ Ismni tahrirlash</button><button class="btn ghost" data-am="pass">🔑 Parolni o‘zgartirish</button><button class="btn ghost" data-am="fav">⭐ Saralangan modlar</button><button class="btn ghost" data-am="copy">📋 Username nusxalash (@${esc(a.u)})</button><button class="btn red" data-am="out">🚪 Chiqish</button></div>`}</div>`}
+async function acAct(b){const k=b.dataset.am,a=acct();if(!a)return;
+  if(k=='menu'||k=='name'||k=='pass')return acMenu(k=='menu'?'':k);
+  if(k=='fav'){acClose();return nav({k:'fav'})}
+  if(k=='copy'){(navigator.clipboard?navigator.clipboard.writeText('@'+a.u):Promise.reject()).then(()=>toast('Nusxalandi: @'+a.u)).catch(()=>toast('@'+a.u));return}
+  if(k=='out'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Aniq chiqilsinmi?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='🚪 Chiqish'}},3000);return}acClose();return acOut()}
+  if(!ONL())return toast('Internet kerak');
+  const e=document.getElementById('acs');b.classList.add('busy');
+  try{
+    if(k=='savename'){const n=e.querySelector('#amn').value.trim().replace(/\s+/g,' ');if(n.length<2)return toast('Name kamida 2 belgi');
+      const t=await utok(),r=await fetch(`${dbUrl()}/users/${a.uid}.\u006ason?auth=${t}`,{method:'PATCH',body:JSON.stringify({n})});if(!r.ok)throw new Error('Saqlab bo‘lmadi');
+      a.n=n;save();const el=document.getElementById('acname');if(el)el.textContent=n;acClose();toast('Ism saqlandi ✅')}
+    else if(k=='savepass'){const c=e.querySelector('#amp0').value,p=e.querySelector('#amp1').value;if(!c)return toast('Hozirgi parolni kiriting');if(p.length<6)return toast('Yangi parol kamida 6 belgi');if(p==c)return toast('Yangi parol eskisidan farq qilsin');
+      const d=await acCall('signInWithPassword',{email:a.u+UDOM,password:c});
+      const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:update?key=${fbKey()}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:d.idToken,password:p,returnSecureToken:true})}),j=await r.json();
+      if(!j.idToken)throw new Error((j.error&&j.error.message)||'Xato');UTOK=j.idToken;UEXP=Date.now()+(+j.expiresIn-60)*1000;a.rt=j.refreshToken;save();acClose();toast('Parol o‘zgardi ✅')}
+  }catch(err){toast(emsg(err))}finally{b.classList.remove('busy')}}
+/* ===== Saralangan modlar (hisobda saqlanadi: users/UID/fav) ===== */
+function FVK(u){let h=5381,g=52711;for(let i=0;i<u.length;i++){const c=u.charCodeAt(i);h=(h*33)^c;g=(g*31+c)|0}return 'f'+(h>>>0).toString(36)+(g>>>0).toString(36)}
+const isFav=u=>!!(S.fav&&S.fav[FVK(u)]);
+function favBtn(u,t,i,big){return `<button class="fv${big?' dt':''}${isFav(u)?' on':''}" data-fv="${esc(u)}" data-ft="${esc(t||'')}" data-fi="${esc(i||'')}" aria-label="Saralash">${isFav(u)?'★':'☆'}</button>`}
+function favPaint(u){const on=isFav(u);document.querySelectorAll('[data-fv]').forEach(x=>{if(x.dataset.fv==u){x.classList.toggle('on',on);x.textContent=on?'★':'☆'}})}
+async function syncFav(){const a=acct();if(!a||!ONL())return;try{const t=await utok(),r=await fetch(`${dbUrl()}/users/${a.uid}/fav.\u006ason?auth=${t}`);if(r.ok){const j=await r.json();S.fav=j&&typeof j=='object'?j:{};save()}}catch(e){}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fv]');if(!b)return;e.stopPropagation();e.preventDefault();
+  const a=acct();if(!a)return toast('Saralash uchun hisob kerak');if(!ONL())return toast('Internet kerak');
+  const u=b.dataset.fv,k=FVK(u),on=!isFav(u),fv=S.fav||(S.fav={}),old=fv[k];
+  if(on&&u.length>300)return toast('Bu modni saralab bo‘lmaydi');if(on&&Object.keys(fv).length>=100)return toast('Ko‘pi bilan 100 ta mod saralanadi');
+  b.classList.add('busy');
+  if(on){let i=b.dataset.fi||'';if(!/^https:\/\//.test(i)||i.length>300)i='';fv[k]={t:(b.dataset.ft||'Mod').slice(0,120),u,i,s:Date.now()}}else delete fv[k];
+  favPaint(u);save();
+  try{const t=await utok(),r=await fetch(`${dbUrl()}/users/${a.uid}/fav/${k}.\u006ason?auth=${t}`,{method:on?'PUT':'DELETE',body:on?JSON.stringify(fv[k]):undefined});if(!r.ok)throw new Error('x');
+    toast(on?'Saralanganlarga qo‘shildi ✅':'Saralanganlardan olib tashlandi ✅');
+    const c=b.closest('#favl .card');if(c&&!on){c.remove();const l=document.getElementById('favl');if(l&&!l.querySelector('.card'))l.innerHTML='<div class="msg">Saralangan mod qolmadi</div>'}}
+  catch(err){if(on)delete fv[k];else if(old)fv[k]=old;favPaint(u);save();toast('Saqlab bo‘lmadi, qayta urinib ko‘ring')}
+  b.classList.remove('busy')},true);
+function favView(M){const bk='<button class="back" onclick="history.back()">&lt; Orqaga</button>',l=Object.values(S.fav||{}).sort((x,y)=>(y.s||0)-(x.s||0));
+  M.innerHTML=bk+'<h1 style="font-size:18px">⭐ Saralangan modlar</h1><div id="favl">'+(l.length?`<div class="grid">${l.map(x=>card1({url:x.u,title:x.t,img:x.i,desc:''})).join('')}</div>`:'<div class="msg">Hali hech narsa saralanmagan.<br><small>Modlardagi ☆ tugmasini bosing</small></div>')+'</div>'}
+let UTOK=null,UEXP=0;
+async function utok(){
+  if(UTOK&&Date.now()<UEXP)return UTOK;
+  if(!(S.ua&&S.ua.rt))throw new Error('Avval ro‘yxatdan o‘ting');
+  const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${fbKey()}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:`grant_type=refresh_token&refresh_token=${encodeURIComponent(S.ua.rt)}`}),d=await r.json();
+  if(d.id_token){UTOK=d.id_token;UEXP=Date.now()+(+d.expires_in-60)*1000;S.ua.rt=d.refresh_token||S.ua.rt;S.ua.uid=d.user_id||S.ua.uid;save();return UTOK}
+  if(/USER_NOT_FOUND|TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_DISABLED/.test((d.error&&d.error.message)||'')){S.ua=null;save();gMode='log';gateShow()}
+  throw new Error('Sessiya tugadi, qayta kiring')}
+async function postServer(ed,name,a,v,h){
+  const t=await utok(),uid=S.ua.uid,db=dbUrl();
+  try{const r=await fetch(`${db}/limits/${uid}/t.\u006ason?auth=${t}`);if(r.ok){const v=await r.json();if(v&&Date.now()-v<WK){const d=Math.ceil((WK-(Date.now()-v))/864e5);throw new Error('Haftasiga 1 ta server joylash mumkin. '+d+' kundan keyin urinib ko‘ring')}}}catch(e){if(/Haftasiga/.test(e.message))throw e}
+  const id='u'+[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const body={[`servers/${ed}/${id}`]:{a,n:name,uid,un:S.ua.u,ts:{'.sv':'timestamp'},...(v?{v}:{}),...(h?{h}:{})},[`limits/${uid}`]:{t:{'.sv':'timestamp'}}};
+  const r=await fetch(`${db}/.\u006ason?auth=${t}`,{method:'PATCH',body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status==401||r.status==403?'Joylab bo‘lmadi: haftalik limit, bloklanish yoki ruxsat yo‘q':'Joylab bo‘lmadi ('+r.status+')')}
+async function userDel(ed,id){const t=await utok(),r=await fetch(`${dbUrl()}/servers/${ed}/${id}.\u006ason?auth=${t}`,{method:'DELETE'});if(!r.ok)throw new Error('O‘chirib bo‘lmadi ('+r.status+')')}
+let svF='all',PUB=null;
+function servers(M){const $=s=>M.querySelector(s);M.off=0;if(!ONL())return offl(M);
+  const ed=J()?'java':'bedrock';
+  let showF=false,bk0=0;
+  const postBox=()=>showF?`<div class="set" style="display:block"><b class="px" style="font-size:13px">Server joylash (${J()?'Java':'Bedrock'})</b><input class="sel" id="un" maxlength="30" placeholder="Server nomi" autocomplete="off" style="width:100%;margin-top:10px"><input class="sel" id="ua" maxlength="200" placeholder="Server havolasi (mc.hypixel.net yoki https://…)" autocapitalize="off" autocomplete="off" inputmode="url" style="width:100%;margin-top:8px"><input class="sel" id="uv" list="vl" maxlength="30" placeholder="Server versiyasi (masalan 1.21.50)" autocomplete="off" style="width:100%;margin-top:8px"><datalist id="vl"><option value="Barcha versiyalar">${verList().map(v=>`<option value="${v}">`).join('')}</datalist><div class="row"><button class="btn" id="up">Joylash</button><button class="btn ghost" id="uc">Bekor qilish</button></div><small style="color:var(--mt)">Haftasiga 1 ta server. Server 7 kun ko‘rinadi.</small></div>`:`<button class="btn" id="uo" style="width:100%;margin-bottom:12px">➕ Server joylash</button>`;
+  const sub=async b=>{const n=$('#un').value.trim().replace(/\s+/g,' '),a=keepAddr($('#ua').value);
+    if(n.length<3)return toast('Server nomi kamida 3 belgi bo‘lsin');if(!a)return toast('Havola noto‘g‘ri');const v=$('#uv').value.trim().slice(0,30),h='';
+    if(Array.isArray(PUB)&&PUB.some(x=>x.a.toLowerCase()==a.toLowerCase()))return toast('Bu server allaqachon joylangan');
+    b.disabled=true;try{await postServer(ed,n,a,v,h);toast('Server joylandi ✅');showF=false;draw();load()}catch(e){b.disabled=false;toast(emsg(e))}};
+  const del=async b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Aniq o‘chirilsinmi?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='O‘chirish'}},3000);return}
+    b.classList.add('busy');try{await userDel(ed,b.dataset.ud);const c=b.closest('.sv');if(c)c.remove();toast('O‘chirildi ✅');load()}catch(e){b.classList.remove('busy');toast(emsg(e))}};
+  M.innerHTML=`<div class="top"><input id="sa" placeholder="Server havolasi (mc.hypixel.net)" autocapitalize="off" autocomplete="off" inputmode="url"><button class="btn" id="sb">Tekshirish</button></div><div id="chk"></div><div id="grp"></div>`;
+  const draw=()=>{const sc0=MAIN.scrollTop;
+    const all=Array.isArray(PUB)?PUB:[],me=x=>S.ua&&x.uid&&x.uid==S.ua.uid?x.id:'';
+    const left=x=>{const e=x.exp||x.ts+WK;return e>=9e12?'':Math.max(1,Math.ceil((e-Date.now())/864e5))+' kun qoldi'};
+    const cd=x=>scard(x.a,'pub',(x.p?'📌 ':'')+left(x)+(x.un?' · @'+x.un:''),x.n,me(x),x.v);
+    const pubs=all.filter(x=>!x.sec||x.sec=='public'),pops=all.filter(x=>x.sec=='popular'),cus=[...new Set(all.map(x=>x.sec).filter(c=>c&&c!='public'&&c!='popular'))];
+    const st=PUB===null?'<div class="msg">Yuklanmoqda…</div>':typeof PUB=='string'?`<div class="msg">Ommaviy ro‘yxatni olib bo‘lmadi<br><small>${esc(PUB)}</small></div>`:null;
+    const pub=`<div class="hd"><h2>Ommaviy serverlar</h2><button class="rb" onclick="refresh()" aria-label="Yangilash">↻</button></div>`+postBox()+(st||(pubs.length?pubs.map(cd).join(''):'<div class="msg">Hozircha server joylanmagan</div>'));
+    const pop=`<h2>Mashhur serverlar (${J()?'Java':'Bedrock'})</h2>`+pops.map(cd).join('')+SDEF[ed].map(a=>scard(a,'pop')).join('');
+    const cus1=c=>`<h2>${esc(c)}</h2>`+all.filter(x=>x.sec==c).map(cd).join('');
+    const ch=[['all','Hammasi'],['public','Ommaviy'],['pop','Mashhur'],...cus.map(c=>['c:'+c,c])];
+    const body=svF=='public'?pub:svF=='pop'?pop:svF.startsWith('c:')?cus1(svF.slice(2)):pub+pop+cus.map(cus1).join('');
+    const GH=`<div class="chips" style="margin-top:12px">${ch.map(c=>`<button class="chip ${c[0]==svF?'on':''}" data-f="${esc(c[0])}">${esc(c[1])}</button>`).join('')}</div>${body}`;if($('#grp').firstChild)morphHTML($('#grp'),GH);else $('#grp').innerHTML=GH;fillSrv(M);if(sc0)MAIN.scrollTop=sc0};
+  const load=async()=>{try{PUB=await pubList(ed)}catch(e){PUB=emsg(e)}draw()};
+  const chk=()=>{const raw=keepAddr($('#sa').value);if(!raw)return toast('Havola noto‘g‘ri');const a=statAddr(raw);if(!a)return toast('Bu havoladan server manzilini aniqlab bo‘lmadi');$('#sa').value=raw;statPanel(a,$('#chk'),raw!=a?raw:'')};
+  $('#sb').onclick=chk;$('#sa').onkeydown=e=>e.key=='Enter'&&chk();
+  M.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.id=='uo'){showF=true;draw()}else if(b.id=='uc'){showF=false;draw()}else if(b.id=='up')sub(b);else if(b.dataset.ud)del(b);else if(b.dataset.f){svF=b.dataset.f;draw()}
+    else if(b.dataset.x){$('#chk').innerHTML='';MAIN.scrollTop=bk0}
+    else if(b.dataset.st){bk0=$('#chk').firstChild?bk0:MAIN.scrollTop;statPanel(b.dataset.st,$('#chk'),b.dataset.raw&&b.dataset.raw!=b.dataset.st?b.dataset.raw:'');MAIN.scrollTop=0}
+    else if(b.dataset.c)(navigator.clipboard?navigator.clipboard.writeText(b.dataset.c):Promise.reject()).then(()=>toast('Nusxalandi: '+b.dataset.c)).catch(()=>toast(b.dataset.c));};
+  PUB=null;draw();load();
+}
+
+/* ---------- ADMIN ---------- */
+let TOK=null,TEXP=0,AD={};
+async function tok(){if(TOK&&Date.now()<TEXP)return TOK;const rt=S.adm&&S.adm.rt;if(!rt)throw new Error('Avval kiring');
+  const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${fbKey()}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:`grant_type=refresh_token&refresh_token=${encodeURIComponent(rt)}`}),d=await r.json();
+  if(!d.id_token){S.adm=null;save();throw new Error('Sessiya tugadi, qayta kiring')}TOK=d.id_token;TEXP=Date.now()+(+d.expires_in-60)*1000;S.adm.rt=d.refresh_token||rt;save();return TOK}
+async function admLogin(email,pass){const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${fbKey()}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass,returnSecureToken:true})}),d=await r.json();
+  if(!d.idToken){const m=(d.error&&d.error.message)||'';throw new Error(/INVALID|NOT_FOUND|PASSWORD/.test(m)?'Parol noto‘g‘ri':(m||'Kirish xatosi'))};TOK=d.idToken;TEXP=Date.now()+(+d.expiresIn-60)*1000;S.adm={rt:d.refreshToken,email};save()}
+async function dbw(path,method,body){const t=await tok(),r=await fetch(`${dbUrl()}/${path}.\u006ason?auth=${t}`,{method,body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw new Error('Yozib bo‘lmadi ('+r.status+'). Qoidalarni tekshiring');return r.json()}
+async function dbr(p){const t=await tok(),r=await fetch(`${dbUrl()}/${p}.\u006ason?auth=${t}`);if(!r.ok)return {};return (await r.json())||{}}
+async function adLoad(){const L=o=>Object.entries(o||{}).filter(([k,v])=>v&&typeof v=='object').map(([id,v])=>({id,...v})),g=async p=>{try{return await dbGet(p)}catch(e){return {}}};
+  const b={};try{Object.keys(await dbr('banned')).forEach(k=>b[k]=1)}catch(e){}
+  AD={s:{bedrock:L(await g('servers/bedrock')),java:L(await g('servers/java'))},m:{bedrock:L(await g('mods/bedrock')),java:L(await g('mods/java'))},cfg:await g('config'),u:L(await dbr('users')),b};
+  CFG=AD.cfg&&typeof AD.cfg=='object'?AD.cfg:{};MIMG=CFG.mcimg&&typeof CFG.mcimg=='object'?CFG.mcimg:{}}
+const KCAT=[['','Umumiy'],['weapons','Qurol'],['skin','Skin'],['mobs','Moblar'],['blocks','Bloklar'],['xray','X-ray'],['nightvision','Night vision'],['texture','Texture'],['maps','Xaritalar'],['horror','Qo‘rqinchli'],['shaders','Shader'],['rp','Resource pack'],['dp','Data pack'],['modpack','Modpack']];
+async function admin(M,keep){const $=s=>M.querySelector(s);const sc0=keep?MAIN.scrollTop:0;
+  const bk=`<button class="back" onclick="history.back()">&lt; Orqaga</button>`;if(!keep)M.innerHTML=bk+loading;if(!ONL()){M.innerHTML=bk+OFFMSG;return}
+  if(!dbUrl()||!fbKey()){M.innerHTML=bk+`<h1 style="font-size:17px">Admin panel</h1><div class="set" style="display:block"><p>Admin panel uchun Firebase kerak:</p><ol style="padding-left:18px;color:var(--mt);margin-top:8px"><li>Kod ichida DEFAULT_DB va DEFAULT_KEY ni to‘ldiring.</li><li>Firebase → Authentication → Email/Parol: admin@blockmods.app emailli foydalanuvchi yarating (parol — sizga berilgan 16 belgili parol).</li><li>Realtime Database → Rules: firebase-rules.\u006ason matnini joylang (ADMIN_EMAIL o‘rniga admin@blockmods.app).</li></ol></div>`;return}
+  if(!(S.adm&&S.adm.rt)){M.innerHTML=bk+`<h1 style="font-size:17px">Admin kirish</h1><input class="sel" id="ap" type="password" placeholder="Parol" autocomplete="off" style="width:100%;margin-top:12px"><div class="row"><button class="btn" id="al">Kirish</button></div>`;
+    const go1=async()=>{try{await admLogin(ADMIN_EMAIL,$('#ap').value);admin(M)}catch(e){toast(emsg(e))}};$('#al').onclick=go1;$('#ap').onkeydown=e=>e.key=='Enter'&&go1();return}
+  await adLoad();adRender(bk,M,keep);if(keep)MAIN.scrollTop=sc0;
+}
+let ADT='home';
+function adRender(bk,M,keep){const $=s=>M.querySelector(s);
+  const now=Date.now(),INF=9e12,ex=x=>x.exp||x.ts+WK,dl=x=>ex(x)>=INF?9999:Math.ceil((ex(x)-now)/864e5),
+    sn=x=>!x.sec||x.sec=='public'?'Ommaviy':x.sec=='popular'?'Mashhur':x.sec,
+    lbl=x=>dl(x)>=9999?'Muddati: cheksiz':dl(x)>0?dl(x)+' kun qoldi':'Muddati tugagan',
+    CF=AD.cfg||{},AC=CF.app||{},OV=CF.mcover||{},CC=CF.cats||{},
+    AE=[...AD.s.bedrock.map(x=>({...x,ed:'bedrock'})),...AD.s.java.map(x=>({...x,ed:'java'}))],
+    AM=[...AD.m.bedrock.map(x=>({...x,ed:'bedrock'})),...AD.m.java.map(x=>({...x,ed:'java'}))],
+    customs=[...new Set(AE.map(x=>x.sec).filter(c=>c&&c!='public'&&c!='popular'))],
+    bn=Object.keys(AD.b||{}),usr=AD.u||[],cnt=k=>AE.filter(x=>k=='public'?!x.sec||x.sec=='public':x.sec==k).length,
+    srvOf=u=>AE.filter(x=>x.uid==u.id).length,
+    ago=t=>{const m=Math.floor((now-t)/6e4);return m<1?'hozirgina':m<60?m+' daq oldin':m<1440?Math.floor(m/60)+' soat oldin':Math.floor(m/1440)+' kun oldin'},
+    IN='style="width:100%;margin-top:8px"',
+    F=(id,ph,val,ex2)=>`<input class="sel" id="${id}" placeholder="${ph}" value="${esc(val||'')}" ${ex2||''} ${IN}>`,
+    bt=(ax,t,cls,da)=>`<button class="btn ${cls||''}" data-ax="${ax}" ${da||''}>${t}</button>`,
+    row=h=>`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${h}</div>`,
+    card=h=>`<div class="set" style="display:block">${h}</div>`,
+    catArr=[...KCAT,...Object.entries(CC).filter(([k,v])=>v&&v.n).map(([k,v])=>[k,v.n])],
+    catOpts=catArr.map(c=>`<option value="${esc(c[0])}">${esc(c[1])}</option>`).join(''),
+    srch=ph=>`<input class="sel asq" placeholder="${ph}" style="width:100%">`,
+    TG=(on,t)=>`${on?'✅':'🚫'} ${t}`,
+    WD=['Yak','Dush','Sesh','Chor','Pay','Jum','Shan'],
+    bars=arr=>{const mx=Math.max(1,...arr);return `<div class="bars">${arr.map((n,i)=>`<div class="bc"><div class="bar" style="height:${Math.max(3,Math.round(n/mx*70))}px"><b>${n||''}</b></div><small>${WD[new Date(now-(6-i)*864e5).getDay()]}</small></div>`).join('')}</div>`};
+  const cu=Array(7).fill(0),cs=Array(7).fill(0);
+  usr.forEach(u=>{const k=Math.floor((now-(u.ts||0))/864e5);if(k>=0&&k<7)cu[6-k]++});AE.filter(x=>x.uid).forEach(x=>{const k=Math.floor((now-x.ts)/864e5);if(k>=0&&k<7)cs[6-k]++});
+  let edS=null,edM=null;
+  /* ---- kartalar ---- */
+  const sv=x=>{const st=x.h||statAddr(x.a),lk=isLink(x.a)&&!st,bd=x.uid&&AD.b[x.uid],da=`data-ed="${x.ed}" data-id="${x.id}"`,key=!x.sec||x.sec=='public'?'public':x.sec=='popular'?'popular':'custom';
+    return `<div class="set ${lk?'lk':'sv'}" data-q="${esc(((x.n||'')+' '+x.a+' '+sn(x)+' '+(x.un||'')+' '+(x.v||'')).toLowerCase())}" data-sc="${key}" data-us="${x.uid?1:0}" data-ex="${dl(x)<=0?1:0}" data-a="${esc(st||x.a)}" data-ed="${x.ed}" style="display:block"><input type="checkbox" class="cb" data-ed="${x.ed}" data-id="${x.id}" style="float:right;width:22px;height:22px"><b class="px" style="font-size:13px;word-break:break-all">${x.p?'📌 ':''}${esc(x.n||x.a)}${x.v?`<span class="vb">${esc(x.v)}</span>`:''}</b> <small style="color:var(--mt)">${x.ed=='java'?'Java':'Bedrock'}</small><br>${x.n?`<small style="color:var(--mt);word-break:break-all">${isLink(x.a)?'🔗 ':''}${esc(x.a)}</small><br>`:''}${lk?'':'<small class="st" style="color:var(--mt)">…</small><br>'}<small style="color:var(--mt)">Bo‘lim: <b>${esc(sn(x))}</b>${x.uid?' · 👤 @'+esc(x.un||'?')+(bd?' (bloklangan)':''):''}</small><br><small style="color:${dl(x)>0?'var(--mt)':'var(--rd)'}">${lbl(x)}</small><div class="mo"></div>${row(`${bt('ext','+7 kun','',da)}${bt('pin',x.p?'Qadashni olib tashlash':'Qadash','ghost',da+` data-p="${x.p?0:1}"`)}${bt('sedit','Tahrirlash','ghost',da)}${bt('del','O‘chirish','red',da)}${x.uid&&!bd?bt('ban','🚫 Bloklash','red',`data-uid="${esc(x.uid)}"`):''}`)}</div>`};
+  const um=u=>{const bd=AD.b[u.id];return `<div class="set" data-q="${esc(((u.n||'')+' '+(u.u||'')+' '+u.id).toLowerCase())}" data-ts="${u.ts||0}" data-n="${esc((u.n||'').toLowerCase())}" data-sv="${srvOf(u)}" style="display:block"><b>${esc(u.n||'—')}</b> <small style="color:var(--mt)">@${esc(u.u||'?')}</small>${bd?' <span class="vb" style="border-color:var(--rd);color:var(--rd)">bloklangan</span>':''}<br><small style="color:var(--mt)">${u.ts?ago(u.ts):''} · serverlar: ${srvOf(u)} · ${esc(u.id.slice(0,10))}…</small><input class="sel" data-uin value="${esc(u.n||'')}" maxlength="30" ${IN}>${row(`${bt('uname','Ismni saqlash','','data-uid="'+esc(u.id)+'"')}${bt('ufilter','Serverlari','ghost','data-un="'+esc(u.u||'')+'"')}${bd?bt('unban','Blokdan chiqarish','ghost','data-uid="'+esc(u.id)+'"'):bt('ban','🚫 Bloklash','red','data-uid="'+esc(u.id)+'"')}${bt('udel','O‘chirish','red','data-uid="'+esc(u.id)+'"')}`)}</div>`};
+  const md=x=>`<div class="set" data-q="${esc(((x.t||'')+' '+(x.d||'')+' '+(x.by||'')).toLowerCase())}" style="display:block"><input type="checkbox" class="cb" data-ed="${x.ed}" data-id="${x.id}" style="float:right;width:22px;height:22px"><b>${x.f?'⭐ ':''}${esc(x.t)}</b>${x.v?`<span class="vb">v${esc(x.v)}</span>`:''} <small style="color:var(--mt)">${x.ed=='java'?'Java':'Bedrock'}</small><br><small style="color:var(--mt)">${esc((catArr.find(c=>c[0]==(x.k||''))||[0,'Umumiy'])[1])}${x.mc?' · MC '+esc(x.mc):''} · ${esc((x.u||'').slice(0,34))}</small>${row(`${bt('mfeat',x.f?'Tavsiyadan olish':'⭐ Tavsiya','ghost','data-ed="'+x.ed+'" data-id="'+x.id+'" data-f="'+(x.f?0:1)+'"')}${bt('medit','Tahrirlash','ghost','data-ed="'+x.ed+'" data-id="'+x.id+'"')}${bt('mdel','O‘chirish','red','data-ed="'+x.ed+'" data-id="'+x.id+'"')}`)}</div>`;
+  const kc=x=>{const sl=x.u.split('/')[3],o=OV[sl]||{},has=Object.keys(o).length>0;return `<div class="set" data-q="${esc((x.t+' '+x.c+' '+x.by).toLowerCase())}" style="display:block"><b>${o.h?'🙈 ':o.f?'⭐ ':''}${esc(o.t||x.t)}</b>${o.v?`<span class="vb">v${esc(o.v)}</span>`:''}<br><small style="color:var(--mt)">${esc(x.c)} · ⬇ ${esc(x.dl)} · ${esc(x.by)}${o.mc?' · MC '+esc(o.mc):''}${has?' · ✏️ o‘zgartirilgan':''}</small>${row(`${bt('chide',o.h?'Ko‘rsatish':'Yashirish','ghost','data-sl="'+sl+'" data-h="'+(o.h?0:1)+'"')}${bt('cfeat',o.f?'Tavsiyadan olish':'⭐ Tavsiya','ghost','data-sl="'+sl+'" data-f="'+(o.f?0:1)+'"')}${bt('cedit','Tahrirlash','ghost','data-sl="'+sl+'"')}${has?bt('creset','Asliga qaytarish','red','data-sl="'+sl+'"'):''}`)}</div>`};
+  const recS=AE.filter(x=>x.uid).sort((a,b)=>b.ts-a.ts).slice(0,5).map(x=>card(`<b style="word-break:break-all">${esc(x.n||x.a)}</b><br><small style="color:var(--mt);word-break:break-all">${esc(x.a)} · @${esc(x.un||'?')} · ${ago(x.ts)}</small>${row(bt('del','O‘chirish','red','data-ed="'+x.ed+'" data-id="'+x.id+'"'))}`)).join('')||'<div class="msg">Hali yo‘q</div>';
+  const recU=[...usr].sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,5).map(u=>card(`<b>${esc(u.n||'—')}</b> <small style="color:var(--mt)">@${esc(u.u||'?')} · ${u.ts?ago(u.ts):''}</small>`)).join('')||'<div class="msg">Hali yo‘q</div>';
+  const nS=AE.length,nM=AM.length,nU=AE.filter(x=>x.uid).length,exp=AE.filter(x=>dl(x)<=0).length,newU=usr.filter(u=>u.ts>now-864e5).length,A=CF.announcement||{},ad=A.exp?Math.max(1,Math.ceil((A.exp-now)/864e5)):'';
+  const TABS_=[['home','Umumiy'],['u','Foydalanuvchilar'],['s','Serverlar'],['m','Modlar'],['k','Katalog'],['a','Ilova'],['t','Tizim']];
+  const T=(n,b2,x)=>`<div class="tile"><b>${b2}</b><small>${n}</small></div>`;
+  const orphan=bn.filter(id=>!usr.some(u=>u.id==id));
+  const KT=CAT.length,KH=CAT.filter(x=>(OV[x.u.split('/')[3]]||{}).h).length;
+  const HT=`${bk}<h1 style="font-size:17px">Admin panel</h1><small style="color:var(--mt)">${esc(S.adm.email||'')}</small>
+  <div class="chips" id="atabs" style="position:sticky;top:-6px;z-index:3;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);padding-top:8px;margin-top:10px">${TABS_.map(t=>`<button class="chip" data-at="${t[0]}">${t[1]}</button>`).join('')}</div>
+
+  <div class="at" data-t="home"><h2>Statistika</h2><div class="tiles">${T('Foydalanuvchi',usr.length)}${T('Bugun yangi',newU)}${T('Bloklangan',bn.length)}${T('Serverlar',nS)}${T('Ilova modlari',nM)}${T('Muddati o‘tgan',exp)}</div><div class="tiles" style="margin-top:10px;grid-template-columns:1fr 1fr">${T('Serverlar onlayn','<span id="ton">…</span>')}${T('Hozir o‘yinda','<span id="tpl">…</span>')}</div>
+  <h2>Ro‘yxatdan o‘tganlar (7 kun)</h2>${card(bars(cu))}<h2>Foydalanuvchi serverlari (7 kun)</h2>${card(bars(cs))}<h2>Tezkor amallar</h2>${row(`<button class="btn" data-at="s">➕ Server</button><button class="btn" data-at="m">➕ Mod</button><button class="btn ghost" data-at="a">📢 E’lon</button><button class="btn ghost" data-at="u">👥 Foydalanuvchilar</button>`)}
+  <h2>Yangi foydalanuvchilar</h2>${recU}<h2>Oxirgi foydalanuvchi serverlari</h2>${recS}</div>
+
+  <div class="at" data-t="u"><h2>Foydalanuvchilar (${usr.length})</h2>${srch('Qidirish: name, username…')}<select class="sel" id="usort" style="width:100%;margin:8px 0"><option value="new">Saralash: yangilari birinchi</option><option value="old">Eskilari birinchi</option><option value="name">Ism bo‘yicha</option><option value="srv">Serverlar soni bo‘yicha</option></select><div id="ulist">${usr.length?[...usr].sort((a,b)=>(b.ts||0)-(a.ts||0)).map(um).join(''):'<div class="msg">Hali ro‘yxatdan o‘tgan yo‘q</div>'}</div>
+  ${orphan.length?`<h2>Profilsiz bloklanganlar</h2>${card(orphan.map(id=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px"><span style="word-break:break-all">${esc(id.slice(0,12))}…</span>${bt('unban','Blokdan chiqarish','ghost','data-uid="'+esc(id)+'"')}</div>`).join(''))}`:''}</div>
+
+  <div class="at" data-t="s"><h2 id="afh">Server joylash</h2>${card(`<select class="sel" id="aed" style="width:100%"><option value="bedrock">Bedrock</option><option value="java">Java</option></select>${F('anm','Server nomi','','maxlength="40" autocomplete="off"')}${F('as','Server havolasi yoki manzili','','maxlength="200" inputmode="url" autocapitalize="off" autocomplete="off"')}${F('av','Server versiyasi (ixtiyoriy)','','maxlength="30" list="avl" autocomplete="off"')}<datalist id="avl"><option value="Barcha versiyalar">${[...STATIC_JV.slice(0,25),...bedVers().slice(0,25)].map(v=>`<option value="${v}">`).join('')}</datalist><select class="sel" id="asc" ${IN}><option value="public">Bo‘lim: Ommaviy</option><option value="popular">Bo‘lim: Mashhur</option>${customs.map(c=>`<option value="${esc(c)}">Bo‘lim: ${esc(c)}</option>`).join('')}<option value="__new">➕ Yangi bo‘lim yaratish…</option></select><input class="sel" id="asn" maxlength="30" placeholder="Yangi bo‘lim nomi" autocomplete="off" style="width:100%;margin-top:8px;display:none"><input class="sel" id="ad" type="number" min="0" placeholder="Muddat, kun (bo‘sh = odatiy, 0 = cheksiz)" ${IN}><label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="apn"> 📌 Qadash (eng yuqorida)</label><div class="row">${bt('sadd','Joylash','','id="asb"')}<button class="btn ghost" data-ax="scan" id="asx" style="display:none">Bekor qilish</button></div>`)}
+  <h2>Bo‘limlar</h2>${card(`<div>Ommaviy: <b>${cnt('public')}</b> · Mashhur: <b>${cnt('popular')}</b> <small style="color:var(--mt)">(+ ilovadagi tayyor ro‘yxat)</small></div>${customs.map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><span>${esc(c)} — <b>${cnt(c)}</b> ta</span>${bt('secdel','O‘chirish','red','data-sec="'+esc(c)+'"')}</div>`).join('')}${customs.length?'':'<div style="color:var(--mt);margin-top:6px">Yangi bo‘lim: server joylashda “➕ Yangi bo‘lim yaratish” ni tanlang.</div>'}`)}
+  <h2>Ko‘p serverni birdan qo‘shish</h2>${card(`<select class="sel" id="bsed" style="width:100%"><option value="bedrock">Bedrock</option><option value="java">Java</option></select><select class="sel" id="bssc" ${IN}><option value="public">Bo‘lim: Ommaviy</option><option value="popular">Bo‘lim: Mashhur</option>${customs.map(c=>`<option value="${esc(c)}">Bo‘lim: ${esc(c)}</option>`).join('')}</select><input class="sel" id="bsd" type="number" min="0" placeholder="Muddat, kun (bo‘sh = odatiy, 0 = cheksiz)" ${IN}><textarea class="sel" id="bst" rows="5" placeholder="Har bir qatorda: Nomi | havola yoki manzil | versiya" style="width:100%;margin-top:8px;font:inherit"></textarea>${row(bt('bsrv','Hammasini qo‘shish'))}`)}<h2>Serverlar (${nS})</h2>${srch('Qidirish: nom, havola, bo‘lim, @user…')}<div class="chips" id="sflt" style="margin:8px 0">${[['all','Hammasi'],['public','Ommaviy'],['popular','Mashhur'],['custom','Boshqa bo‘lim'],['user','Foydalanuvchi'],['exp','Muddati o‘tgan']].map(f=>`<button class="chip" data-flt="${f[0]}">${f[1]}</button>`).join('')}</div>${card(`${row(`${bt('ball','✔ Hammasini belgilash','ghost','data-tb="s"')}${bt('sbdel','🗑 Belgilanganlarni o‘chirish','red')}`)}<select class="sel" id="sbsec" ${IN}><option value="public">Ommaviy</option><option value="popular">Mashhur</option>${customs.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select>${row(bt('sbmove','Belgilanganlarni shu bo‘limga ko‘chirish'))}`)}${AE.map(sv).join('')||'<div class="msg">Yo‘q</div>'}</div>
+
+  <div class="at" data-t="m"><h2 id="mfh">Mod qo‘shish</h2>${card(`<select class="sel" id="med" style="width:100%"><option value="bedrock">Bedrock</option><option value="java">Java</option></select>${F('mal','Sahifa havolasi (MCPEDL va h.k.) — ma‘lumotni avto to‘ldirish','','inputmode="url"')}${row(bt('mauto','🔎 Avto to‘ldirish','ghost'))}${F('mt','Nomi','','maxlength="80"')}${F('md','Qisqa tavsif (kartada ko‘rinadi)','','maxlength="160"')}<textarea class="sel" id="mdd" rows="4" placeholder="To‘liq tavsif (mod oynasida ko‘rinadi)" style="width:100%;margin-top:8px;font:inherit"></textarea>${F('mi','Rasm havolasi (https://…png)','','inputmode="url"')}${F('mu','Fayl havolasi (to‘g‘ridan-to‘g‘ri yuklash)','','inputmode="url"')}${F('mv','Mod versiyasi (masalan 2.1.0)','','maxlength="20"')}${F('mmc','Minecraft versiyalari (masalan 1.21–1.21.50)','','maxlength="40"')}${F('mby','Muallif','','maxlength="40"')}<select class="sel" id="mk" ${IN}>${catOpts}</select><label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="mf"> ⭐ Bosh sahifada “Tavsiya”da ko‘rsatish</label><div class="row">${bt('madd','Qo‘shish','','id="mb"')}<button class="btn ghost" data-ax="mcan" id="mx" style="display:none">Bekor qilish</button></div>`)}
+  <h2>Ko‘p modni birdan qo‘shish</h2>${card(`<select class="sel" id="bed" style="width:100%"><option value="bedrock">Bedrock</option><option value="java">Java</option></select><select class="sel" id="bk" ${IN}>${catOpts}</select><textarea class="sel" id="bmt" rows="6" placeholder="Har bir qatorda: Nomi | fayl havolasi | tavsif | mod versiyasi | rasm havolasi | Minecraft versiyasi" style="width:100%;margin-top:8px;font:inherit"></textarea>${row(bt('bmod','Hammasini qo‘shish'))}`)}<h2>Ilova modlari (${nM})</h2>${srch('Qidirish: nom, tavsif, muallif…')}${card(`${row(`${bt('ball','✔ Hammasini belgilash','ghost','data-tb="m"')}${bt('mbdel','🗑 Belgilanganlarni o‘chirish','red')}${bt('mbfeat','⭐ Tavsiya qilish','ghost')}`)}<select class="sel" id="mbk" ${IN}>${catOpts}</select>${row(bt('mbcat','Belgilanganlarga shu toifani berish'))}`)}${AM.map(md).join('')||'<div class="msg">Yo‘q</div>'}</div>
+
+  <div class="at" data-t="k"><h2 id="kfh">Katalog (MCPEDL) — ${KT} ta, yashirin: ${KH}</h2>${card(`<div style="color:var(--mt);font-size:13px">Ilovaning ichki katalogidagi har bir modni yashirish, tavsiya qilish yoki ma’lumotini o‘zgartirish mumkin. Pastdagi ro‘yxatdan “Tahrirlash”ni bosing.</div><input type="hidden" id="cs"><div id="cn" style="margin-top:8px;font-weight:700"></div>${F('ct','Nomi (bo‘sh = asl)','','maxlength="80"')}${F('cd','Tavsif (bo‘sh = asl)','','maxlength="200"')}${F('ci','Rasm havolasi','','inputmode="url"')}${F('cv','Mod versiyasi','','maxlength="20"')}${F('cm','Minecraft versiyasi (masalan 1.21–1.21.50)','','maxlength="40"')}${F('cu','Yuklash havolasi (bo‘sh = MCPEDL)','','inputmode="url"')}<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="cf"> ⭐ Tavsiya</label><div class="row">${bt('cssave','Saqlash')}<button class="btn ghost" data-ax="ccan">Tozalash</button></div>`)}
+  <h2>Jonli MCPEDL modini yashirish</h2>${card(`${F('hsl','MCPEDL havolasi (jonli ro‘yxatdagi modni yashirish)','','inputmode="url"')}${row(bt('hslug','🙈 Yashirish'))}${Object.entries(OV).filter(([k,o])=>o&&o.h&&!CAT.some(x=>x.u.split('/')[3]==k)).map(([k])=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><span style="word-break:break-all">${esc(k)}</span>${bt('chide','Ko‘rsatish','ghost','data-sl="'+esc(k)+'" data-h="0"')}</div>`).join('')}`)}${srch('Qidirish: nom, toifa, muallif…')}${CAT.map(kc).join('')}</div>
+
+  <div class="at" data-t="a"><h2>Texnik rejim</h2>${card(`<div>Holat: <b>${AC.maint?'🔴 Yoqilgan (ilova yopiq)':'🟢 O‘chiq'}</b></div>${F('mtx','Foydalanuvchilarga xabar',AC.mt||'','maxlength="160"')}${row(`${bt('maint',AC.maint?'O‘chirish':'Yoqish',AC.maint?'':'red','data-on="'+(AC.maint?0:1)+'"')}${bt('mtsave','Xabarni saqlash','ghost')}`)}<small style="color:var(--mt);display:block;margin-top:8px">Yoqilganda foydalanuvchilar ilovani ocha olmaydi. Admin (siz) kirgan qurilmada bu cheklov ishlamaydi.</small>`)}
+  <h2>Pastki menyu bo‘limlari</h2>${card(`<div style="display:flex;gap:8px;flex-wrap:wrap">${[['mods','Mods'],['create','Mod yaratish'],['srv','Serverlar']].map(([k,l])=>`<button class="chip" data-ax="tabt" data-k="${k}" data-v="${(AC.tabs||{})[k]===0?1:0}">${TG((AC.tabs||{})[k]!==0,l)}</button>`).join('')}</div><small style="color:var(--mt);display:block;margin-top:8px">Bosh sahifa va Sozlamalar doim ko‘rinadi.</small>`)}
+  <h2>Mod yaratish turlari</h2>${card(`<div style="display:flex;gap:8px;flex-wrap:wrap">${TYPES.map(t=>`<button class="chip" data-ax="typt" data-k="${t.k}" data-v="${(AC.types||{})[t.k]===0?1:0}">${TG((AC.types||{})[t.k]!==0,t.icon+' '+t.name)}</button>`).join('')}</div>`)}
+  <h2>Mod toifalari</h2>${card(`<div style="color:var(--mt);font-size:13px">Qo‘shimcha toifalar “Mods” bo‘limida filtr tugmasi bo‘ladi va modga biriktiriladi.</div>${Object.entries(CC).filter(([k,v])=>v&&v.n).map(([k,v])=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><span>${esc(v.n)}</span>${bt('cdel','O‘chirish','red','data-k="'+esc(k)+'"')}</div>`).join('')}${F('cnn','Yangi toifa nomi','','maxlength="24"')}${row(bt('cadd','Toifa qo‘shish'))}`)}
+  <h2>Aloqa havolalari</h2>${card(`${F('lkt','Telegram (https://t.me/…)',(AC.links||{}).tg,'inputmode="url"')}${F('lki','Instagram',(AC.links||{}).ig,'inputmode="url"')}${F('lky','YouTube',(AC.links||{}).yt,'inputmode="url"')}${F('lks','Sayt (ulashiladigan havolalar uchun asos)',(AC.links||{}).site,'inputmode="url"')}${F('lka','APK yuklab olish havolasi (saytda banner chiqadi)',(AC.links||{}).apk,'inputmode="url"')}${row(bt('lset','Saqlash'))}`)}
+  <h2>Popup xabar (bir marta ko‘rsatiladi)</h2>${card(`${F('pt','Xabar matni',(CF.popup||{}).t||'','maxlength="400"')}${F('pl','Havola (ixtiyoriy, https://…)',(CF.popup||{}).l||'','inputmode="url"')}${F('pb','Tugma matni (masalan: Ko‘rish)',(CF.popup||{}).b||'','maxlength="20"')}${row(`${bt('popset','Yuborish')}${bt('popclr','Olib tashlash','ghost')}`)}<small style="color:var(--mt);display:block;margin-top:8px">Har bir foydalanuvchiga ilovani ochganda bir marta chiqadi. Qayta yuborsangiz hamma yana ko‘radi.</small>`)}<h2>E’lon (bosh sahifada)</h2>${card(`${F('an','E’lon matni',A.t||'','maxlength="200"')}${F('anl','Havola (ixtiyoriy, https://…)',A.l||'','inputmode="url"')}<input class="sel" id="anx" type="number" min="0" value="${ad}" placeholder="Necha kun ko‘rinsin (bo‘sh = cheksiz)" ${IN}>${row(`${bt('aset','Saqlash')}${bt('aclr','O‘chirish','ghost')}`)}`)}</div>
+
+  <div class="at" data-t="t"><h2>Zaxira nusxa</h2>${card(`${row(`${bt('exp','Eksport')}${bt('imp','Import','ghost')}`)}<textarea class="sel" id="im" rows="4" placeholder="Eksport shu yerga chiqadi. Import: JSON ni shu yerga joylang" style="width:100%;margin-top:10px;font:inherit"></textarea>`)}
+  <h2>Tozalash</h2>${card(`${row(`${bt('clean','Muddati o‘tgan serverlar','ghost')}${bt('rlim','Haftalik limitlarni tiklash','ghost')}`)}`)}
+  <h2>Parolni o‘zgartirish</h2>${card(`<input class="sel" id="np" type="password" placeholder="Yangi parol (kamida 12 belgi)" autocomplete="new-password" style="width:100%">${row(bt('pw','O‘zgartirish'))}`)}
+  <h2>MCPEDL rasmlari</h2>${card(`<div id="mist" style="color:var(--mt)">Tayyor: <b>${Object.keys(CF.mcimg||{}).length}</b> / ${CAT.length}</div>${row(`${bt('mic','Rasmlarni yig‘ish')}${bt('micx','Tozalash','red')}`)}<small style="color:var(--mt);display:block;margin-top:8px">Yig‘ilgan rasmlar barcha foydalanuvchilarda ko‘rinadi. To‘liq bo‘lmasa, keyinroq yana bosing.</small>`)}
+  ${row(bt('out','Chiqish','red'))}</div>`;
+  if(keep&&M.firstChild)morphHTML(M,HT);else M.innerHTML=HT;
+  fillSrv(M);
+  (async()=>{let on=0,pl=0,tot=0;for(const x of AE){const sa=x.h||statAddr(x.a);if(!sa)continue;tot++;try{const r=await sstat(sa,x.ed);if(r.online){on++;pl+=r.players?.online||0}}catch(e){}}
+    const a1=$('#ton'),a2=$('#tpl');if(a1)a1.textContent=on+'/'+tot;if(a2)a2.textContent=pl})();
+  const showT=(t,k)=>{ADT=t;M.querySelectorAll('.at').forEach(e=>e.style.display=e.dataset.t==t?'':'none');M.querySelectorAll('#atabs [data-at]').forEach(b=>b.classList.toggle('on',b.dataset.at==t));if(!k)MAIN.scrollTop=0};showT(ADT,1);
+  const sure=(b,t)=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.dataset.t=b.textContent;b.textContent=t||'Aniq? Yana bosing';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=b.dataset.t}},3000);return false};
+  const put=(p,v)=>v==null?dbw(p,'DELETE'):dbw(p,'PUT',v);
+  const applyF=f=>{M.querySelectorAll('#sflt .chip').forEach(c=>c.classList.toggle('on',c.dataset.flt==f));M.querySelectorAll('.at[data-t="s"] [data-sc]').forEach(e=>{const ok=f=='all'||(f=='user'?e.dataset.us=='1':f=='exp'?e.dataset.ex=='1':e.dataset.sc==f);e.style.display=ok?'block':'none'})};
+  M.oninput=e=>{if(e.target.classList.contains('asq')){const q=e.target.value.toLowerCase().trim();e.target.closest('.at').querySelectorAll('[data-q]').forEach(el=>el.style.display=el.dataset.q.includes(q)?'block':'none')}};
+  M.onchange=e=>{if(e.target.id=='asc')$('#asn').style.display=e.target.value=='__new'?'block':'none';if(e.target.id=='usort'){const k=e.target.value,box=$('#ulist'),cs2=[...box.children];cs2.sort((a,b)=>k=='new'?b.dataset.ts-a.dataset.ts:k=='old'?a.dataset.ts-b.dataset.ts:k=='name'?a.dataset.n.localeCompare(b.dataset.n):b.dataset.sv-a.dataset.sv);cs2.forEach(c=>box.appendChild(c))}};
+  M.onclick=async e=>{const b=e.target.closest('button');if(b&&b.dataset.at)return showT(b.dataset.at);if(b&&b.dataset.flt)return applyF(b.dataset.flt);if(!b||!b.dataset.ax)return;const d=b.dataset,v=id=>$(id).value.trim(),tn=toast.n||0;b.classList.add('busy');
+    try{
+      if(d.ax=='del'){if(!sure(b))return;await dbw(`servers/${d.ed}/${d.id}`,'DELETE')}
+      else if(d.ax=='ext'){const x=AE.find(y=>y.id==d.id&&y.ed==d.ed);await dbw(`servers/${d.ed}/${d.id}/exp`,'PUT',Math.max(Date.now(),Math.min(ex(x),INF-WK))+WK)}
+      else if(d.ax=='pin')await put(`servers/${d.ed}/${d.id}/p`,+d.p?1:null);
+      else if(d.ax=='sedit'){const x=AE.find(y=>y.id==d.id&&y.ed==d.ed);if(!x)return;edS={ed:d.ed,id:d.id};
+        $('#aed').value=d.ed;$('#aed').disabled=true;$('#anm').value=x.n||'';$('#as').value=x.a;$('#av').value=x.v||'';$('#asc').value=x.sec=='popular'?'popular':customs.includes(x.sec)?x.sec:'public';$('#asn').style.display='none';$('#ad').value='';$('#apn').checked=!!x.p;
+        $('#asb').textContent='Saqlash';$('#asx').style.display='';$('#afh').textContent='Serverni tahrirlash';$('#afh').scrollIntoView({behavior:'smooth'});{const sc=M.querySelector('.at:not([style*="none"])');if(sc)sc.querySelectorAll('input,textarea,select').forEach(x=>x._d=1)}return}
+      else if(d.ax=='scan'){return admin(M)}
+      else if(d.ax=='sadd'){const ed=edS?edS.ed:v('#aed'),a=keepAddr($('#as').value),n=v('#anm').replace(/\s+/g,' '),dv=v('#ad'),pin=$('#apn').checked?1:0,ver=v('#av'),h='';let sc=v('#asc');
+        if(!a)return toast('Havola noto‘g‘ri');
+        if(sc=='__new'){sc=v('#asn').replace(/\s+/g,' ');if(sc.length<2)return toast('Yangi bo‘lim nomini kiriting');if(/^(public|popular|ommaviy|mashhur)$/i.test(sc))return toast('Bu nom band')}
+        if(AE.some(x=>x.ed==ed&&x.a.toLowerCase()==a.toLowerCase()&&(!edS||x.id!=edS.id)))return toast('Bu havola allaqachon bor');
+        const secv=sc=='public'?null:sc,expv=dv===''?null:(+dv<=0?INF:Date.now()+(+dv)*864e5);
+        if(edS){const r={a,n:n||null,sec:secv,p:pin||null,v:ver||null,h:h||null};if(expv!==null)r.exp=expv;await dbw(`servers/${ed}/${edS.id}`,'PATCH',r);toast('Saqlandi')}
+        else{const r={a,ts:{'.sv':'timestamp'},exp:expv===null?(sc=='public'?Date.now()+WK:INF):expv};if(n)r.n=n;if(secv)r.sec=secv;if(pin)r.p=1;if(ver)r.v=ver;if(h)r.h=h;await dbw(`servers/${ed}`,'POST',r);toast('Server joylandi')}}
+      else if(d.ax=='ban'){if(!sure(b,'Aniq bloklansinmi?'))return;await dbw('banned/'+d.uid,'PUT',true);let n=0;for(const x of AE)if(x.uid==d.uid){await dbw(`servers/${x.ed}/${x.id}`,'DELETE');n++}toast('Bloklandi, '+n+' ta server o‘chirildi')}
+      else if(d.ax=='unban')await dbw('banned/'+d.uid,'DELETE');
+      else if(d.ax=='uname'){const n=b.closest('.set').querySelector('[data-uin]').value.trim().replace(/\s+/g,' ');if(n.length<2)return toast('Name kamida 2 belgi');await dbw(`users/${d.uid}`,'PATCH',{n});toast('Saqlandi')}
+      else if(d.ax=='ufilter'){showT('s');const q=M.querySelector('.at[data-t="s"] .asq');q.value='@'+d.un;q.dispatchEvent(new Event('input',{bubbles:true}));return}
+      else if(d.ax=='udel'){if(!sure(b,'Profil va serverlari o‘chadi. Aniq?'))return;let n=0;for(const x of AE)if(x.uid==d.uid){await dbw(`servers/${x.ed}/${x.id}`,'DELETE');n++}await dbw('users/'+d.uid,'DELETE');await dbw('limits/'+d.uid,'DELETE');await dbw('banned/'+d.uid,'PUT',true);toast('Profil va '+n+' ta server o‘chirildi, hisob bloklandi')}
+      else if(d.ax=='secdel'){if(!sure(b))return;let n=0;for(const x of AE)if(x.sec==d.sec){await dbw(`servers/${x.ed}/${x.id}`,'DELETE');n++}toast(n+' ta o‘chirildi')}
+      else if(d.ax=='madd'){const ed=edM?edM.ed:v('#med'),t=v('#mt'),u=v('#mu');if(!t||!/^https?:/i.test(u))return toast('Nom va fayl havolasi kerak');const im=v('#mi');if(im&&!/^https?:/i.test(im))return toast('Rasm havolasi noto‘g‘ri');
+        const r={t,d:v('#md')||null,dd:v('#mdd')||null,i:im||null,u,k:v('#mk')||null,v:v('#mv')||null,mc:v('#mmc')||null,by:v('#mby')||null,f:$('#mf').checked?1:null};
+        if(edM){await dbw(`mods/${ed}/${edM.id}`,'PATCH',r);toast('Saqlandi')}else{r.ts={'.sv':'timestamp'};await dbw(`mods/${ed}`,'POST',r);toast('Mod qo‘shildi')}}
+      else if(d.ax=='medit'){const x=AM.find(y=>y.id==d.id&&y.ed==d.ed);if(!x)return;edM={ed:d.ed,id:d.id};
+        $('#med').value=d.ed;$('#med').disabled=true;$('#mt').value=x.t||'';$('#md').value=x.d||'';$('#mdd').value=x.dd||'';$('#mi').value=x.i||'';$('#mu').value=x.u||'';$('#mv').value=x.v||'';$('#mmc').value=x.mc||'';$('#mby').value=x.by||'';$('#mk').value=x.k||'';$('#mf').checked=!!x.f;
+        $('#mb').textContent='Saqlash';$('#mx').style.display='';$('#mfh').textContent='Modni tahrirlash';$('#mfh').scrollIntoView({behavior:'smooth'});{const sc=M.querySelector('.at:not([style*="none"])');if(sc)sc.querySelectorAll('input,textarea,select').forEach(x=>x._d=1)}return}
+      else if(d.ax=='mcan'){return admin(M)}
+      else if(d.ax=='mdel'){if(!sure(b))return;await dbw(`mods/${d.ed}/${d.id}`,'DELETE')}
+      else if(d.ax=='mfeat')await put(`mods/${d.ed}/${d.id}/f`,+d.f?1:null);
+      else if(d.ax=='chide')await put(`config/mcover/${d.sl}/h`,+d.h?1:null);
+      else if(d.ax=='cfeat')await put(`config/mcover/${d.sl}/f`,+d.f?1:null);
+      else if(d.ax=='cedit'){const x=CAT.find(y=>y.u.split('/')[3]==d.sl),o=OV[d.sl]||{};$('#cs').value=d.sl;$('#cn').textContent='✏️ '+x.t;$('#ct').value=o.t||'';$('#cd').value=o.d||'';$('#ci').value=o.i||'';$('#cv').value=o.v||'';$('#cm').value=o.mc||'';$('#cu').value=o.u||'';$('#cf').checked=!!o.f;$('#kfh').scrollIntoView({behavior:'smooth'});{const sc=M.querySelector('.at:not([style*="none"])');if(sc)sc.querySelectorAll('input,textarea,select').forEach(x=>x._d=1)}return}
+      else if(d.ax=='ccan'){return admin(M)}
+      else if(d.ax=='cssave'){const sl=$('#cs').value;if(!sl)return toast('Avval ro‘yxatdan modni tanlang (Tahrirlash)');const r={t:v('#ct')||null,d:v('#cd')||null,i:v('#ci')||null,v:v('#cv')||null,mc:v('#cm')||null,u:v('#cu')||null,f:$('#cf').checked?1:null};
+        if(r.i&&!/^https?:/i.test(r.i))return toast('Rasm havolasi noto‘g‘ri');if(r.u&&!/^https?:/i.test(r.u))return toast('Havola noto‘g‘ri');await dbw('config/mcover/'+sl,'PATCH',r);toast('Saqlandi')}
+      else if(d.ax=='creset'){if(!sure(b))return;await dbw('config/mcover/'+d.sl,'DELETE')}
+      else if(d.ax=='maint')await put('config/app/maint',+d.on?1:null);
+      else if(d.ax=='mtsave')await put('config/app/mt',v('#mtx')||null);
+      else if(d.ax=='tabt')await put('config/app/tabs/'+d.k,+d.v?null:0);
+      else if(d.ax=='typt')await put('config/app/types/'+d.k,+d.v?null:0);
+      else if(d.ax=='cadd'){const n=v('#cnn').replace(/\s+/g,' ');if(n.length<2)return toast('Toifa nomini kiriting');if(Object.values(CC).some(c=>c&&c.n&&c.n.toLowerCase()==n.toLowerCase()))return toast('Bu toifa bor');await dbw('config/cats','POST',{n})}
+      else if(d.ax=='cdel'){if(!sure(b))return;await dbw('config/cats/'+d.k,'DELETE')}
+      else if(d.ax=='lset'){const L={tg:v('#lkt'),ig:v('#lki'),yt:v('#lky'),site:v('#lks'),apk:v('#lka')};for(const k in L)if(L[k]&&!/^https?:\/\//i.test(L[k]))return toast('Havolalar https:// bilan boshlansin');await dbw('config/app/links','PUT',Object.fromEntries(Object.entries(L).filter(([k,x])=>x)))}
+      else if(d.ax=='aset'){const t=v('#an'),l=v('#anl'),dv=+v('#anx');if(l&&!/^https?:\/\//i.test(l))return toast('Havola https:// bilan boshlansin');
+        if(!t)await dbw('config/announcement','DELETE');else await dbw('config/announcement','PUT',{t,l:l||null,ts:Date.now(),exp:dv>0?Date.now()+dv*864e5:null})}
+      else if(d.ax=='aclr')await dbw('config/announcement','DELETE');
+      else if(d.ax=='clean'){if(!sure(b))return;let n=0;for(const x of AE)if(dl(x)<=0){await dbw(`servers/${x.ed}/${x.id}`,'DELETE');n++}toast(n+' ta o‘chirildi')}
+      else if(d.ax=='rlim'){if(!sure(b))return;await dbw('limits','DELETE');toast('Haftalik limitlar tiklandi')}
+      else if(d.ax=='exp'){const j=JSON.stringify({servers:AD.s,mods:AD.m,banned:AD.b,config:{...CF,mcimg:undefined}},null,1);$('#im').value=j;try{await navigator.clipboard.writeText(j);toast('Eksport tayyor va nusxalandi')}catch(e2){toast('Eksport tayyor, matnni belgilab nusxalang')}return}
+      else if(d.ax=='imp'){if(!sure(b,'Aniq import qilinsinmi?'))return;const o=JSON.parse(v('#im')||'{}');let n=0;for(const ed of ['bedrock','java']){for(const x of (o.servers&&o.servers[ed])||[]){const{id,...r}=x;await dbw(`servers/${ed}`,'POST',r);n++}for(const x of (o.mods&&o.mods[ed])||[]){const{id,...r}=x;await dbw(`mods/${ed}`,'POST',r);n++}}for(const u of Object.keys(o.banned||{})){await dbw('banned/'+u,'PUT',true);n++}if(o.config){await dbw('config','PATCH',o.config);n++}toast(n+' ta element import qilindi')}
+      else if(d.ax=='pw'){const pw=$('#np').value;if(pw.length<12)return toast('Kamida 12 belgi kiriting');if(!sure(b,'Aniq o‘zgartirilsinmi?'))return;
+        const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:update?key=${fbKey()}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:await tok(),password:pw,returnSecureToken:true})}),j=await r.json();
+        if(!j.idToken)throw new Error((j.error&&j.error.message)||'Xato');TOK=j.idToken;TEXP=Date.now()+(+j.expiresIn-60)*1000;S.adm.rt=j.refreshToken;save();$('#np').value='';toast('Parol o‘zgardi, yangisini eslab qoling')}
+      else if(d.ax=='mic'){b.disabled=true;const el=$('#mist'),todo=CAT.filter(x=>!(MIMG||{})[x.u.split('/')[3]]);let ok=0,no=0;MIMG=MIMG||{};
+        for(let i=0;i<todo.length;i++){const x=todo[i],sl=x.u.split('/')[3];el.textContent='Yig‘ilmoqda '+(i+1)+'/'+todo.length+'…';
+          try{const img=await getOg(x.u);if(img){await dbw('config/mcimg/'+sl,'PUT',img);MIMG[sl]=img;ok++}else no++}catch(e2){no++}}
+        toast('Topildi: '+ok+', topilmadi: '+no)}
+      else if(d.ax=='micx'){if(!sure(b))return;await dbw('config/mcimg','DELETE');MIMG={}}
+      else if(d.ax=='ball'){const sc=M.querySelectorAll(`.at[data-t="${d.tb}"] .cb`),vis=[...sc].filter(c=>c.closest('[data-q],[data-sc]').style.display!='none'),on=vis.some(c=>!c.checked);vis.forEach(c=>c.checked=on);return}
+      else if(d.ax=='sbdel'||d.ax=='sbmove'||d.ax=='mbdel'||d.ax=='mbfeat'||d.ax=='mbcat'){const pre=d.ax[0]=='s'?'servers':'mods',sel=[...M.querySelectorAll(`.at[data-t="${d.ax[0]=='s'?'s':'m'}"] .cb:checked`)];if(!sel.length)return toast('Avval kataklarni belgilang');
+        if((d.ax=='sbdel'||d.ax=='mbdel')&&!sure(b,sel.length+' ta o‘chadi. Aniq?'))return;
+        for(const c of sel){const pth=`${pre}/${c.dataset.ed}/${c.dataset.id}`;
+          if(d.ax=='sbdel'||d.ax=='mbdel')await dbw(pth,'DELETE');
+          else if(d.ax=='sbmove'){const sc=v('#sbsec');await dbw(pth,'PATCH',{sec:sc=='public'?null:sc})}
+          else if(d.ax=='mbfeat')await dbw(pth,'PATCH',{f:1});
+          else await dbw(pth,'PATCH',{k:v('#mbk')||null})}
+        toast(sel.length+' ta yangilandi')}
+      else if(d.ax=='bsrv'){if(!sure(b,'Aniq qo‘shilsinmi?'))return;const ed=v('#bsed'),sc=v('#bssc'),dv=v('#bsd'),L=$('#bst').value.split('\n').map(x=>x.trim()).filter(Boolean);let n=0,bad=0;
+        for(const ln of L){const[nm,ad2,vv]=ln.split('|').map(x=>(x||'').trim()),a=keepAddr(ad2||'');if(!nm||!a||AE.some(x=>x.ed==ed&&x.a.toLowerCase()==a.toLowerCase())){bad++;continue}
+          const r={a,n:nm.slice(0,40),ts:{'.sv':'timestamp'},exp:dv===''?(sc=='public'?Date.now()+WK:INF):(+dv<=0?INF:Date.now()+(+dv)*864e5)};if(sc!='public')r.sec=sc;if(vv)r.v=vv.slice(0,30);await dbw(`servers/${ed}`,'POST',r);n++}
+        toast(n+' ta qo‘shildi'+(bad?', '+bad+' ta qator o‘tkazib yuborildi':''))}
+      else if(d.ax=='bmod'){if(!sure(b,'Aniq qo‘shilsinmi?'))return;const ed=v('#bed'),k=v('#bk')||null,L=$('#bmt').value.split('\n').map(x=>x.trim()).filter(Boolean);let n=0,bad=0;
+        for(const ln of L){const[tt,u,dd,vv,im,mc]=ln.split('|').map(x=>(x||'').trim());if(!tt||!/^https?:\/\//i.test(u||'')){bad++;continue}
+          await dbw(`mods/${ed}`,'POST',{t:tt.slice(0,80),u,d:dd?dd.slice(0,160):null,v:vv||null,i:/^https?:/i.test(im||'')?im:null,mc:mc||null,k,ts:{'.sv':'timestamp'}});n++}
+        toast(n+' ta qo‘shildi'+(bad?', '+bad+' ta qator xato':''))}
+      else if(d.ax=='mauto'){const u=v('#mal');if(!/^https?:\/\//i.test(u))return toast('Sahifa havolasini kiriting');b.disabled=true;const m=await getMeta(u);b.disabled=false;if(!m)return toast('Ma‘lumot olinmadi');
+        if(m.t)$('#mt').value=m.t.replace(/\s*[|–-]\s*(MCPEDL|Minecraft).*$/i,'').slice(0,80);if(m.d){$('#md').value=m.d.slice(0,160);$('#mdd').value=m.d}if(m.i)$('#mi').value=m.i;if(!$('#mu').value)$('#mu').value=u;
+        const mv=mcv((m.t||'')+' '+(m.d||''));if(mv&&!$('#mmc').value)$('#mmc').value=mv;toast('To‘ldirildi, tekshirib saqlang');{const sc=M.querySelector('.at:not([style*="none"])');if(sc)sc.querySelectorAll('input,textarea,select').forEach(x=>x._d=1)}return}
+      else if(d.ax=='hslug'){const m=v('#hsl').match(/mcpedl\.com\/([a-z0-9-]+)/i)||[0,v('#hsl')],sl=(m[1]||'').toLowerCase();if(!/^[a-z0-9-]{2,}$/.test(sl))return toast('Havola noto‘g‘ri');await dbw('config/mcover/'+sl+'/h','PUT',1)}
+      else if(d.ax=='popset'){const tx=v('#pt'),l=v('#pl');if(!tx)return toast('Xabar matnini kiriting');if(l&&!/^https?:\/\//i.test(l))return toast('Havola https:// bilan boshlansin');await dbw('config/popup','PUT',{id:Date.now(),t:tx,l:l||null,b:v('#pb')||null});toast('Yuborildi')}
+      else if(d.ax=='popclr')await dbw('config/popup','DELETE');
+      else if(d.ax=='out'){S.adm=null;TOK=null;save();return admin(M)}
+      if(['sadd','madd','cadd','cssave','bsrv','bmod','aset','popset','hslug'].includes(d.ax)){const sec=b.closest('.at');if(sec)sec.querySelectorAll('input,textarea,select').forEach(x=>x._d=0)}
+      admin(M,1).then(()=>{if((toast.n||0)==tn)toast('Bajarildi ✅')})}catch(err){toast(emsg(err))}finally{b.classList.remove('busy')}};
+  M.querySelectorAll('.asq').forEach(q=>{if(q.value)q.dispatchEvent(new Event('input',{bubbles:true}))});
+}
+
+/* ---------- ULANISHNI TEKSHIRISH ---------- */
+async function diag(box){
+  const T=[['Modrinth','https://api.modrinth.com/v2/search?limit=1'],['GitHub','https://api.github.com/rate_limit'],['mcsrvstat (server holati)','https://api.mcsrvstat.us/3/mc.hypixel.net'],['mcstatus.io (server holati)','https://api.mcstatus.io/v2/status/java/mc.hypixel.net']];
+  if(dbUrl())T.push(['Firebase baza',dbUrl()+'/config.\u006ason?shallow=true']);
+  box.innerHTML=`<div class="set" style="display:block"><small style="color:var(--mt)">Manzil: ${esc(location.origin||'file')}</small><div id="dgl">Tekshirilmoqda…</div></div>`;
+  const R=await Promise.all(T.map(async([n,u])=>{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000),r=await fetch(u,{signal:c.signal});clearTimeout(t);return `${r.ok?'✅':'⚠️'} ${n}: HTTP ${r.status}`}catch(e){return `❌ ${n}: ${esc(e.message)}`}}));
+  box.querySelector('#dgl').innerHTML=R.map(x=>`<div style="padding:4px 0">${x}</div>`).join('')+(R.some(x=>x.startsWith('❌'))?'<small style="color:var(--mt)">❌ “Failed to fetch” — ilova shu manzilga ulana olmayapti.</small>':'');
+}
+
+/* ---------- SOZLAMALAR ---------- */
+const SRCS_B=[['all','Barchasi'],['mcpedl','MCPEDL (ichki katalog)'],['github','GitHub (to‘g‘ridan-to‘g‘ri yuklash)'],['app','Ilova modlari (admin)']];
+const SRCS_J=[['all','Barchasi'],['modrinth','Modrinth'],['github','GitHub (to‘g‘ridan-to‘g‘ri yuklash)'],['app','Ilova modlari (admin)']];
+const THEMES=[['cyan','Ko‘k'],['pink','Pushti'],['lime','Yashil'],['purple','Binafsha'],['orange','To‘q sariq'],['red','Qizil'],['blue','Havorang'],['yellow','Sariq'],['mint','Yashil-ko‘k'],['ice','Muz']];
+function set(M){const $=s=>M.querySelector(s);
+  const SR=J()?SRCS_J:SRCS_B;
+  const inp=(id,ph,k,s)=>`<div class="set" data-s="${s}"><input class="sel" id="${id}" placeholder="${ph}" inputmode="url" autocomplete="off"><button class="btn" data-k="${k}" data-i="${id}">Saqlash</button></div>`;
+  M.innerHTML=`<h2 id="stt" style="margin-top:4px">Sozlamalar</h2>
+  <div class="set"><span>Nashr</span><select class="sel" id="ed" style="flex:none;width:170px"><option value="bedrock">Minecraft Bedrock</option><option value="java">Minecraft Java</option></select></div>
+  <div class="set"><span>Neon rang</span><select class="sel" id="th" style="flex:none;width:170px">${THEMES.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></div>
+  <div class="set"><span>Manba</span><select class="sel" id="sr" style="flex:none;width:170px">${SR.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></div>
+  <div class="set"><span>Server ochish</span><select class="sel" id="ops" style="flex:none;width:170px"><option value="">Har safar so‘rash</option><option value="mc">Minecraft</option><option value="br">Brauzer</option><option value="sh">Ulashish</option></select></div>
+  <div class="row" style="margin-bottom:12px"><button class="btn ghost" id="dg">Ulanishni tekshirish</button></div>
+  <div id="dgb"></div>${accCard()}${linksHtml()}
+  <div class="set"><span>Ilova</span><small style="color:var(--mt)">BlockMods 1.0</small></div>
+  <p class="px" style="text-align:center;color:var(--gr);text-shadow:0 0 12px var(--gr);margin-top:28px;font-size:13px">Yaratuvchi: Azizbek</p>`;
+  const sync=()=>M.querySelectorAll('[data-s]').forEach(e=>{const v=e.dataset.s;e.style.display=!v||v==S.src||S.src=='all'?'':'none'});
+  $('#ed').value=S.ed;$('#ops').value=S.opn||'';$('#ops').onchange=e=>{S.opn=e.target.value||'';save()};$('#th').value=S.theme;$('#sr').value=S.src;sync();
+  $('#ed').onchange=e=>{const v=e.target.value,ok=l=>l.some(x=>x[0]==S[v=='java'?'srcJ':'srcB']);S[J()?'srcJ':'srcB']=S.src;S.ed=v;S.src=ok(v=='java'?SRCS_J:SRCS_B)?S[v=='java'?'srcJ':'srcB']:'all';curCat='';save();inval();PG.create=null;hdrUp();set(M);toast('Nashr: Minecraft '+(v=='java'?'Java':'Bedrock'))};
+  $('#th').onchange=e=>{S.theme=e.target.value;document.documentElement.dataset.theme=S.theme;save()};
+  $('#sr').onchange=e=>{S.src=e.target.value;save();inval();sync();toast('Manba: '+SR.find(x=>x[0]==S.src)[1])};
+  M.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S[b.dataset.k]=$('#'+b.dataset.i).value.trim();save();inval();toast('Saqlandi')});
+  $('#dg').onclick=()=>diag($('#dgb'));wireAcc(M);
+  {const h=$('#stt');let t=0,x0=0,y0=0;const c=()=>clearTimeout(t),st=(x,y)=>{x0=x;y0=y;c();t=setTimeout(()=>{if(navigator.vibrate)navigator.vibrate(30);nav({k:'admin'})},900)};
+   h.addEventListener('touchstart',e=>st(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+   h.addEventListener('touchmove',e=>{const q=e.touches[0];if(Math.abs(q.clientX-x0)+Math.abs(q.clientY-y0)>14)c()},{passive:true});
+   ['touchend','touchcancel'].forEach(n=>h.addEventListener(n,c,{passive:true}));
+   h.addEventListener('contextmenu',e=>e.preventDefault())}
+}
+startApp();
+</script>
+</body>
+</html>
