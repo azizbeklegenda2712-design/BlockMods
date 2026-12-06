@@ -78,7 +78,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 .hd h2{margin:0}
 .rb{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sf);border:1.5px solid var(--gr);color:var(--gr);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 0 10px color-mix(in srgb,var(--gr) 40%,transparent)}
 #ptr span{display:inline-block;font-size:24px;line-height:40px}
-#ptr.spin span{animation:bmrot .7s linear infinite}
+#ptr.spin span{animation:bmrot .6s ease-in-out 1}
 @keyframes bmrot{to{transform:rotate(360deg)}}
 #ptr{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) - 44px);height:40px;line-height:40px;text-align:center;color:var(--gr);font-size:13px;z-index:4;pointer-events:none;transition:transform .15s}
 
@@ -166,6 +166,19 @@ html,body{touch-action:pan-x pan-y}
  #apkb{margin:2px 24px 4px}
 }
 @media (min-width:1100px){.grid{grid-template-columns:repeat(5,1fr)}}
+#opn{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+.osh{width:100%;background:var(--sf);border-top:1.5px solid var(--ln);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.osh h3{margin:0 0 12px;font-size:15px}.og{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin-bottom:14px}
+.ob{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--sf2);border:1.5px solid var(--ln);border-radius:14px;padding:12px 4px;color:var(--tx);font-size:12px}
+.ob i{font-style:normal;font-size:26px}.ob.on{border-color:var(--gr);box-shadow:0 0 12px var(--gr)}.osh .btn:disabled{opacity:.45}
+.xb{position:absolute;top:8px;right:8px;width:30px;height:30px;min-height:0!important;padding:0!important;border-radius:50%;border:1.5px solid var(--ln);background:var(--sf2);color:var(--tx);font-size:14px;display:flex;align-items:center;justify-content:center}
+#acs{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+.am{display:grid;gap:8px}.am .btn{justify-content:flex-start;text-align:left}
+.av{width:48px;height:48px;flex:none;border-radius:50%;background:var(--sf2);border:1.5px solid var(--ln);display:flex;align-items:center;justify-content:center;font-size:24px}
+.card .im{position:relative}
+.fv{position:absolute;top:6px;right:6px;width:32px;height:32px;min-height:0!important;padding:0!important;border-radius:50%;background:rgba(6,4,15,.7);border:1px solid var(--ln);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;z-index:2}
+.fv.on{color:#ffd54a}.fv.dt{position:static;flex:none;width:40px;height:40px;font-size:22px}
+.busy{opacity:.55;pointer-events:none}.busy::after{content:' ⏳'}
 </style>
 </head>
 <body>
@@ -189,7 +202,22 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('bm')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('bm',JSON.stringify(S))}catch(e){}};
 {const ok=S.ed=='java'?['all','modrinth','github','app']:['all','mcpedl','github','app'];if(!ok.includes(S.src))S.src='all'}
 document.documentElement.dataset.theme=S.theme;
-function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+/* ===== Sahifani qayta chizmasdan, faqat o‘zgargan joyini yangilash ===== */
+document.addEventListener('input',e=>{e.target._d=1},true);document.addEventListener('change',e=>{e.target._d=1},true);
+function mpAttrs(o,n){for(const at of [...o.attributes])if(!n.hasAttribute(at.name))o.removeAttribute(at.name);for(const at of [...n.attributes])if(o.getAttribute(at.name)!==at.value)o.setAttribute(at.name,at.value)}
+function mph(a,b){const bc=[...b.childNodes];
+  bc.forEach((n,i)=>{const o=a.childNodes[i];
+    if(!o){a.appendChild(n.cloneNode(true));return}
+    if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName){a.replaceChild(n.cloneNode(true),o);return}
+    if(n.nodeType!==1){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;return}
+    const tg=o.nodeName;mpAttrs(o,n);
+    if(tg=='TEXTAREA'){if(!o._d)o.value=n.textContent;return}
+    mph(o,n);
+    if(tg=='INPUT'&&!o._d){if(o.type=='checkbox'||o.type=='radio')o.checked=n.hasAttribute('checked');else o.value=n.getAttribute('value')||''}
+    if(tg=='SELECT'&&!o._d){const sel=[...n.options].find(x=>x.hasAttribute('selected'))||n.options[0];if(sel)o.value=sel.value}});
+  while(a.childNodes.length>bc.length)a.removeChild(a.lastChild)}
+function morphHTML(root,html){const t=document.createElement('div');t.innerHTML=html;mph(root,t)}
+function toast(t){toast.n=(toast.n||0)+1;const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
 
 const TABS=[['home','🏠','Bosh sahifa'],['mods','🧱','Mods'],['create','⛏️','Mod yaratish'],['srv','🌐','Serverlar'],['set','⚙️','Sozlamalar']];
 const ONL=()=>navigator.onLine!==false;
@@ -209,7 +237,7 @@ function draw(v){
   const root=ST[1]&&ST[1].k=='tab'?ST[1].t:'home';
   let el;
   if(v.k=='tab')el=tabEl(v.t);
-  else{el=mkEl();v.el=el;if(v.k=='detail')detail(v.u,el);else if(v.k=='wiz')wiz(v.w,el);else admin(el)}
+  else{el=mkEl();v.el=el;if(v.k=='fav')favView(el);else if(v.k=='detail')detail(v.u,el);else if(v.k=='wiz')wiz(v.w,el);else admin(el)}
   MAIN.innerHTML='';MAIN.appendChild(el);miScan(el);CV=v;tab=root;MAIN.scrollTop=v.sc||0;
   $('#nav').innerHTML=TABS.filter(t=>(APPC().tabs||{})[t[0]]!==0).map(([k,i,n])=>`<button class="${k==root?'on':''}" onclick="go('${k}')"><span>${i}</span>${n}</button>`).join('');
 }
@@ -249,7 +277,7 @@ function initNav(){
   MAIN.addEventListener('touchstart',e=>{act=MAIN.scrollTop<=0&&CV&&CV.k=='tab'&&PULL.includes(CV.t);y0=e.touches[0].clientY;pull=0},{passive:true});
   MAIN.addEventListener('touchmove',e=>{if(!act)return;pull=e.touches[0].clientY-y0;
     if(MAIN.scrollTop>0){act=false;rst();return}
-    if(pull>0){P.style.transform='translateY('+(Math.min(pull,90)/1.5-30)+'px)';P.style.opacity=Math.min(1,pull/70);PS.style.transform='rotate('+pull*3+'deg)'}},{passive:true});
+    if(pull>0){P.style.transform='translateY('+(Math.min(pull,90)/1.5-30)+'px)';P.style.opacity=Math.min(1,pull/70);PS.style.transform='rotate('+Math.min(pull,70)/70*360+'deg)'}},{passive:true});
   MAIN.addEventListener('touchend',()=>{const ok=act&&pull>70;act=false;pull=0;
     if(ok){PS.style.transform='';P.style.opacity=1;P.classList.add('spin');P.style.transform='translateY(8px)';refresh();setTimeout(()=>{P.classList.remove('spin');rst()},800)}else rst()});
 }
@@ -344,7 +372,7 @@ function loadMimg(){const db=dbUrl(),done=j=>{MIMG=j&&typeof j=='object'?j:{};MI
 const MIO=typeof IntersectionObserver=='function'?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){MIO.unobserve(e.target);miLoad(e.target.dataset.mu,e.target)}}),{rootMargin:'200px'}):null;
 function miScan(root){trScan(root);if(!MIO||!root)return;root.querySelectorAll('img[data-mu]').forEach(im=>{if(!im.dataset.mo){im.dataset.mo=1;MIO.observe(im)}})}
 const cards=h=>{const r=cards0(h);setTimeout(()=>miScan(MAIN),80);return r};
-const card1=p=>`<div class="card" data-u="${esc(p.url)}"><div class="im ${p.img?'':'g'}">${p.img?`<img src="${esc(p.img)}" ${/^https:\/\/mcpedl\.com\//.test(p.url)&&!p.ov?`data-mu="${esc(p.url)}"`:''} loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('g');this.remove()">`:`<span>${p.e||'🧩'}</span>`}${p.cat?`<span class="tg">${esc(p.cat)}</span>`:''}</div><div class="bd"><b>${esc(p.title)}</b><small${p.tr?' data-tr="1"':''}>${esc(p.desc)}</small>${p.meta?`<div class="mt">${esc(p.meta)}</div>`:''}</div></div>`;
+const card1=p=>`<div class="card" data-u="${esc(p.url)}"><div class="im ${p.img?'':'g'}">${p.img?`<img src="${esc(p.img)}" ${/^https:\/\/mcpedl\.com\//.test(p.url)&&!p.ov?`data-mu="${esc(p.url)}"`:''} loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('g');this.remove()">`:`<span>${p.e||'🧩'}</span>`}${p.cat?`<span class="tg">${esc(p.cat)}</span>`:''}${favBtn(p.url,p.title,p.img)}</div><div class="bd"><b>${esc(p.title)}</b><small${p.tr?' data-tr="1"':''}>${esc(p.desc)}</small>${p.meta?`<div class="mt">${esc(p.meta)}</div>`:''}</div></div>`;
 const cards0=h=>h.length?`<div class="grid">${h.map(card1).join('')}</div>`:'<div class="msg">Hech narsa topilmadi</div>';
 const cardsH=h=>{const r=`<div class="hs">${h.map(card1).join('')}</div>`;setTimeout(()=>miScan(MAIN),80);return r};
 const loading='<div class="msg">Yuklanmoqda…</div>',loadingG='<div class="grid">'+'<div class="sk"></div>'.repeat(6)+'</div>';
@@ -515,7 +543,7 @@ async function detail(url,M){const $=s=>M.querySelector(s);
   M.innerHTML=bk+loading;if(!ONL()){M.innerHTML=bk+OFFMSG;return}
   window.SHU=url;const btn=(h,t,c)=>`<a class="btn ${c||''}" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`;
   const show=i=>{const rows=(i.meta||[]).filter(x=>x[1]).map(x=>`<div class="ir"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('');
-    M.innerHTML=bk+`<h1 style="font-size:18px">${esc(i.title)}</h1>${gal(i.imgs||[])}${rows?`<div class="inf">${rows}</div>`:''}${i.desc?`<h2>Tavsif</h2><p class="tx"${i.uz?'':' data-tr="1"'} data-o="${esc(i.desc)}">${esc(i.desc)}</p>`:''}${i.cl?`<h2>So‘nggi o‘zgarishlar</h2><p class="tx" data-tr="1" data-o="${esc(i.cl)}">${esc(i.cl)}</p>`:''}<div style="margin-top:14px;display:grid;gap:10px">${(i.dl||[]).join('')}<button class="btn ghost" onclick="shareMod()">🔗 Ulashish</button></div>${i.note?`<p style="color:var(--mt);margin-top:12px;font-size:13px">${esc(i.note)}</p>`:''}`;trDetail(M)};
+    M.innerHTML=bk+`<div style="display:flex;gap:10px;align-items:flex-start"><h1 style="font-size:18px;flex:1;margin:0">${esc(i.title)}</h1>${favBtn(url,i.title,(i.imgs||[])[0],1)}</div>${gal(i.imgs||[])}${rows?`<div class="inf">${rows}</div>`:''}${i.desc?`<h2>Tavsif</h2><p class="tx"${i.uz?'':' data-tr="1"'} data-o="${esc(i.desc)}">${esc(i.desc)}</p>`:''}${i.cl?`<h2>So‘nggi o‘zgarishlar</h2><p class="tx" data-tr="1" data-o="${esc(i.cl)}">${esc(i.cl)}</p>`:''}<div style="margin-top:14px;display:grid;gap:10px">${(i.dl||[]).join('')}<button class="btn ghost" onclick="shareMod()">🔗 Ulashish</button></div>${i.note?`<p style="color:var(--mt);margin-top:12px;font-size:13px">${esc(i.note)}</p>`:''}`;trDetail(M)};
   const cx=CAT.find(x=>x.u==url);
   if(cx){const o=(CFG.mcover||{})[cx.u.split('/')[3]]||{},base={title:o.t||cx.t,imgs:[o.i||MI[cx.u]&&MI[cx.u][0]||(MIMG&&MIMG[cx.u.split('/')[3]])||art(cx.t,EM[cx.k]||'🧩')],desc:o.d||cx.d,uz:1,
       note:'MCPEDL fayllarni faqat o‘zining yuklash sahifasi orqali beradi, shuning uchun bu yerda to‘g‘ridan-to‘g‘ri havola yo‘q.',dl:[btn(o.u||cx.u,o.u?'Yuklab olish':'MCPEDL’da yuklash')],
@@ -626,25 +654,25 @@ const TYPES=[
     return jgive(f,n,`minecraft:${f.base}[${jn(f.name)},attribute_modifiers=${ge(cur.ver,[1,21,5])?'['+m+']':'{modifiers:['+m+']}'},max_damage=${num(f.dur,500)}${gl(f)}]`)}
   const g={Qilich:'sword',Bolta:'axe',Kirka:'pickaxe',Belkurak:'shovel'}[f.tp];
   const files=await itemPack(i,f,n,id,{'minecraft:max_stack_size':1,'minecraft:hand_equipped':true,'minecraft:damage':num(f.dmg,1),'minecraft:durability':{max_durability:num(f.dur,100)}},{category:'equipment',group:'itemGroup.name.'+g},'⚔');
-  return{files,name:n+'.mcaddon',note:`Dunyoga Behavior va Resource pack qo‘shing, so‘ng chatda: /give @s ${id}`}}},
+  return{files,name:n+'.\u006dcaddon',note:`Dunyoga Behavior va Resource pack qo‘shing, so‘ng chatda: /give @s ${id}`}}},
 {k:'food',ed:'bj',icon:'🍖',name:'Ovqat mod',sub:'Yangi yeyiladigan narsa',min:[1,21,30],jmin:[1,21,2],img:'Ovqat rasmi: 16×16 yoki 32×32',fields:[NM('Oltin olma 2'),{id:'base',ed:'j',l:'Asos buyum',o:['apple','bread','cooked_beef','golden_apple','carrot']},{id:'nu',l:'To‘yimlilik (0–20)',t:'number',d:'6'},{id:'sa',l:'To‘yinish (Bedrock 0–1, Java 0–20)',t:'number',d:'0.6'},{id:'al',l:'Och bo‘lmasa ham yeyish',o:YN},{id:'glint',l:'Sehrli yaltirash',o:YN}],
  async build(i,f){const n=slug(f.name),id='azb:'+n,nu=num(f.nu,1),s0=num(f.sa,0.5);
   if(J())return jgive(f,n,`minecraft:${f.base}[${jn(f.name)},food={nutrition:${nu},saturation:${s0<=1?+(nu*2*s0).toFixed(1):s0},can_always_eat:${f.al=='Ha'}},consumable={}${gl(f)}]`);
   const files=await itemPack(i,f,n,id,{'minecraft:max_stack_size':64,'minecraft:food':{nutrition:nu,saturation_modifier:s0,can_always_eat:f.al=='Ha'},'minecraft:use_animation':'eat','minecraft:use_modifiers':{use_duration:1.6,movement_modifier:0.35}},{category:'items'},'🍖');
-  return{files,name:n+'.mcaddon',note:`Packlarni dunyoga qo‘shing, so‘ng: /give @s ${id}`}}},
+  return{files,name:n+'.\u006dcaddon',note:`Packlarni dunyoga qo‘shing, so‘ng: /give @s ${id}`}}},
 {k:'item',ed:'bj',icon:'💎',name:'Narsa (item)',sub:'Yangi buyum: rubin, kristall…',min:[1,20,50],jmin:[1,21,2],img:'Buyum rasmi: 16×16 yoki 32×32',fields:[NM('Rubin'),{id:'base',ed:'j',l:'Asos buyum',o:['emerald','diamond','amethyst_shard','stick','paper']},{id:'stk',l:'Bir uyumdagi soni (1–64)',t:'number',d:'64'},{id:'glint',l:'Sehrli yaltirash',o:YN}],
  async build(i,f){const n=slug(f.name),id='azb:'+n,s=Math.min(64,Math.max(1,num(f.stk,64)));
   if(J())return jgive(f,n,`minecraft:${f.base}[${jn(f.name)},max_stack_size=${s}${gl(f)}]`);
   const files=await itemPack(i,f,n,id,{'minecraft:max_stack_size':s},{category:'items'},'💎');
-  return{files,name:n+'.mcaddon',note:`Packlarni dunyoga qo‘shing, so‘ng: /give @s ${id}`}}},
+  return{files,name:n+'.\u006dcaddon',note:`Packlarni dunyoga qo‘shing, so‘ng: /give @s ${id}`}}},
 {k:'block',ed:'b',icon:'🧱',name:'Bloklar',sub:'Yangi blok',min:[1,20,50],img:'Blok teksturasi: 16×16 yoki 32×32 (kvadrat)',fields:[NM('Rubin bloki'),{id:'h',l:'Sindirish vaqti (soniya)',t:'number',d:'3'},{id:'l',l:'Yorug‘lik (0–15)',t:'number',d:'0'},{id:'snd',l:'Tovush',o:['stone','wood','grass','gravel','sand','glass','metal','cloth']},{id:'rm',l:'Ko‘rinish',o:['opaque','alpha_test','blend']},{id:'fr',l:'Sirpanish (0.1–0.9)',t:'number',d:'0.4'}],
  async build(i,f){const n=slug(f.name),id='azb:'+n,rp=man(f.name+' RP','resources'),bp=man(f.name+' BP','data');bp.dependencies=[{uuid:rp.header.uuid,version:[1,0,0]}];
   const blk={format_version:fv(),'minecraft:block':{description:{identifier:id,menu_category:{category:'construction'}},components:{'minecraft:material_instances':{'*':{texture:n,render_method:f.rm}},'minecraft:destructible_by_mining':{seconds_to_destroy:num(f.h,1)},'minecraft:light_emission':Math.min(15,Math.max(0,num(f.l,0))),'minecraft:friction':Math.min(0.9,Math.max(0.1,num(f.fr,0.4)))}}};
   const files=[...pf(n+'_BP',[F('manifest.\u006ason',js(bp)),F(`blocks/${n}.\u006ason`,js(blk))]),...pf(n+'_RP',[F('manifest.\u006ason',js(rp)),await icon(i,'BL'),F('blocks.\u006ason',js({format_version:[1,1,0],[id]:{sound:f.snd}})),F('textures/terrain_texture.\u006ason',js({resource_pack_name:'azb',texture_name:'atlas.terrain',padding:8,num_mip_levels:4,texture_data:{[n]:{textures:'textures/blocks/'+n}}})),F(`textures/blocks/${n}.\u0070ng`,await sq(i,32)),F('texts/languages.\u006ason',js(['en_US'])),F('texts/en_US.\u006cang',tx(`tile.${id}.name=${f.name}\n`))])];
-  return{files,name:n+'.mcaddon',note:`Ikkala packni dunyoga qo‘shing, so‘ng: /give @s ${id}`}}},
+  return{files,name:n+'.\u006dcaddon',note:`Ikkala packni dunyoga qo‘shing, so‘ng: /give @s ${id}`}}},
 {k:'skin',ed:'bj',icon:'🧑',name:'Skin mod',sub:'O‘z skiningiz',img:'Skin: 64×64 PNG',jimg:'Skin: 64×64 PNG',fields:[NM('Mening skinim'),{id:'g',ed:'b',l:'Model',o:['Oddiy (Steve)','Ingichka (Alex)']}],
  async build(i,f){if(J())return{raw:new Blob([await st(i,64,64)],{type:'image/png'}),name:'skin.\u0070ng',note:'Java skin PNG tayyor. minecraft.net → Profil → Skin bo‘limiga yuklang.'};
-  const n=slug(f.name),m=man(f.name,'skin_pack');return{files:[F('manifest.\u006ason',js(m)),await icon(i,'SK'),F('skin.\u0070ng',await st(i,64,64)),F('skins.\u006ason',js({skins:[{localization_name:'s1',geometry:f.g[0]=='O'?'geometry.humanoid.custom':'geometry.humanoid.customSlim',texture:'skin.\u0070ng',type:'free'}],serialize_name:n,localization_name:n})),F('texts/languages.\u006ason',js(['en_US'])),F('texts/en_US.\u006cang',tx(`skinpack.${n}=${f.name}\nskin.${n}.s1=${f.name}\n`))],name:n+'.mcpack',note:'Skin Minecraft’da Garderob → Skinlar bo‘limida paydo bo‘ladi.'}}},
+  const n=slug(f.name),m=man(f.name,'skin_pack');return{files:[F('manifest.\u006ason',js(m)),await icon(i,'SK'),F('skin.\u0070ng',await st(i,64,64)),F('skins.\u006ason',js({skins:[{localization_name:'s1',geometry:f.g[0]=='O'?'geometry.humanoid.custom':'geometry.humanoid.customSlim',texture:'skin.\u0070ng',type:'free'}],serialize_name:n,localization_name:n})),F('texts/languages.\u006ason',js(['en_US'])),F('texts/en_US.\u006cang',tx(`skinpack.${n}=${f.name}\nskin.${n}.s1=${f.name}\n`))],name:n+'.\u006dcpack',note:'Skin Minecraft’da Garderob → Skinlar bo‘limida paydo bo‘ladi.'}}},
 {k:'mob',ed:'bj',icon:'🧟',name:'Moblar',sub:'Mob ko‘rinishini almashtirish',img:'Mob teksturasi (Zombie 64×64, Iron Golem 128×128, boshqalar 64×32)',jimg:'Mob teksturasi (Zombie 64×64, Iron Golem 128×128, boshqalar 64×32)',fields:[{id:'mob',l:'Qaysi mob',o:Object.keys(MOBS)}],
  async build(i,f){const [p,w,h]=MOBS[f.mob];return{files:await RP(f.mob+' tekstura modi',i,'MB',[F(`textures/entity/${p}.\u0070ng`,await st(i,w,h))]),name:slug(f.mob)+(J()?'-mod.\u007aip':'-mod.\u006dcpack'),note:'Resource pack sifatida yoqing, tanlangan mob yangi ko‘rinishda bo‘ladi.'}}},
 {k:'sky',ed:'bj',icon:'🌞',name:'Quyosh va Oy',sub:'Osmon jismlarini almashtirish',img:'Rasm: kvadrat (masalan 128×128)',jimg:'Rasm: kvadrat (masalan 128×128)',fields:[{id:'t',l:'Nimani almashtiramiz',o:['Quyosh','Oy','Ikkalasi']}],
@@ -689,7 +717,7 @@ const TYPES=[
   if(!J()){const c=m=='chainmail'?'chain':m;fl.push(F(`textures/models/armor/${c}_1.\u0070ng`,d),F(`textures/models/armor/${c}_2.\u0070ng`,d))}
   else if(ge(cur.ver,[1,21,2]))fl.push(F(`textures/entity/equipment/humanoid/${m}.\u0070ng`,d),F(`textures/entity/equipment/humanoid_leggings/${m}.\u0070ng`,d));
   else fl.push(F(`textures/models/armor/${m}_layer_1.\u0070ng`,d),F(`textures/models/armor/${m}_layer_2.\u0070ng`,d));
-  return{files:await RP(m+' zirh',i,'AR',fl),name:m+'-zirh'+(J()?'.zip':'.mcpack'),note:'Resource pack sifatida yoqing, zirh kiyilganda yangi ko‘rinadi.'}}},
+  return{files:await RP(m+' zirh',i,'AR',fl),name:m+'-zirh'+(J()?'.\u007aip':'.\u006dcpack'),note:'Resource pack sifatida yoqing, zirh kiyilganda yangi ko‘rinadi.'}}},
 {k:'names',ed:'bj',icon:'🏷️',name:'Nomlar (rename)',sub:'Buyumlar nomini o‘zgartirish',fields:[1,2,3].flatMap(n=>[{id:'i'+n,l:n+'-buyum',o:NI},{id:'t'+n,l:n+'-yangi nom',t:'text',d:n==1?'Ajoyib Qilich':''}]),
  async build(i,f){const P=[1,2,3].filter(n=>f['t'+n].trim()).map(n=>[f['i'+n],f['t'+n].trim().replace(/[\n"]/g,'')]);
   if(J()){const o={};P.forEach(([k,t])=>o[`item.minecraft.${k}`]=t);return{files:await RP('Nomlar',null,'NM',[F('lang/en_us.\u006ason',js(o))]),name:'nomlar.\u007aip',note:'Resource pack sifatida yoqing va o‘yin tilini English (US) qiling.'}}
@@ -778,17 +806,53 @@ const statAddr=a=>{if(!isLink(a))return a;try{const u=new URL(a),p=u.pathname.re
   if(/(^|\.)aternos\.org$/i.test(u.hostname)&&p&&!p.includes('/'))return p.replace(/[^A-Za-z0-9_-]/g,'').toLowerCase()+'.aternos.me';
   if(!p&&!u.search)return u.hostname.toLowerCase()}catch(e){}return ''};
 function lcard(a,x,n,own,ver){let h=a;try{h=new URL(a).host}catch(e){}
-  return `<div class="set lk" style="display:block"><b class="px" style="font-size:13px;word-break:break-all">${esc(n||h)}${ver?`<span class="vb">${esc(ver)}</span>`:''}</b><br><small style="color:var(--mt);word-break:break-all">🔗 ${esc(a)}</small>${x?`<br><small style="color:var(--mt)">${esc(x)}</small>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="${esc(a)}" target="_blank" rel="noopener">Ochish</a><button class="btn ghost" data-c="${esc(a)}">Nusxalash</button>${own?`<button class="btn red" data-ud="${esc(own)}">O‘chirish</button>`:''}</div></div>`}
+  return `<div class="set lk" style="display:block"><b class="px" style="font-size:13px;word-break:break-all">${esc(n||h)}${ver?`<span class="vb">${esc(ver)}</span>`:''}</b><br><small style="color:var(--mt);word-break:break-all">🔗 ${esc(a)}</small>${x?`<br><small style="color:var(--mt)">${esc(x)}</small>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" data-op="1" data-lk="${esc(a)}">Ochish</button><button class="btn ghost" data-c="${esc(a)}">Nusxalash</button>${own?`<button class="btn red" data-ud="${esc(own)}">O‘chirish</button>`:''}</div></div>`}
 const verList=()=>{try{const a=J()?STATIC_JV:bedVers();return Array.isArray(a)?a.slice(0,30):[]}catch(e){return []}};
 const emsg=e=>e&&e.errors?e.errors.map(x=>x.message).join(' / '):(e&&e.message)||'noma’lum xato';
+/* ===== Aternos: mc-api "auto" (nashr va haqiqiy portni o‘zi topadi). Boshqa serverlar eski usulda tekshiriladi ===== */
+const AT=/\.aternos\.(me|org)$/i;
+function normMc(j){if(!j||typeof j!='object')return null;
+  const d=(j.data&&typeof j.data=='object'?j.data:j.result&&typeof j.result=='object'?j.result:j.server&&typeof j.server=='object'?j.server:j);
+  const g=(...ks)=>{for(const k of ks){const v=k.split('.').reduce((o,q)=>o==null?o:o[q],d);if(v!==undefined&&v!==null)return v}return undefined},sx=v=>typeof v=='string'||typeof v=='number'?v:'';
+  let on=g('online','is_online','isOnline','status.online');
+  if(typeof on!='boolean'){const st=g('status','state');on=typeof st=='string'?(/^(online|up|running|on)$/i.test(st)?true:/^(offline|down|off)$/i.test(st)?false:undefined):undefined}
+  if(on===undefined)return null;
+  const po=g('players.online','players.now','players_online','online_players','playerCount','player_count'),pm=g('players.max','players_max','max_players','maxPlayers'),vr=g('version.name_clean','version.name','version','version_name','protocol.name'),mt=g('motd.clean','motd.text','motd','description');
+  const ml=Array.isArray(mt)?mt:[mt&&typeof mt=='object'?(mt.text||mt.clean||''):String(mt||'')],ed=String(sx(g('edition','type','platform','software_type'))).toLowerCase();
+  return{online:on,players:{online:+po||0,max:pm===undefined?undefined:+pm},version:sx(vr),motd:{clean:ml.map(x=>String(x).replace(/§./g,''))},icon:sx(g('icon','favicon')),ip:sx(g('ip','ip_address','address','host')),port:sx(g('port','resolved_port','server_port','address.port')),edition:ed.includes('bedrock')?'bedrock':ed.includes('java')?'java':'',software:sx(g('software','server_software')),_src:'mc-api'}}
+async function mcApiAuto(host){const r=await fetch('https://mc-api.bisai.dev/v1/server/auto/'+encodeURIComponent(host));if(!r.ok)throw new Error('mc-api '+r.status);const n=normMc(await r.json());if(!n)throw new Error('mc-api formati noma‘lum');return n}
 async function sstat(a,ed){ed=ed||(J()?'java':'bedrock');const k=ed+':'+a;if(SC[k]&&Date.now()-SC[k].t<3e4)return SC[k].d;
-  const t1=async()=>{const r=await fetch(`https://api.mcsrvstat.us/3/${ed=='java'?'':'bedrock/'}${encodeURIComponent(a)}`);if(!r.ok)throw new Error('mcsrvstat '+r.status);return await r.json()};
-  const t2=async()=>{const r=await fetch(`https://api.mcstatus.io/v2/status/${ed}/${encodeURIComponent(a)}`);if(!r.ok)throw new Error('mcstatus '+r.status);const j=await r.json();return{online:j.online,players:j.players,version:j.version&&(j.version.name_clean||j.version.name),motd:{clean:[(j.motd&&j.motd.clean)||'']},icon:j.icon,ip:j.ip_address,port:j.port,software:j.software}};
-  const d=await tmo(t1(),7000).catch(()=>t2());SC[k]={d,t:Date.now()};return d}
+  const one1=async e=>{
+    const t1=async()=>{const r=await fetch(`https://api.mcsrvstat.us/3/${e=='java'?'':'bedrock/'}${encodeURIComponent(a)}`);if(!r.ok)throw new Error('mcsrvstat '+r.status);return await r.json()};
+    const t2=async()=>{const r=await fetch(`https://api.mcstatus.io/v2/status/${e}/${encodeURIComponent(a)}`);if(!r.ok)throw new Error('mcstatus '+r.status);const j=await r.json();return{online:j.online,players:j.players,version:j.version&&(j.version.name_clean||j.version.name),motd:{clean:[(j.motd&&j.motd.clean)||'']},icon:j.icon,ip:j.ip_address,port:j.port,software:j.software}};
+    return await tmo(t1(),7000).catch(()=>t2())};
+  const at=AT.test(a)&&!a.includes(':');let d=null;
+  if(at){try{d=await tmo(mcApiAuto(a),9000)}catch(e){/* API xatosi — OFFLINE emas, eski usullarga o‘tamiz */}}
+  if(!d){d=await one1(ed);
+    if(!d.online&&at){const o=await one1(ed=='java'?'bedrock':'java').catch(()=>null);if(o&&o.online)d=o}}
+  SC[k]={d,t:Date.now()};return d}
+/* ===== "Ochish" — ilova tanlash oynasi ("Quyidagi bilan ochish" kabi) ===== */
+let OPD=null,OPK='';
+const OPT={mc:['🟩','Minecraft'],br:['🌐','Brauzer'],sh:['📤','Ulashish…'],cp:['📋','Nusxalash']};
+function opnList(d){const l=[];if(d.mc||(d.lk&&AT.test(statAddr(d.lk))))l.push('mc');if(d.lk)l.push('br');l.push('sh','cp');return l}
+function opnGo(k,d){const t=d.lk||d.ad||'';
+  if(k=='mc'){const u=d.mc||d.lk;if(!u)return toast('Manzil topilmadi');const z=document.createElement('a');z.href=u;if(!d.mc)z.target='_blank';z.click()}
+  else if(k=='br'){if(d.lk)open(d.lk,'_blank','noopener')}
+  else if(k=='sh'){if(navigator.share)navigator.share({title:'Minecraft server',text:t}).catch(()=>{});else opnGo('cp',d)}
+  else{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Nusxalandi: '+t)).catch(()=>toast(t))}}
+function opnClose(){const e=document.getElementById('opn');if(e)e.style.display='none';OPK=''}
+function opnDraw(){let e=document.getElementById('opn');
+  if(!e){e=document.createElement('div');e.id='opn';document.body.appendChild(e);
+    e.onclick=ev=>{if(ev.target===e)return opnClose();const b=ev.target.closest('[data-o]');if(!b)return;const o=b.dataset.o;
+      if(o=='once'||o=='always'){if(!OPK)return;const k=OPK,d=OPD;if(o=='always'){S.opn=k;save()}opnClose();opnGo(k,d)}else{OPK=o;opnDraw()}}}
+  e.style.display='flex';
+  e.innerHTML=`<div class="osh"><h3>Ochish uchun tanlang</h3><div class="og">${opnList(OPD).map(k=>`<button class="ob${k==OPK?' on':''}" data-o="${k}"><i>${OPT[k][0]}</i>${OPT[k][1]}</button>`).join('')}</div><div class="row"><button class="btn ghost" data-o="once" ${OPK?'':'disabled'}>Bir marta</button><button class="btn" data-o="always" ${OPK?'':'disabled'}>Har doim</button></div></div>`}
+function opnShow(b){OPD={...b.dataset};if(S.opn&&opnList(OPD).includes(S.opn))return opnGo(S.opn,OPD);OPK='';opnDraw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(b){e.preventDefault();opnShow(b)}});
 async function pubList(ed){const db=dbUrl();if(!db)return [];const o=await dbGet('servers/'+ed),now=Date.now();
   return Object.entries(o).filter(([k,v])=>v&&v.a).map(([id,v])=>({id,...v})).filter(x=>(x.exp||x.ts+WK)>now).sort((a,b)=>(b.p||0)-(a.p||0)||b.ts-a.ts)}
 function scard(a0,mode,x,n,own,ver,sh){const lk=isLink(a0),a=sh||(lk?statAddr(a0):a0);if(lk&&!a)return lcard(a0,x,n,own,ver);
-  const [h,p]=a.split(':'),op=lk?`<a class="btn red" href="${esc(a0)}" target="_blank" rel="noopener">Ochish</a>`:!J()?`<a class="btn red" href="minecraft://?addExternalServer=${encodeURIComponent(h)}|${h}:${p||19132}">Ochish</a>`:'';
+  const [h,p]=a.split(':'),op=lk?`<button class="btn red" data-op="1" data-lk="${esc(a0)}">Ochish</button>`:!J()?`<button class="btn red" data-op="1" data-ad="${esc(a)}" data-mc="minecraft://?addExternalServer=${encodeURIComponent(h)}|${h}:${p||19132}">Ochish</button>`:'';
   const sub=lk?'🔗 '+a0:n?a:'';
   return `<div class="set sv" data-a="${esc(a)}" data-x="${esc(x||'')}" style="display:block"><div style="display:flex;gap:10px;align-items:center"><img class="si" width="48" height="48" alt="" style="border-radius:10px;background:var(--sf2);flex:none"><div style="flex:1;min-width:0"><b class="px" style="font-size:13px;word-break:break-all">${esc(n||a)}${ver?`<span class="vb">${esc(ver)}</span>`:''}</b><br>${sub?`<small style="color:var(--mt);word-break:break-all">${esc(sub)}</small><br>`:''}<small class="st" style="color:var(--mt)">tekshirilmoqda…</small></div></div><div class="pb"><i></i></div><div class="mo" style="margin:8px 0;color:var(--mt);font-size:13px"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-st="${esc(a)}" data-raw="${esc(a0)}">Statistika</button><button class="btn ghost" data-c="${esc(a0)}">Nusxalash</button>${op}${own?`<button class="btn red" data-ud="${esc(own)}">O‘chirish</button>`:''}</div></div>`;
 }
@@ -796,15 +860,17 @@ function scard(a0,mode,x,n,own,ver,sh){const lk=isLink(a0),a=sh||(lk?statAddr(a0
 function fillSrv(R0){R0.querySelectorAll('.sv').forEach(async el=>{const st=el.querySelector('.st'),a=el.dataset.a,x=el.dataset.x?' · '+el.dataset.x:'';
   try{const r=await sstat(a,el.dataset.ed||undefined);el.classList.add(r.online?'on':'off');const pb=el.querySelector('.pb i');if(pb)pb.style.width=r.online&&r.players?.max?Math.min(100,(r.players.online||0)/r.players.max*100)+'%':'0';if(r.icon)el.querySelector('.si')&&(el.querySelector('.si').src=r.icon);
     st.innerHTML=(r.online?`🟢 Onlayn · ${r.players?.online??0}/${r.players?.max??'?'} · ${esc(r.version||'')}`:'🔴 Oflayn')+esc(x);
-    el.querySelector('.mo').textContent=(r.motd?.clean||[]).join(' ').trim()}catch(e){st.textContent='Holat noma’lum ('+emsg(e).slice(0,60)+')'+x}})}
+    const hh=a.split(':')[0],adr=r._src=='mc-api'&&r.port?hh+':'+r.port:'';el.querySelector('.mo').textContent=[(r.motd?.clean||[]).join(' ').trim(),adr&&'Manzil: '+adr].filter(Boolean).join(' · ');
+    if(adr&&r.edition=='bedrock'){const jl='minecraft://?addExternalServer='+encodeURIComponent(hh)+'|'+adr,ex=el.querySelector('[data-op]');if(ex)ex.dataset.mc=jl;else if(!el.dataset.jn){el.dataset.jn=1;const bx=el.lastElementChild;if(bx){const z=document.createElement('button');z.className='btn red';z.textContent='Ochish';z.dataset.op='1';z.dataset.ad=a;z.dataset.mc=jl;bx.appendChild(z)}}}}catch(e){st.textContent='Holat noma’lum ('+emsg(e).slice(0,60)+')'+x}})}
+const XB='<button class="xb" data-x="1" aria-label="Yopish">✕</button>';
 async function statPanel(a,box,raw){
-  box.innerHTML=`<div class="set" style="display:block"><b class="px" style="font-size:13px;word-break:break-all">${esc(a)}</b><p style="color:var(--mt);margin-top:8px">Tekshirilmoqda…</p></div>`;
+  box.innerHTML=`<div class="set" style="display:block;position:relative">${XB}<b class="px" style="font-size:13px;word-break:break-all;display:block;padding-right:34px">${esc(a)}</b><p style="color:var(--mt);margin-top:8px">Tekshirilmoqda…</p></div>`;
   try{const r=await sstat(a),on=r.online,row=(k,v)=>v===undefined||v===null||v===''?'':`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--ln)"><span style="color:var(--mt)">${k}</span><b style="text-align:right;word-break:break-all">${esc(v)}</b></div>`;
-    box.innerHTML=`<div class="set" style="display:block"><div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">${r.icon?`<img src="${esc(r.icon)}" width="48" height="48" alt="" style="border-radius:8px">`:''}<div><b class="px" style="font-size:13px;word-break:break-all">${esc(a)}</b><br>${raw?`<small style="color:var(--mt);word-break:break-all">🔗 ${esc(raw)}</small><br>`:''}<span style="color:${on?'var(--gr)':'var(--rd)'};font-weight:700">${on?'🟢 Onlayn':'🔴 Oflayn'}</span></div></div>
+    box.innerHTML=`<div class="set" style="display:block;position:relative">${XB}<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;padding-right:34px">${r.icon?`<img src="${esc(r.icon)}" width="48" height="48" alt="" style="border-radius:8px">`:''}<div><b class="px" style="font-size:13px;word-break:break-all">${esc(a)}</b><br>${raw?`<small style="color:var(--mt);word-break:break-all">🔗 ${esc(raw)}</small><br>`:''}<span style="color:${on?'var(--gr)':'var(--rd)'};font-weight:700">${on?'🟢 Onlayn':'🔴 Oflayn'}</span></div></div>
     ${on?row('Hozir o‘yinda',r.players?.online):''}${on?row('Sig‘imi (maksimum)',r.players?.max):''}${on&&r.players?.max?row('Bo‘sh joy',Math.max(0,r.players.max-(r.players.online||0))):''}${row('Versiya',r.version)}${row('Dastur',r.software||r.gamemode)}${row('IP',r.ip)}${row('Port',r.port)}
     ${(r.motd?.clean||[]).join('').trim()?`<p style="color:var(--mt);margin-top:8px;font-size:13px">${esc(r.motd.clean.join(' '))}</p>`:''}
     <div class="row"><button class="btn" data-c="${esc(raw||a)}">Nusxalash</button></div></div>`}
-  catch(e){box.innerHTML=`<div class="set" style="display:block"><b class="px" style="font-size:13px">${esc(a)}</b><p style="color:var(--mt);margin-top:8px">Holatni olib bo‘lmadi.<br><small>${esc(emsg(e))}</small><br><small>Sozlamalar → Ulanishni tekshirish bo‘limida sababini ko‘ring.</small></p></div>`}}
+  catch(e){box.innerHTML=`<div class="set" style="display:block;position:relative">${XB}<b class="px" style="font-size:13px;display:block;padding-right:34px">${esc(a)}</b><p style="color:var(--mt);margin-top:8px">Holatni olib bo‘lmadi.<br><small>${esc(emsg(e))}</small><br><small>Sozlamalar → Ulanishni tekshirish bo‘limida sababini ko‘ring.</small></p></div>`}}
 /* Anonim foydalanuvchi (har bir o‘rnatish uchun bitta yashirin ID): faqat o‘z serverini joylash/o‘chirish uchun */
 /* ===== Hisoblar: Name + Username + Parol (Firebase Email/Parol, username -> username@u.blockmods.app) ===== */
 const UDOM='@u.blockmods.app',UNRE=/^[a-z0-9_]{3,20}$/;
@@ -815,12 +881,12 @@ async function acCall(ep,body){const r=await tmo(fetch(`https://identitytoolkit.
 async function ensureProfile(){const a=acct();if(!a||a.po)return;
   try{const t=await utok(),r=await fetch(`${dbUrl()}/users/${a.uid}.\u006ason?auth=${t}`,{method:'PUT',body:JSON.stringify({n:a.n,u:a.u,ts:{'.sv':'timestamp'}})});if(r.ok){a.po=1;save()}}catch(e){}}
 async function acReg(n,u,p){const d=await acCall('signUp',{email:u+UDOM,password:p});
-  UTOK=d.idToken;UEXP=Date.now()+(+d.expiresIn-60)*1000;S.ua={rt:d.refreshToken,uid:d.localId,u,n,po:0};save();await ensureProfile()}
+  UTOK=d.idToken;UEXP=Date.now()+(+d.expiresIn-60)*1000;S.ua={rt:d.refreshToken,uid:d.localId,u,n,po:0,ts:Date.now()};S.fav=null;save();await ensureProfile()}
 async function acLog(u,p){const d=await acCall('signInWithPassword',{email:u+UDOM,password:p});
-  UTOK=d.idToken;UEXP=Date.now()+(+d.expiresIn-60)*1000;let n=u,po=0;
-  try{const r=await fetch(`${dbUrl()}/users/${d.localId}.\u006ason?auth=${d.idToken}`),j=await r.json();if(j&&j.n){n=j.n;po=1}}catch(e){}
-  S.ua={rt:d.refreshToken,uid:d.localId,u,n,po};save();await ensureProfile()}
-function acOut(){S.ua=null;UTOK=null;save();gMode='log';gateShow()}
+  UTOK=d.idToken;UEXP=Date.now()+(+d.expiresIn-60)*1000;let n=u,po=0,ts=0;
+  try{const r=await fetch(`${dbUrl()}/users/${d.localId}.\u006ason?auth=${d.idToken}`),j=await r.json();if(j&&j.n){n=j.n;po=1;ts=j.ts||0}}catch(e){}
+  S.ua={rt:d.refreshToken,uid:d.localId,u,n,po,ts};S.fav=null;save();await ensureProfile()}
+function acOut(){S.ua=null;S.fav=null;UTOK=null;save();gMode='log';gateShow()}
 let gMode='reg',gWired=false,booted=false;
 function gDraw(){const reg=gMode=='reg',$=s=>document.querySelector(s);
   $('#gt').textContent=reg?'Ro‘yxatdan o‘tish':'Kirish';$('#gh').textContent=reg?'Ilovadan foydalanish uchun hisob yarating':'Hisobingizga kiring';$('#gnw').style.display=reg?'':'none';
@@ -843,15 +909,60 @@ async function guards(){const $=s=>document.querySelector(s),sh=(t,m)=>{$('#bt')
   if(APPC().maint&&!(S.adm&&S.adm.rt)){sh('Texnik ishlar',APPC().mt||'Ilova vaqtincha yopilgan. Birozdan keyin qayta urinib ko‘ring.');return true}
   const P=CFG.popup;if(P&&P.t&&S.seen!=P.id){$('#pt2').textContent=P.t;const l=$('#pl2'),ok=/^https?:\/\//i.test(P.l||'');l.style.display=ok?'block':'none';if(ok){l.href=P.l;l.textContent=P.b||'Ochish'}$('#pop').style.display='flex';$('#pc').onclick=()=>{S.seen=P.id;save();$('#pop').style.display='none'}}
   $('#blk').style.display='none';return false}
-async function startApp2(){MAIN.innerHTML=loadingG;await loadCfg();apkUp();if(!booted){booted=true;initNav();dl0()}else{inval();PG.create=null;PG.srv=null;PG.set=null;draw(CV)}await guards()}
+async function startApp2(){MAIN.innerHTML=loadingG;await loadCfg();apkUp();syncFav();if(!booted){booted=true;initNav();dl0()}else{inval();PG.create=null;PG.srv=null;PG.set=null;draw(CV)}await guards()}
 function startApp(){if(!acct()){gateShow();return}startApp2()}
-function accCard(){const a=acct();if(!a)return '';return `<h2>Hisob</h2><div class="set" style="display:block"><b>👤 ${esc(a.n)}</b> <small style="color:var(--mt)">@${esc(a.u)}</small><input class="sel" id="acni" maxlength="30" value="${esc(a.n)}" placeholder="Name" style="width:100%;margin-top:10px"><div class="row"><button class="btn" id="acns">Ismni saqlash</button><button class="btn red" id="aco">Chiqish</button></div></div>`}
 function linksHtml(){const L=APPC().links||{},ks=[['tg','✈️ Telegram'],['ig','📸 Instagram'],['yt','▶️ YouTube'],['site','🌐 Sayt'],['apk','📲 APK']].filter(([k])=>/^https?:\/\//i.test(L[k]||''));if(!ks.length)return '';
   return `<h2>Aloqa</h2><div class="set" style="display:block"><div style="display:flex;gap:8px;flex-wrap:wrap">${ks.map(([k,l])=>`<a class="btn ghost" href="${esc(L[k])}" target="_blank" rel="noopener">${l}</a>`).join('')}</div></div>`}
-function wireAcc(M){const q=s=>M.querySelector(s);if(!q('#acns'))return;
-  q('#acns').onclick=async()=>{const n=q('#acni').value.trim().replace(/\s+/g,' ');if(n.length<2)return toast('Name kamida 2 belgi');
-    try{const t=await utok(),r=await fetch(`${dbUrl()}/users/${S.ua.uid}.\u006ason?auth=${t}`,{method:'PATCH',body:JSON.stringify({n})});if(!r.ok)throw new Error('Saqlab bo‘lmadi');S.ua.n=n;save();toast('Saqlandi')}catch(e){toast(emsg(e))}};
-  q('#aco').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Aniq chiqilsinmi?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Chiqish'}},3000);return}acOut()}}
+function fmtD(t){const d=new Date(+t);return isNaN(d)?'—':String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()}
+function accCard(){const a=acct();if(!a)return '';const n=Object.keys(S.fav||{}).length;
+  return `<h2>Hisob</h2><div class="set" style="display:block"><div style="display:flex;gap:12px;align-items:center"><div class="av">👤</div><div style="flex:1;min-width:0"><b class="px" id="acname" style="font-size:14px;word-break:break-all">${esc(a.n)}</b><br><small style="color:var(--mt)">@${esc(a.u)}</small><br><small style="color:var(--mt)">📅 Qo‘shilgan: <span id="acjd">${a.ts?fmtD(a.ts):'…'}</span></small></div></div><div class="row"><button class="btn" id="acedit">✏️ Tahrirlash</button></div></div><div class="set"><span>⭐ Saralangan modlar <small style="color:var(--mt)">(${n})</small></span><button class="btn ghost" id="favo">Ko‘rish</button></div>`}
+function wireAcc(M){const q=x=>M.querySelector(x);if(!q('#acedit'))return;
+  q('#acedit').onclick=()=>acMenu('');q('#favo').onclick=()=>nav({k:'fav'});
+  const a=acct();if(a&&!a.ts&&ONL())utok().then(async t=>{const r=await fetch(`${dbUrl()}/users/${a.uid}/ts.\u006ason?auth=${t}`);if(r.ok){const v=await r.json();if(v){a.ts=v;save();const el=q('#acjd');if(el)el.textContent=fmtD(v)}}}).catch(()=>{})}
+function acClose(){const e=document.getElementById('acs');if(e)e.style.display='none'}
+function acMenu(v){const a=acct();if(!a)return;let e=document.getElementById('acs');
+  if(!e){e=document.createElement('div');e.id='acs';document.body.appendChild(e);e.onclick=ev=>{if(ev.target===e)return acClose();const b=ev.target.closest('[data-am]');if(b)acAct(b)}}
+  e.style.display='flex';
+  const bk='<button class="btn ghost" data-am="menu">Orqaga</button>';
+  e.innerHTML=`<div class="osh">${v=='name'?`<h3>Ismni tahrirlash</h3><input class="sel" id="amn" maxlength="30" value="${esc(a.n)}" placeholder="Name" style="width:100%"><div class="row">${bk}<button class="btn" data-am="savename">Saqlash</button></div>`
+  :v=='pass'?`<h3>Parolni o‘zgartirish</h3><input class="sel" id="amp0" type="password" placeholder="Hozirgi parol" autocomplete="current-password" style="width:100%"><input class="sel" id="amp1" type="password" placeholder="Yangi parol (kamida 6 belgi)" autocomplete="new-password" style="width:100%;margin-top:8px"><div class="row">${bk}<button class="btn" data-am="savepass">O‘zgartirish</button></div>`
+  :`<h3>Hisobni tahrirlash</h3><div class="am"><button class="btn ghost" data-am="name">✏️ Ismni tahrirlash</button><button class="btn ghost" data-am="pass">🔑 Parolni o‘zgartirish</button><button class="btn ghost" data-am="fav">⭐ Saralangan modlar</button><button class="btn ghost" data-am="copy">📋 Username nusxalash (@${esc(a.u)})</button><button class="btn red" data-am="out">🚪 Chiqish</button></div>`}</div>`}
+async function acAct(b){const k=b.dataset.am,a=acct();if(!a)return;
+  if(k=='menu'||k=='name'||k=='pass')return acMenu(k=='menu'?'':k);
+  if(k=='fav'){acClose();return nav({k:'fav'})}
+  if(k=='copy'){(navigator.clipboard?navigator.clipboard.writeText('@'+a.u):Promise.reject()).then(()=>toast('Nusxalandi: @'+a.u)).catch(()=>toast('@'+a.u));return}
+  if(k=='out'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Aniq chiqilsinmi?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='🚪 Chiqish'}},3000);return}acClose();return acOut()}
+  if(!ONL())return toast('Internet kerak');
+  const e=document.getElementById('acs');b.classList.add('busy');
+  try{
+    if(k=='savename'){const n=e.querySelector('#amn').value.trim().replace(/\s+/g,' ');if(n.length<2)return toast('Name kamida 2 belgi');
+      const t=await utok(),r=await fetch(`${dbUrl()}/users/${a.uid}.\u006ason?auth=${t}`,{method:'PATCH',body:JSON.stringify({n})});if(!r.ok)throw new Error('Saqlab bo‘lmadi');
+      a.n=n;save();const el=document.getElementById('acname');if(el)el.textContent=n;acClose();toast('Ism saqlandi ✅')}
+    else if(k=='savepass'){const c=e.querySelector('#amp0').value,p=e.querySelector('#amp1').value;if(!c)return toast('Hozirgi parolni kiriting');if(p.length<6)return toast('Yangi parol kamida 6 belgi');if(p==c)return toast('Yangi parol eskisidan farq qilsin');
+      const d=await acCall('signInWithPassword',{email:a.u+UDOM,password:c});
+      const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:update?key=${fbKey()}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:d.idToken,password:p,returnSecureToken:true})}),j=await r.json();
+      if(!j.idToken)throw new Error((j.error&&j.error.message)||'Xato');UTOK=j.idToken;UEXP=Date.now()+(+j.expiresIn-60)*1000;a.rt=j.refreshToken;save();acClose();toast('Parol o‘zgardi ✅')}
+  }catch(err){toast(emsg(err))}finally{b.classList.remove('busy')}}
+/* ===== Saralangan modlar (hisobda saqlanadi: users/UID/fav) ===== */
+function FVK(u){let h=5381,g=52711;for(let i=0;i<u.length;i++){const c=u.charCodeAt(i);h=(h*33)^c;g=(g*31+c)|0}return 'f'+(h>>>0).toString(36)+(g>>>0).toString(36)}
+const isFav=u=>!!(S.fav&&S.fav[FVK(u)]);
+function favBtn(u,t,i,big){return `<button class="fv${big?' dt':''}${isFav(u)?' on':''}" data-fv="${esc(u)}" data-ft="${esc(t||'')}" data-fi="${esc(i||'')}" aria-label="Saralash">${isFav(u)?'★':'☆'}</button>`}
+function favPaint(u){const on=isFav(u);document.querySelectorAll('[data-fv]').forEach(x=>{if(x.dataset.fv==u){x.classList.toggle('on',on);x.textContent=on?'★':'☆'}})}
+async function syncFav(){const a=acct();if(!a||!ONL())return;try{const t=await utok(),r=await fetch(`${dbUrl()}/users/${a.uid}/fav.\u006ason?auth=${t}`);if(r.ok){const j=await r.json();S.fav=j&&typeof j=='object'?j:{};save()}}catch(e){}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fv]');if(!b)return;e.stopPropagation();e.preventDefault();
+  const a=acct();if(!a)return toast('Saralash uchun hisob kerak');if(!ONL())return toast('Internet kerak');
+  const u=b.dataset.fv,k=FVK(u),on=!isFav(u),fv=S.fav||(S.fav={}),old=fv[k];
+  if(on&&u.length>300)return toast('Bu modni saralab bo‘lmaydi');if(on&&Object.keys(fv).length>=100)return toast('Ko‘pi bilan 100 ta mod saralanadi');
+  b.classList.add('busy');
+  if(on){let i=b.dataset.fi||'';if(!/^https:\/\//.test(i)||i.length>300)i='';fv[k]={t:(b.dataset.ft||'Mod').slice(0,120),u,i,s:Date.now()}}else delete fv[k];
+  favPaint(u);save();
+  try{const t=await utok(),r=await fetch(`${dbUrl()}/users/${a.uid}/fav/${k}.\u006ason?auth=${t}`,{method:on?'PUT':'DELETE',body:on?JSON.stringify(fv[k]):undefined});if(!r.ok)throw new Error('x');
+    toast(on?'Saralanganlarga qo‘shildi ✅':'Saralanganlardan olib tashlandi ✅');
+    const c=b.closest('#favl .card');if(c&&!on){c.remove();const l=document.getElementById('favl');if(l&&!l.querySelector('.card'))l.innerHTML='<div class="msg">Saralangan mod qolmadi</div>'}}
+  catch(err){if(on)delete fv[k];else if(old)fv[k]=old;favPaint(u);save();toast('Saqlab bo‘lmadi, qayta urinib ko‘ring')}
+  b.classList.remove('busy')},true);
+function favView(M){const bk='<button class="back" onclick="history.back()">&lt; Orqaga</button>',l=Object.values(S.fav||{}).sort((x,y)=>(y.s||0)-(x.s||0));
+  M.innerHTML=bk+'<h1 style="font-size:18px">⭐ Saralangan modlar</h1><div id="favl">'+(l.length?`<div class="grid">${l.map(x=>card1({url:x.u,title:x.t,img:x.i,desc:''})).join('')}</div>`:'<div class="msg">Hali hech narsa saralanmagan.<br><small>Modlardagi ☆ tugmasini bosing</small></div>')+'</div>'}
 let UTOK=null,UEXP=0;
 async function utok(){
   if(UTOK&&Date.now()<UEXP)return UTOK;
@@ -865,25 +976,25 @@ async function postServer(ed,name,a,v,h){
   try{const r=await fetch(`${db}/limits/${uid}/t.\u006ason?auth=${t}`);if(r.ok){const v=await r.json();if(v&&Date.now()-v<WK){const d=Math.ceil((WK-(Date.now()-v))/864e5);throw new Error('Haftasiga 1 ta server joylash mumkin. '+d+' kundan keyin urinib ko‘ring')}}}catch(e){if(/Haftasiga/.test(e.message))throw e}
   const id='u'+[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');
   const body={[`servers/${ed}/${id}`]:{a,n:name,uid,un:S.ua.u,ts:{'.sv':'timestamp'},...(v?{v}:{}),...(h?{h}:{})},[`limits/${uid}`]:{t:{'.sv':'timestamp'}}};
-  const r=await fetch(`${db}/.json?auth=${t}`,{method:'PATCH',body:JSON.stringify(body)});
+  const r=await fetch(`${db}/.\u006ason?auth=${t}`,{method:'PATCH',body:JSON.stringify(body)});
   if(!r.ok)throw new Error(r.status==401||r.status==403?'Joylab bo‘lmadi: haftalik limit, bloklanish yoki ruxsat yo‘q':'Joylab bo‘lmadi ('+r.status+')')}
 async function userDel(ed,id){const t=await utok(),r=await fetch(`${dbUrl()}/servers/${ed}/${id}.\u006ason?auth=${t}`,{method:'DELETE'});if(!r.ok)throw new Error('O‘chirib bo‘lmadi ('+r.status+')')}
 let svF='all',PUB=null;
 function servers(M){const $=s=>M.querySelector(s);M.off=0;if(!ONL())return offl(M);
   const ed=J()?'java':'bedrock';
-  let showF=false;
-  const postBox=()=>showF?`<div class="set" style="display:block"><b class="px" style="font-size:13px">Server joylash (${J()?'Java':'Bedrock'})</b><input class="sel" id="un" maxlength="30" placeholder="Server nomi" autocomplete="off" style="width:100%;margin-top:10px"><input class="sel" id="ua" maxlength="200" placeholder="Server havolasi (mc.hypixel.net yoki https://…)" autocapitalize="off" autocomplete="off" inputmode="url" style="width:100%;margin-top:8px"><input class="sel" id="uv" list="vl" maxlength="30" placeholder="Server versiyasi (masalan 1.21.50)" autocomplete="off" style="width:100%;margin-top:8px"><datalist id="vl"><option value="Barcha versiyalar">${verList().map(v=>`<option value="${v}">`).join('')}</datalist><input class="sel" id="uh" maxlength="80" placeholder="Holat manzili (ixtiyoriy): nom.aternos.me:PORT" autocapitalize="off" autocomplete="off" style="width:100%;margin-top:8px"><div class="row"><button class="btn" id="up">Joylash</button><button class="btn ghost" id="uc">Bekor qilish</button></div><small style="color:var(--mt)">Haftasiga 1 ta server. Server 7 kun ko‘rinadi.</small></div>`:`<button class="btn" id="uo" style="width:100%;margin-bottom:12px">➕ Server joylash</button>`;
+  let showF=false,bk0=0;
+  const postBox=()=>showF?`<div class="set" style="display:block"><b class="px" style="font-size:13px">Server joylash (${J()?'Java':'Bedrock'})</b><input class="sel" id="un" maxlength="30" placeholder="Server nomi" autocomplete="off" style="width:100%;margin-top:10px"><input class="sel" id="ua" maxlength="200" placeholder="Server havolasi (mc.hypixel.net yoki https://…)" autocapitalize="off" autocomplete="off" inputmode="url" style="width:100%;margin-top:8px"><input class="sel" id="uv" list="vl" maxlength="30" placeholder="Server versiyasi (masalan 1.21.50)" autocomplete="off" style="width:100%;margin-top:8px"><datalist id="vl"><option value="Barcha versiyalar">${verList().map(v=>`<option value="${v}">`).join('')}</datalist><div class="row"><button class="btn" id="up">Joylash</button><button class="btn ghost" id="uc">Bekor qilish</button></div><small style="color:var(--mt)">Haftasiga 1 ta server. Server 7 kun ko‘rinadi.</small></div>`:`<button class="btn" id="uo" style="width:100%;margin-bottom:12px">➕ Server joylash</button>`;
   const sub=async b=>{const n=$('#un').value.trim().replace(/\s+/g,' '),a=keepAddr($('#ua').value);
-    if(n.length<3)return toast('Server nomi kamida 3 belgi bo‘lsin');if(!a)return toast('Havola noto‘g‘ri');const v=$('#uv').value.trim().slice(0,30),hr=$('#uh').value.trim(),h=hr?keepAddr(hr):'';if(hr&&(!h||isLink(h)))return toast('Holat manzili noto‘g‘ri (nom.aternos.me:PORT)');
+    if(n.length<3)return toast('Server nomi kamida 3 belgi bo‘lsin');if(!a)return toast('Havola noto‘g‘ri');const v=$('#uv').value.trim().slice(0,30),h='';
     if(Array.isArray(PUB)&&PUB.some(x=>x.a.toLowerCase()==a.toLowerCase()))return toast('Bu server allaqachon joylangan');
-    b.disabled=true;try{await postServer(ed,n,a,v,h);toast('Server joylandi');showF=false;PUB=null;draw();load()}catch(e){b.disabled=false;toast(emsg(e))}};
+    b.disabled=true;try{await postServer(ed,n,a,v,h);toast('Server joylandi ✅');showF=false;draw();load()}catch(e){b.disabled=false;toast(emsg(e))}};
   const del=async b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Aniq o‘chirilsinmi?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='O‘chirish'}},3000);return}
-    try{await userDel(ed,b.dataset.ud);toast('O‘chirildi');PUB=null;draw();load()}catch(e){toast(emsg(e))}};
-  M.innerHTML=`<div class="top"><input id="sa" placeholder="Server havolasi (mc.hypixel.net)" autocapitalize="off" autocomplete="off" inputmode="url"><button class="btn" id="sb">Tekshirish</button></div><small style="display:block;color:var(--mt);margin:-4px 2px 8px">Aternos Bedrock uchun: <b>nom.aternos.me:PORT</b> yozing</small><div id="chk"></div><div id="grp"></div>`;
-  const draw=()=>{
+    b.classList.add('busy');try{await userDel(ed,b.dataset.ud);const c=b.closest('.sv');if(c)c.remove();toast('O‘chirildi ✅');load()}catch(e){b.classList.remove('busy');toast(emsg(e))}};
+  M.innerHTML=`<div class="top"><input id="sa" placeholder="Server havolasi (mc.hypixel.net)" autocapitalize="off" autocomplete="off" inputmode="url"><button class="btn" id="sb">Tekshirish</button></div><div id="chk"></div><div id="grp"></div>`;
+  const draw=()=>{const sc0=MAIN.scrollTop;
     const all=Array.isArray(PUB)?PUB:[],me=x=>S.ua&&x.uid&&x.uid==S.ua.uid?x.id:'';
     const left=x=>{const e=x.exp||x.ts+WK;return e>=9e12?'':Math.max(1,Math.ceil((e-Date.now())/864e5))+' kun qoldi'};
-    const cd=x=>scard(x.a,'pub',(x.p?'📌 ':'')+left(x)+(x.un?' · @'+x.un:''),x.n,me(x),x.v,x.h);
+    const cd=x=>scard(x.a,'pub',(x.p?'📌 ':'')+left(x)+(x.un?' · @'+x.un:''),x.n,me(x),x.v);
     const pubs=all.filter(x=>!x.sec||x.sec=='public'),pops=all.filter(x=>x.sec=='popular'),cus=[...new Set(all.map(x=>x.sec).filter(c=>c&&c!='public'&&c!='popular'))];
     const st=PUB===null?'<div class="msg">Yuklanmoqda…</div>':typeof PUB=='string'?`<div class="msg">Ommaviy ro‘yxatni olib bo‘lmadi<br><small>${esc(PUB)}</small></div>`:null;
     const pub=`<div class="hd"><h2>Ommaviy serverlar</h2><button class="rb" onclick="refresh()" aria-label="Yangilash">↻</button></div>`+postBox()+(st||(pubs.length?pubs.map(cd).join(''):'<div class="msg">Hozircha server joylanmagan</div>'));
@@ -891,13 +1002,14 @@ function servers(M){const $=s=>M.querySelector(s);M.off=0;if(!ONL())return offl(
     const cus1=c=>`<h2>${esc(c)}</h2>`+all.filter(x=>x.sec==c).map(cd).join('');
     const ch=[['all','Hammasi'],['public','Ommaviy'],['pop','Mashhur'],...cus.map(c=>['c:'+c,c])];
     const body=svF=='public'?pub:svF=='pop'?pop:svF.startsWith('c:')?cus1(svF.slice(2)):pub+pop+cus.map(cus1).join('');
-    $('#grp').innerHTML=`<div class="chips" style="margin-top:12px">${ch.map(c=>`<button class="chip ${c[0]==svF?'on':''}" data-f="${esc(c[0])}">${esc(c[1])}</button>`).join('')}</div>${body}`;fillSrv(M)};
+    const GH=`<div class="chips" style="margin-top:12px">${ch.map(c=>`<button class="chip ${c[0]==svF?'on':''}" data-f="${esc(c[0])}">${esc(c[1])}</button>`).join('')}</div>${body}`;if($('#grp').firstChild)morphHTML($('#grp'),GH);else $('#grp').innerHTML=GH;fillSrv(M);if(sc0)MAIN.scrollTop=sc0};
   const load=async()=>{try{PUB=await pubList(ed)}catch(e){PUB=emsg(e)}draw()};
   const chk=()=>{const raw=keepAddr($('#sa').value);if(!raw)return toast('Havola noto‘g‘ri');const a=statAddr(raw);if(!a)return toast('Bu havoladan server manzilini aniqlab bo‘lmadi');$('#sa').value=raw;statPanel(a,$('#chk'),raw!=a?raw:'')};
   $('#sb').onclick=chk;$('#sa').onkeydown=e=>e.key=='Enter'&&chk();
   M.onclick=e=>{const b=e.target.closest('button');if(!b)return;
     if(b.id=='uo'){showF=true;draw()}else if(b.id=='uc'){showF=false;draw()}else if(b.id=='up')sub(b);else if(b.dataset.ud)del(b);else if(b.dataset.f){svF=b.dataset.f;draw()}
-    else if(b.dataset.st){statPanel(b.dataset.st,$('#chk'),b.dataset.raw&&b.dataset.raw!=b.dataset.st?b.dataset.raw:'');MAIN.scrollTop=0}
+    else if(b.dataset.x){$('#chk').innerHTML='';MAIN.scrollTop=bk0}
+    else if(b.dataset.st){bk0=$('#chk').firstChild?bk0:MAIN.scrollTop;statPanel(b.dataset.st,$('#chk'),b.dataset.raw&&b.dataset.raw!=b.dataset.st?b.dataset.raw:'');MAIN.scrollTop=0}
     else if(b.dataset.c)(navigator.clipboard?navigator.clipboard.writeText(b.dataset.c):Promise.reject()).then(()=>toast('Nusxalandi: '+b.dataset.c)).catch(()=>toast(b.dataset.c));};
   PUB=null;draw();load();
 }
@@ -916,15 +1028,15 @@ async function adLoad(){const L=o=>Object.entries(o||{}).filter(([k,v])=>v&&type
   AD={s:{bedrock:L(await g('servers/bedrock')),java:L(await g('servers/java'))},m:{bedrock:L(await g('mods/bedrock')),java:L(await g('mods/java'))},cfg:await g('config'),u:L(await dbr('users')),b};
   CFG=AD.cfg&&typeof AD.cfg=='object'?AD.cfg:{};MIMG=CFG.mcimg&&typeof CFG.mcimg=='object'?CFG.mcimg:{}}
 const KCAT=[['','Umumiy'],['weapons','Qurol'],['skin','Skin'],['mobs','Moblar'],['blocks','Bloklar'],['xray','X-ray'],['nightvision','Night vision'],['texture','Texture'],['maps','Xaritalar'],['horror','Qo‘rqinchli'],['shaders','Shader'],['rp','Resource pack'],['dp','Data pack'],['modpack','Modpack']];
-async function admin(M){const $=s=>M.querySelector(s);
-  const bk=`<button class="back" onclick="history.back()">&lt; Orqaga</button>`;M.innerHTML=bk+loading;if(!ONL()){M.innerHTML=bk+OFFMSG;return}
+async function admin(M,keep){const $=s=>M.querySelector(s);const sc0=keep?MAIN.scrollTop:0;
+  const bk=`<button class="back" onclick="history.back()">&lt; Orqaga</button>`;if(!keep)M.innerHTML=bk+loading;if(!ONL()){M.innerHTML=bk+OFFMSG;return}
   if(!dbUrl()||!fbKey()){M.innerHTML=bk+`<h1 style="font-size:17px">Admin panel</h1><div class="set" style="display:block"><p>Admin panel uchun Firebase kerak:</p><ol style="padding-left:18px;color:var(--mt);margin-top:8px"><li>Kod ichida DEFAULT_DB va DEFAULT_KEY ni to‘ldiring.</li><li>Firebase → Authentication → Email/Parol: admin@blockmods.app emailli foydalanuvchi yarating (parol — sizga berilgan 16 belgili parol).</li><li>Realtime Database → Rules: firebase-rules.\u006ason matnini joylang (ADMIN_EMAIL o‘rniga admin@blockmods.app).</li></ol></div>`;return}
   if(!(S.adm&&S.adm.rt)){M.innerHTML=bk+`<h1 style="font-size:17px">Admin kirish</h1><input class="sel" id="ap" type="password" placeholder="Parol" autocomplete="off" style="width:100%;margin-top:12px"><div class="row"><button class="btn" id="al">Kirish</button></div>`;
     const go1=async()=>{try{await admLogin(ADMIN_EMAIL,$('#ap').value);admin(M)}catch(e){toast(emsg(e))}};$('#al').onclick=go1;$('#ap').onkeydown=e=>e.key=='Enter'&&go1();return}
-  await adLoad();adRender(bk,M);
+  await adLoad();adRender(bk,M,keep);if(keep)MAIN.scrollTop=sc0;
 }
 let ADT='home';
-function adRender(bk,M){const $=s=>M.querySelector(s);
+function adRender(bk,M,keep){const $=s=>M.querySelector(s);
   const now=Date.now(),INF=9e12,ex=x=>x.exp||x.ts+WK,dl=x=>ex(x)>=INF?9999:Math.ceil((ex(x)-now)/864e5),
     sn=x=>!x.sec||x.sec=='public'?'Ommaviy':x.sec=='popular'?'Mashhur':x.sec,
     lbl=x=>dl(x)>=9999?'Muddati: cheksiz':dl(x)>0?dl(x)+' kun qoldi':'Muddati tugagan',
@@ -962,7 +1074,7 @@ function adRender(bk,M){const $=s=>M.querySelector(s);
   const T=(n,b2,x)=>`<div class="tile"><b>${b2}</b><small>${n}</small></div>`;
   const orphan=bn.filter(id=>!usr.some(u=>u.id==id));
   const KT=CAT.length,KH=CAT.filter(x=>(OV[x.u.split('/')[3]]||{}).h).length;
-  M.innerHTML=`${bk}<h1 style="font-size:17px">Admin panel</h1><small style="color:var(--mt)">${esc(S.adm.email||'')}</small>
+  const HT=`${bk}<h1 style="font-size:17px">Admin panel</h1><small style="color:var(--mt)">${esc(S.adm.email||'')}</small>
   <div class="chips" id="atabs" style="position:sticky;top:-6px;z-index:3;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);padding-top:8px;margin-top:10px">${TABS_.map(t=>`<button class="chip" data-at="${t[0]}">${t[1]}</button>`).join('')}</div>
 
   <div class="at" data-t="home"><h2>Statistika</h2><div class="tiles">${T('Foydalanuvchi',usr.length)}${T('Bugun yangi',newU)}${T('Bloklangan',bn.length)}${T('Serverlar',nS)}${T('Ilova modlari',nM)}${T('Muddati o‘tgan',exp)}</div><div class="tiles" style="margin-top:10px;grid-template-columns:1fr 1fr">${T('Serverlar onlayn','<span id="ton">…</span>')}${T('Hozir o‘yinda','<span id="tpl">…</span>')}</div>
@@ -972,7 +1084,7 @@ function adRender(bk,M){const $=s=>M.querySelector(s);
   <div class="at" data-t="u"><h2>Foydalanuvchilar (${usr.length})</h2>${srch('Qidirish: name, username…')}<select class="sel" id="usort" style="width:100%;margin:8px 0"><option value="new">Saralash: yangilari birinchi</option><option value="old">Eskilari birinchi</option><option value="name">Ism bo‘yicha</option><option value="srv">Serverlar soni bo‘yicha</option></select><div id="ulist">${usr.length?[...usr].sort((a,b)=>(b.ts||0)-(a.ts||0)).map(um).join(''):'<div class="msg">Hali ro‘yxatdan o‘tgan yo‘q</div>'}</div>
   ${orphan.length?`<h2>Profilsiz bloklanganlar</h2>${card(orphan.map(id=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px"><span style="word-break:break-all">${esc(id.slice(0,12))}…</span>${bt('unban','Blokdan chiqarish','ghost','data-uid="'+esc(id)+'"')}</div>`).join(''))}`:''}</div>
 
-  <div class="at" data-t="s"><h2 id="afh">Server joylash</h2>${card(`<select class="sel" id="aed" style="width:100%"><option value="bedrock">Bedrock</option><option value="java">Java</option></select>${F('anm','Server nomi','','maxlength="40" autocomplete="off"')}${F('as','Server havolasi yoki manzili','','maxlength="200" inputmode="url" autocapitalize="off" autocomplete="off"')}${F('ah','Holat manzili (ixtiyoriy): nom.aternos.me:PORT','','maxlength="80" autocapitalize="off" autocomplete="off"')}${F('av','Server versiyasi (ixtiyoriy)','','maxlength="30" list="avl" autocomplete="off"')}<datalist id="avl"><option value="Barcha versiyalar">${[...STATIC_JV.slice(0,25),...bedVers().slice(0,25)].map(v=>`<option value="${v}">`).join('')}</datalist><select class="sel" id="asc" ${IN}><option value="public">Bo‘lim: Ommaviy</option><option value="popular">Bo‘lim: Mashhur</option>${customs.map(c=>`<option value="${esc(c)}">Bo‘lim: ${esc(c)}</option>`).join('')}<option value="__new">➕ Yangi bo‘lim yaratish…</option></select><input class="sel" id="asn" maxlength="30" placeholder="Yangi bo‘lim nomi" autocomplete="off" style="width:100%;margin-top:8px;display:none"><input class="sel" id="ad" type="number" min="0" placeholder="Muddat, kun (bo‘sh = odatiy, 0 = cheksiz)" ${IN}><label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="apn"> 📌 Qadash (eng yuqorida)</label><div class="row">${bt('sadd','Joylash','','id="asb"')}<button class="btn ghost" data-ax="scan" id="asx" style="display:none">Bekor qilish</button></div>`)}
+  <div class="at" data-t="s"><h2 id="afh">Server joylash</h2>${card(`<select class="sel" id="aed" style="width:100%"><option value="bedrock">Bedrock</option><option value="java">Java</option></select>${F('anm','Server nomi','','maxlength="40" autocomplete="off"')}${F('as','Server havolasi yoki manzili','','maxlength="200" inputmode="url" autocapitalize="off" autocomplete="off"')}${F('av','Server versiyasi (ixtiyoriy)','','maxlength="30" list="avl" autocomplete="off"')}<datalist id="avl"><option value="Barcha versiyalar">${[...STATIC_JV.slice(0,25),...bedVers().slice(0,25)].map(v=>`<option value="${v}">`).join('')}</datalist><select class="sel" id="asc" ${IN}><option value="public">Bo‘lim: Ommaviy</option><option value="popular">Bo‘lim: Mashhur</option>${customs.map(c=>`<option value="${esc(c)}">Bo‘lim: ${esc(c)}</option>`).join('')}<option value="__new">➕ Yangi bo‘lim yaratish…</option></select><input class="sel" id="asn" maxlength="30" placeholder="Yangi bo‘lim nomi" autocomplete="off" style="width:100%;margin-top:8px;display:none"><input class="sel" id="ad" type="number" min="0" placeholder="Muddat, kun (bo‘sh = odatiy, 0 = cheksiz)" ${IN}><label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="apn"> 📌 Qadash (eng yuqorida)</label><div class="row">${bt('sadd','Joylash','','id="asb"')}<button class="btn ghost" data-ax="scan" id="asx" style="display:none">Bekor qilish</button></div>`)}
   <h2>Bo‘limlar</h2>${card(`<div>Ommaviy: <b>${cnt('public')}</b> · Mashhur: <b>${cnt('popular')}</b> <small style="color:var(--mt)">(+ ilovadagi tayyor ro‘yxat)</small></div>${customs.map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><span>${esc(c)} — <b>${cnt(c)}</b> ta</span>${bt('secdel','O‘chirish','red','data-sec="'+esc(c)+'"')}</div>`).join('')}${customs.length?'':'<div style="color:var(--mt);margin-top:6px">Yangi bo‘lim: server joylashda “➕ Yangi bo‘lim yaratish” ni tanlang.</div>'}`)}
   <h2>Ko‘p serverni birdan qo‘shish</h2>${card(`<select class="sel" id="bsed" style="width:100%"><option value="bedrock">Bedrock</option><option value="java">Java</option></select><select class="sel" id="bssc" ${IN}><option value="public">Bo‘lim: Ommaviy</option><option value="popular">Bo‘lim: Mashhur</option>${customs.map(c=>`<option value="${esc(c)}">Bo‘lim: ${esc(c)}</option>`).join('')}</select><input class="sel" id="bsd" type="number" min="0" placeholder="Muddat, kun (bo‘sh = odatiy, 0 = cheksiz)" ${IN}><textarea class="sel" id="bst" rows="5" placeholder="Har bir qatorda: Nomi | havola yoki manzil | versiya" style="width:100%;margin-top:8px;font:inherit"></textarea>${row(bt('bsrv','Hammasini qo‘shish'))}`)}<h2>Serverlar (${nS})</h2>${srch('Qidirish: nom, havola, bo‘lim, @user…')}<div class="chips" id="sflt" style="margin:8px 0">${[['all','Hammasi'],['public','Ommaviy'],['popular','Mashhur'],['custom','Boshqa bo‘lim'],['user','Foydalanuvchi'],['exp','Muddati o‘tgan']].map(f=>`<button class="chip" data-flt="${f[0]}">${f[1]}</button>`).join('')}</div>${card(`${row(`${bt('ball','✔ Hammasini belgilash','ghost','data-tb="s"')}${bt('sbdel','🗑 Belgilanganlarni o‘chirish','red')}`)}<select class="sel" id="sbsec" ${IN}><option value="public">Ommaviy</option><option value="popular">Mashhur</option>${customs.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select>${row(bt('sbmove','Belgilanganlarni shu bo‘limga ko‘chirish'))}`)}${AE.map(sv).join('')||'<div class="msg">Yo‘q</div>'}</div>
 
@@ -994,26 +1106,27 @@ function adRender(bk,M){const $=s=>M.querySelector(s);
   <h2>Parolni o‘zgartirish</h2>${card(`<input class="sel" id="np" type="password" placeholder="Yangi parol (kamida 12 belgi)" autocomplete="new-password" style="width:100%">${row(bt('pw','O‘zgartirish'))}`)}
   <h2>MCPEDL rasmlari</h2>${card(`<div id="mist" style="color:var(--mt)">Tayyor: <b>${Object.keys(CF.mcimg||{}).length}</b> / ${CAT.length}</div>${row(`${bt('mic','Rasmlarni yig‘ish')}${bt('micx','Tozalash','red')}`)}<small style="color:var(--mt);display:block;margin-top:8px">Yig‘ilgan rasmlar barcha foydalanuvchilarda ko‘rinadi. To‘liq bo‘lmasa, keyinroq yana bosing.</small>`)}
   ${row(bt('out','Chiqish','red'))}</div>`;
+  if(keep&&M.firstChild)morphHTML(M,HT);else M.innerHTML=HT;
   fillSrv(M);
   (async()=>{let on=0,pl=0,tot=0;for(const x of AE){const sa=x.h||statAddr(x.a);if(!sa)continue;tot++;try{const r=await sstat(sa,x.ed);if(r.online){on++;pl+=r.players?.online||0}}catch(e){}}
     const a1=$('#ton'),a2=$('#tpl');if(a1)a1.textContent=on+'/'+tot;if(a2)a2.textContent=pl})();
-  const showT=t=>{ADT=t;M.querySelectorAll('.at').forEach(e=>e.style.display=e.dataset.t==t?'':'none');M.querySelectorAll('#atabs [data-at]').forEach(b=>b.classList.toggle('on',b.dataset.at==t));MAIN.scrollTop=0};showT(ADT);
+  const showT=(t,k)=>{ADT=t;M.querySelectorAll('.at').forEach(e=>e.style.display=e.dataset.t==t?'':'none');M.querySelectorAll('#atabs [data-at]').forEach(b=>b.classList.toggle('on',b.dataset.at==t));if(!k)MAIN.scrollTop=0};showT(ADT,1);
   const sure=(b,t)=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.dataset.t=b.textContent;b.textContent=t||'Aniq? Yana bosing';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=b.dataset.t}},3000);return false};
   const put=(p,v)=>v==null?dbw(p,'DELETE'):dbw(p,'PUT',v);
   const applyF=f=>{M.querySelectorAll('#sflt .chip').forEach(c=>c.classList.toggle('on',c.dataset.flt==f));M.querySelectorAll('.at[data-t="s"] [data-sc]').forEach(e=>{const ok=f=='all'||(f=='user'?e.dataset.us=='1':f=='exp'?e.dataset.ex=='1':e.dataset.sc==f);e.style.display=ok?'block':'none'})};
   M.oninput=e=>{if(e.target.classList.contains('asq')){const q=e.target.value.toLowerCase().trim();e.target.closest('.at').querySelectorAll('[data-q]').forEach(el=>el.style.display=el.dataset.q.includes(q)?'block':'none')}};
   M.onchange=e=>{if(e.target.id=='asc')$('#asn').style.display=e.target.value=='__new'?'block':'none';if(e.target.id=='usort'){const k=e.target.value,box=$('#ulist'),cs2=[...box.children];cs2.sort((a,b)=>k=='new'?b.dataset.ts-a.dataset.ts:k=='old'?a.dataset.ts-b.dataset.ts:k=='name'?a.dataset.n.localeCompare(b.dataset.n):b.dataset.sv-a.dataset.sv);cs2.forEach(c=>box.appendChild(c))}};
-  M.onclick=async e=>{const b=e.target.closest('button');if(b&&b.dataset.at)return showT(b.dataset.at);if(b&&b.dataset.flt)return applyF(b.dataset.flt);if(!b||!b.dataset.ax)return;const d=b.dataset,v=id=>$(id).value.trim();
+  M.onclick=async e=>{const b=e.target.closest('button');if(b&&b.dataset.at)return showT(b.dataset.at);if(b&&b.dataset.flt)return applyF(b.dataset.flt);if(!b||!b.dataset.ax)return;const d=b.dataset,v=id=>$(id).value.trim(),tn=toast.n||0;b.classList.add('busy');
     try{
       if(d.ax=='del'){if(!sure(b))return;await dbw(`servers/${d.ed}/${d.id}`,'DELETE')}
       else if(d.ax=='ext'){const x=AE.find(y=>y.id==d.id&&y.ed==d.ed);await dbw(`servers/${d.ed}/${d.id}/exp`,'PUT',Math.max(Date.now(),Math.min(ex(x),INF-WK))+WK)}
       else if(d.ax=='pin')await put(`servers/${d.ed}/${d.id}/p`,+d.p?1:null);
       else if(d.ax=='sedit'){const x=AE.find(y=>y.id==d.id&&y.ed==d.ed);if(!x)return;edS={ed:d.ed,id:d.id};
-        $('#aed').value=d.ed;$('#aed').disabled=true;$('#anm').value=x.n||'';$('#as').value=x.a;$('#ah').value=x.h||'';$('#av').value=x.v||'';$('#asc').value=x.sec=='popular'?'popular':customs.includes(x.sec)?x.sec:'public';$('#asn').style.display='none';$('#ad').value='';$('#apn').checked=!!x.p;
-        $('#asb').textContent='Saqlash';$('#asx').style.display='';$('#afh').textContent='Serverni tahrirlash';$('#afh').scrollIntoView({behavior:'smooth'});return}
+        $('#aed').value=d.ed;$('#aed').disabled=true;$('#anm').value=x.n||'';$('#as').value=x.a;$('#av').value=x.v||'';$('#asc').value=x.sec=='popular'?'popular':customs.includes(x.sec)?x.sec:'public';$('#asn').style.display='none';$('#ad').value='';$('#apn').checked=!!x.p;
+        $('#asb').textContent='Saqlash';$('#asx').style.display='';$('#afh').textContent='Serverni tahrirlash';$('#afh').scrollIntoView({behavior:'smooth'});{const sc=M.querySelector('.at:not([style*="none"])');if(sc)sc.querySelectorAll('input,textarea,select').forEach(x=>x._d=1)}return}
       else if(d.ax=='scan'){return admin(M)}
-      else if(d.ax=='sadd'){const ed=edS?edS.ed:v('#aed'),a=keepAddr($('#as').value),n=v('#anm').replace(/\s+/g,' '),dv=v('#ad'),pin=$('#apn').checked?1:0,ver=v('#av'),hr=v('#ah'),h=hr?keepAddr(hr):'';let sc=v('#asc');
-        if(!a)return toast('Havola noto‘g‘ri');if(hr&&(!h||isLink(h)))return toast('Holat manzili noto‘g‘ri');
+      else if(d.ax=='sadd'){const ed=edS?edS.ed:v('#aed'),a=keepAddr($('#as').value),n=v('#anm').replace(/\s+/g,' '),dv=v('#ad'),pin=$('#apn').checked?1:0,ver=v('#av'),h='';let sc=v('#asc');
+        if(!a)return toast('Havola noto‘g‘ri');
         if(sc=='__new'){sc=v('#asn').replace(/\s+/g,' ');if(sc.length<2)return toast('Yangi bo‘lim nomini kiriting');if(/^(public|popular|ommaviy|mashhur)$/i.test(sc))return toast('Bu nom band')}
         if(AE.some(x=>x.ed==ed&&x.a.toLowerCase()==a.toLowerCase()&&(!edS||x.id!=edS.id)))return toast('Bu havola allaqachon bor');
         const secv=sc=='public'?null:sc,expv=dv===''?null:(+dv<=0?INF:Date.now()+(+dv)*864e5);
@@ -1030,13 +1143,13 @@ function adRender(bk,M){const $=s=>M.querySelector(s);
         if(edM){await dbw(`mods/${ed}/${edM.id}`,'PATCH',r);toast('Saqlandi')}else{r.ts={'.sv':'timestamp'};await dbw(`mods/${ed}`,'POST',r);toast('Mod qo‘shildi')}}
       else if(d.ax=='medit'){const x=AM.find(y=>y.id==d.id&&y.ed==d.ed);if(!x)return;edM={ed:d.ed,id:d.id};
         $('#med').value=d.ed;$('#med').disabled=true;$('#mt').value=x.t||'';$('#md').value=x.d||'';$('#mdd').value=x.dd||'';$('#mi').value=x.i||'';$('#mu').value=x.u||'';$('#mv').value=x.v||'';$('#mmc').value=x.mc||'';$('#mby').value=x.by||'';$('#mk').value=x.k||'';$('#mf').checked=!!x.f;
-        $('#mb').textContent='Saqlash';$('#mx').style.display='';$('#mfh').textContent='Modni tahrirlash';$('#mfh').scrollIntoView({behavior:'smooth'});return}
+        $('#mb').textContent='Saqlash';$('#mx').style.display='';$('#mfh').textContent='Modni tahrirlash';$('#mfh').scrollIntoView({behavior:'smooth'});{const sc=M.querySelector('.at:not([style*="none"])');if(sc)sc.querySelectorAll('input,textarea,select').forEach(x=>x._d=1)}return}
       else if(d.ax=='mcan'){return admin(M)}
       else if(d.ax=='mdel'){if(!sure(b))return;await dbw(`mods/${d.ed}/${d.id}`,'DELETE')}
       else if(d.ax=='mfeat')await put(`mods/${d.ed}/${d.id}/f`,+d.f?1:null);
       else if(d.ax=='chide')await put(`config/mcover/${d.sl}/h`,+d.h?1:null);
       else if(d.ax=='cfeat')await put(`config/mcover/${d.sl}/f`,+d.f?1:null);
-      else if(d.ax=='cedit'){const x=CAT.find(y=>y.u.split('/')[3]==d.sl),o=OV[d.sl]||{};$('#cs').value=d.sl;$('#cn').textContent='✏️ '+x.t;$('#ct').value=o.t||'';$('#cd').value=o.d||'';$('#ci').value=o.i||'';$('#cv').value=o.v||'';$('#cm').value=o.mc||'';$('#cu').value=o.u||'';$('#cf').checked=!!o.f;$('#kfh').scrollIntoView({behavior:'smooth'});return}
+      else if(d.ax=='cedit'){const x=CAT.find(y=>y.u.split('/')[3]==d.sl),o=OV[d.sl]||{};$('#cs').value=d.sl;$('#cn').textContent='✏️ '+x.t;$('#ct').value=o.t||'';$('#cd').value=o.d||'';$('#ci').value=o.i||'';$('#cv').value=o.v||'';$('#cm').value=o.mc||'';$('#cu').value=o.u||'';$('#cf').checked=!!o.f;$('#kfh').scrollIntoView({behavior:'smooth'});{const sc=M.querySelector('.at:not([style*="none"])');if(sc)sc.querySelectorAll('input,textarea,select').forEach(x=>x._d=1)}return}
       else if(d.ax=='ccan'){return admin(M)}
       else if(d.ax=='cssave'){const sl=$('#cs').value;if(!sl)return toast('Avval ro‘yxatdan modni tanlang (Tahrirlash)');const r={t:v('#ct')||null,d:v('#cd')||null,i:v('#ci')||null,v:v('#cv')||null,mc:v('#cm')||null,u:v('#cu')||null,f:$('#cf').checked?1:null};
         if(r.i&&!/^https?:/i.test(r.i))return toast('Rasm havolasi noto‘g‘ri');if(r.u&&!/^https?:/i.test(r.u))return toast('Havola noto‘g‘ri');await dbw('config/mcover/'+sl,'PATCH',r);toast('Saqlandi')}
@@ -1082,12 +1195,14 @@ function adRender(bk,M){const $=s=>M.querySelector(s);
         toast(n+' ta qo‘shildi'+(bad?', '+bad+' ta qator xato':''))}
       else if(d.ax=='mauto'){const u=v('#mal');if(!/^https?:\/\//i.test(u))return toast('Sahifa havolasini kiriting');b.disabled=true;const m=await getMeta(u);b.disabled=false;if(!m)return toast('Ma‘lumot olinmadi');
         if(m.t)$('#mt').value=m.t.replace(/\s*[|–-]\s*(MCPEDL|Minecraft).*$/i,'').slice(0,80);if(m.d){$('#md').value=m.d.slice(0,160);$('#mdd').value=m.d}if(m.i)$('#mi').value=m.i;if(!$('#mu').value)$('#mu').value=u;
-        const mv=mcv((m.t||'')+' '+(m.d||''));if(mv&&!$('#mmc').value)$('#mmc').value=mv;toast('To‘ldirildi, tekshirib saqlang');return}
+        const mv=mcv((m.t||'')+' '+(m.d||''));if(mv&&!$('#mmc').value)$('#mmc').value=mv;toast('To‘ldirildi, tekshirib saqlang');{const sc=M.querySelector('.at:not([style*="none"])');if(sc)sc.querySelectorAll('input,textarea,select').forEach(x=>x._d=1)}return}
       else if(d.ax=='hslug'){const m=v('#hsl').match(/mcpedl\.com\/([a-z0-9-]+)/i)||[0,v('#hsl')],sl=(m[1]||'').toLowerCase();if(!/^[a-z0-9-]{2,}$/.test(sl))return toast('Havola noto‘g‘ri');await dbw('config/mcover/'+sl+'/h','PUT',1)}
       else if(d.ax=='popset'){const tx=v('#pt'),l=v('#pl');if(!tx)return toast('Xabar matnini kiriting');if(l&&!/^https?:\/\//i.test(l))return toast('Havola https:// bilan boshlansin');await dbw('config/popup','PUT',{id:Date.now(),t:tx,l:l||null,b:v('#pb')||null});toast('Yuborildi')}
       else if(d.ax=='popclr')await dbw('config/popup','DELETE');
       else if(d.ax=='out'){S.adm=null;TOK=null;save();return admin(M)}
-      admin(M)}catch(err){toast(emsg(err))}};
+      if(['sadd','madd','cadd','cssave','bsrv','bmod','aset','popset','hslug'].includes(d.ax)){const sec=b.closest('.at');if(sec)sec.querySelectorAll('input,textarea,select').forEach(x=>x._d=0)}
+      admin(M,1).then(()=>{if((toast.n||0)==tn)toast('Bajarildi ✅')})}catch(err){toast(emsg(err))}finally{b.classList.remove('busy')}};
+  M.querySelectorAll('.asq').forEach(q=>{if(q.value)q.dispatchEvent(new Event('input',{bubbles:true}))});
 }
 
 /* ---------- ULANISHNI TEKSHIRISH ---------- */
@@ -1110,12 +1225,13 @@ function set(M){const $=s=>M.querySelector(s);
   <div class="set"><span>Nashr</span><select class="sel" id="ed" style="flex:none;width:170px"><option value="bedrock">Minecraft Bedrock</option><option value="java">Minecraft Java</option></select></div>
   <div class="set"><span>Neon rang</span><select class="sel" id="th" style="flex:none;width:170px">${THEMES.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></div>
   <div class="set"><span>Manba</span><select class="sel" id="sr" style="flex:none;width:170px">${SR.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></div>
+  <div class="set"><span>Server ochish</span><select class="sel" id="ops" style="flex:none;width:170px"><option value="">Har safar so‘rash</option><option value="mc">Minecraft</option><option value="br">Brauzer</option><option value="sh">Ulashish</option></select></div>
   <div class="row" style="margin-bottom:12px"><button class="btn ghost" id="dg">Ulanishni tekshirish</button></div>
   <div id="dgb"></div>${accCard()}${linksHtml()}
   <div class="set"><span>Ilova</span><small style="color:var(--mt)">BlockMods 1.0</small></div>
   <p class="px" style="text-align:center;color:var(--gr);text-shadow:0 0 12px var(--gr);margin-top:28px;font-size:13px">Yaratuvchi: Azizbek</p>`;
   const sync=()=>M.querySelectorAll('[data-s]').forEach(e=>{const v=e.dataset.s;e.style.display=!v||v==S.src||S.src=='all'?'':'none'});
-  $('#ed').value=S.ed;$('#th').value=S.theme;$('#sr').value=S.src;sync();
+  $('#ed').value=S.ed;$('#ops').value=S.opn||'';$('#ops').onchange=e=>{S.opn=e.target.value||'';save()};$('#th').value=S.theme;$('#sr').value=S.src;sync();
   $('#ed').onchange=e=>{const v=e.target.value,ok=l=>l.some(x=>x[0]==S[v=='java'?'srcJ':'srcB']);S[J()?'srcJ':'srcB']=S.src;S.ed=v;S.src=ok(v=='java'?SRCS_J:SRCS_B)?S[v=='java'?'srcJ':'srcB']:'all';curCat='';save();inval();PG.create=null;hdrUp();set(M);toast('Nashr: Minecraft '+(v=='java'?'Java':'Bedrock'))};
   $('#th').onchange=e=>{S.theme=e.target.value;document.documentElement.dataset.theme=S.theme;save()};
   $('#sr').onchange=e=>{S.src=e.target.value;save();inval();sync();toast('Manba: '+SR.find(x=>x[0]==S.src)[1])};
